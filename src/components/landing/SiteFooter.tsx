@@ -43,22 +43,12 @@ export function SiteFooter() {
           <ul className="mt-5 space-y-3">
             {NAV_LINKS.map((n) => (
               <li key={n.key}>
-                {n.to === "/zapis" ? (
-                  <button
-                    type="button"
-                    onClick={() => openBooking()}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {m.nav[n.key]}
-                  </button>
-                ) : (
-                  <Link
-                    to={n.to}
-                    className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {m.nav[n.key]}
-                  </Link>
-                )}
+                <Link
+                  to={n.to}
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {m.nav[n.key]}
+                </Link>
               </li>
             ))}
           </ul>

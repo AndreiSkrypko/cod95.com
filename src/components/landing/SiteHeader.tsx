@@ -59,16 +59,7 @@ export function SiteHeader() {
 
         <nav aria-label={m.header.nav} className="hidden items-center lg:flex">
           {NAV_LINKS.map((item) =>
-            item.to === "/zapis" ? (
-              <button
-                key={item.key}
-                type="button"
-                className={linkClass}
-                onClick={() => openBooking()}
-              >
-                {m.nav[item.key]}
-              </button>
-            ) : item.to === "/uslugi" ? (
+            item.to === "/uslugi" ? (
               <div key={item.key} className="group relative">
                 <Link
                   to={item.to}
@@ -191,19 +182,7 @@ export function SiteHeader() {
               <SheetTitle className="font-display">{m.header.menu}</SheetTitle>
               <nav className="mt-6 flex flex-col">
                 {NAV_LINKS.map((item) =>
-                  item.to === "/zapis" ? (
-                    <button
-                      key={item.key}
-                      type="button"
-                      onClick={() => {
-                        setOpen(false);
-                        openBooking();
-                      }}
-                      className="border-b border-border py-3 text-left font-display text-lg font-semibold"
-                    >
-                      {m.nav[item.key]}
-                    </button>
-                  ) : item.to === "/uslugi" ? (
+                  item.to === "/uslugi" ? (
                     <div key={item.key} className="border-b border-border">
                       <div className="flex items-center justify-between">
                         <Link

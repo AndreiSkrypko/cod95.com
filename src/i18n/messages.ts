@@ -98,7 +98,7 @@ const ukServices: ServiceCopy = {
 const ru = {
   langLabel: "Язык",
   nav: {
-    zapis: "Регистрация на курс",
+    home: "Главная",
     about: "О нас",
     info: "Информация",
     articles: "Статьи",
@@ -220,7 +220,7 @@ export type Messages = typeof ru;
 const pl: Messages = {
   langLabel: "Język",
   nav: {
-    zapis: "Zapis na kurs",
+    home: "Strona główna",
     about: "O nas",
     info: "Informacje",
     articles: "Artykuły",
@@ -324,7 +324,7 @@ const pl: Messages = {
 const uk: Messages = {
   langLabel: "Мова",
   nav: {
-    zapis: "Запис на курс",
+    home: "Головна",
     about: "Про нас",
     info: "Інформація",
     articles: "Статті",
@@ -434,7 +434,7 @@ export type Locale = "ru" | "pl" | "uk";
 export const messages: Record<Locale, Messages> = { ru, pl, uk };
 
 export const NAV_LINKS = [
-  { to: "/zapis", key: "zapis" },
+  { to: "/", key: "home" },
   { to: "/o-nas", key: "about" },
   { to: "/informaciya", key: "info" },
   { to: "/uslugi", key: "services" },
