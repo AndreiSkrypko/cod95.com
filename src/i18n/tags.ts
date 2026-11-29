@@ -3,7 +3,7 @@ import type { Locale } from "./messages";
 
 const pl: Record<ServiceId, string[]> = {
   "short-course": ["3–5 dni", "Bez egzaminu", "Warszawa"],
-  "long-course": ["~21 dni", "Egzamin WORD", "Akredytowane centrum"],
+  "long-course": ["140–280 godzin", "Egzamin", "Warszawa"],
   "code95-lt-short": ["Litwa", "Szkolenie okresowe"],
   "code95-lt-long": ["Litwa", "Kwalifikacja wstępna"],
   "driver-card": ["Tachograf", "Dokumenty"],
@@ -13,7 +13,7 @@ const pl: Record<ServiceId, string[]> = {
 
 const uk: Record<ServiceId, string[]> = {
   "short-course": ["3–5 днів", "Без іспиту", "Варшава"],
-  "long-course": ["~21 день", "Іспит WORD", "Акредитований центр"],
+  "long-course": ["140–280 годин", "Іспит", "Варшава"],
   "code95-lt-short": ["Литва", "Періодичне навчання"],
   "code95-lt-long": ["Литва", "Первинна кваліфікація"],
   "driver-card": ["Тахограф", "Документи"],

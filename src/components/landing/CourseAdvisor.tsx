@@ -3,35 +3,52 @@ import { useLocale } from "@/i18n/locale";
 import { PAGES, type PagesCopy } from "@/i18n/pages-copy";
 import { BookButton } from "./BookingDialog";
 
-type Issued = "before" | "after" | "unsure";
-type Category = "C" | "CE";
+type Transport = "cargo" | "passenger" | "unsure";
+type Issued = "before" | "after" | "notyet" | "unsure";
+type Qualification = "valid" | "expired" | "never" | "other-group" | "unsure";
 
-const CATEGORIES: { value: Category; label: string }[] = [
-  { value: "C", label: "C" },
-  { value: "CE", label: "CE" },
-];
-
-function advice(issued: Issued, category: Category, copy: PagesCopy["advisor"]) {
-  if (issued === "unsure") {
+function advice(
+  transport: Transport,
+  issued: Issued,
+  qualification: Qualification,
+  copy: PagesCopy["advisor"],
+) {
+  if (transport === "unsure" || issued === "unsure" || qualification === "unsure") {
+    return {
+      service: "consultations",
+      title: copy.consultTitle,
+      text: copy.consultText,
+      cta: copy.consultCta,
+    };
+  }
+  if (qualification === "valid") {
     return {
       service: undefined,
-      title: copy.unsureTitle,
-      text: copy.unsureText,
-      cta: copy.unsureCta,
+      title: copy.validTitle,
+      text: copy.validText,
+      cta: copy.validCta,
+    };
+  }
+  if (qualification === "other-group") {
+    return {
+      service: "consultations",
+      title: copy.additionalTitle,
+      text: copy.additionalText,
+      cta: copy.additionalCta,
     };
   }
   if (issued === "before") {
     return {
       service: "short-course",
       title: copy.shortTitle,
-      text: copy.shortText(category),
+      text: copy.shortText,
       cta: copy.shortCta,
     };
   }
   return {
     service: "long-course",
     title: copy.longTitle,
-    text: copy.longText(category),
+    text: copy.longText,
     cta: copy.longCta,
   };
 }
@@ -39,13 +56,29 @@ function advice(issued: Issued, category: Category, copy: PagesCopy["advisor"]) 
 export function CourseAdvisor() {
   const { locale } = useLocale();
   const copy = PAGES[locale].advisor;
+  const [transport, setTransport] = useState<Transport>("cargo");
   const [issued, setIssued] = useState<Issued>("before");
-  const [category, setCategory] = useState<Category>("C");
-  const result = advice(issued, category, copy);
-  const issuedOptions = [
-    { value: "before" as const, label: copy.before },
-    { value: "after" as const, label: copy.after },
-    { value: "unsure" as const, label: copy.unsure },
+  const [qualification, setQualification] = useState<Qualification>("never");
+  const result = advice(transport, issued, qualification, copy);
+
+  const isCargo = transport !== "passenger";
+  const dateOptions = [
+    { value: "before" as const, label: isCargo ? copy.dateBeforeCargo : copy.dateBeforePassenger },
+    { value: "after" as const, label: isCargo ? copy.dateAfterCargo : copy.dateAfterPassenger },
+    { value: "notyet" as const, label: copy.dateNotYet },
+    { value: "unsure" as const, label: copy.dateUnsure },
+  ];
+  const transportOptions = [
+    { value: "cargo" as const, label: copy.typeCargo },
+    { value: "passenger" as const, label: copy.typePassenger },
+    { value: "unsure" as const, label: copy.typeUnsure },
+  ];
+  const qualOptions = [
+    { value: "valid" as const, label: copy.qualValid },
+    { value: "expired" as const, label: copy.qualExpired },
+    { value: "never" as const, label: copy.qualNever },
+    { value: "other-group" as const, label: copy.qualOtherGroup },
+    { value: "unsure" as const, label: copy.qualUnsure },
   ];
 
   return (
@@ -61,9 +94,33 @@ export function CourseAdvisor() {
           <p className="mt-3 text-muted-foreground">{copy.lead}</p>
 
           <fieldset className="mt-8">
-            <legend className="font-display font-bold text-foreground">{copy.issuedLegend}</legend>
+            <legend className="font-display font-bold text-foreground">
+              {copy.typeLegend}
+            </legend>
             <div className="mt-3 grid gap-2">
-              {issuedOptions.map((option) => (
+              {transportOptions.map((option) => (
+                <label
+                  key={option.value}
+                  className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-primary/10"
+                >
+                  <input
+                    type="radio"
+                    name="transport"
+                    value={option.value}
+                    checked={transport === option.value}
+                    onChange={() => setTransport(option.value)}
+                    className="size-4 accent-primary"
+                  />
+                  <span className="text-foreground">{option.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="mt-6">
+            <legend className="font-display font-bold text-foreground">{copy.dateLegend}</legend>
+            <div className="mt-3 grid gap-2">
+              {dateOptions.map((option) => (
                 <label
                   key={option.value}
                   className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-primary/10"
@@ -83,24 +140,22 @@ export function CourseAdvisor() {
           </fieldset>
 
           <fieldset className="mt-6">
-            <legend className="font-display font-bold text-foreground">
-              {copy.categoryLegend}
-            </legend>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {CATEGORIES.map((option) => (
+            <legend className="font-display font-bold text-foreground">{copy.qualLegend}</legend>
+            <div className="mt-3 grid gap-2">
+              {qualOptions.map((option) => (
                 <label
                   key={option.value}
                   className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-primary/10"
                 >
                   <input
                     type="radio"
-                    name="category"
+                    name="qualification"
                     value={option.value}
-                    checked={category === option.value}
-                    onChange={() => setCategory(option.value)}
+                    checked={qualification === option.value}
+                    onChange={() => setQualification(option.value)}
                     className="size-4 accent-primary"
                   />
-                  <span className="font-display font-bold text-foreground">{option.label}</span>
+                  <span className="text-foreground">{option.label}</span>
                 </label>
               ))}
             </div>

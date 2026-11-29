@@ -38,6 +38,28 @@ const pl: Record<ServiceId, ServicePageDetail> = {
       ]),
     ],
     {
+      steps: [
+        {
+          title: "Badania lekarskie i test psychologiczny",
+          text: "Przed uzyskaniem KOD 95 trzeba przejść badania lekarskie i psychologiczne. Pomożemy zorganizować je w Polsce — zwykle w ciągu jednego dnia. Koszt orientacyjnie 350–400 zł, płatność w placówce medycznej.",
+        },
+        {
+          title: "Uzyskanie PKZ",
+          text: "PKZ (Profil Kierowcy Zawodowego) — elektroniczny profil kierowcy niezbędny do szkolenia KOD 95 w Polsce. Sprawdzamy i przygotowujemy dokumenty, pomagamy we wniosku, w przewidzianych przypadkach załatwiamy PKZ na podstawie pełnomocnictwa.",
+        },
+        {
+          title: "Szkolenie KOD 95",
+          text: "Krótki kurs — 35 godzin (zwykle 5 dni). Przy ważnym świadectwie ADR możliwe skrócenie do 21 godzin (3 dni). Państwowy egzamin po krótkim kursie nie jest wymagany.",
+        },
+        {
+          title: "Karta kwalifikacji kierowcy",
+          text: "Po pomyślnym ukończeniu szkolenia wydawany jest dokument potwierdzający kwalifikację. Dla kierowców z zagranicznym prawem jazdy może to być polska Karta Kwalifikacji Kierowcy. W przewidzianych przypadkach odbieramy dokument na podstawie pełnomocnictwa.",
+        },
+        {
+          title: "Dostawa gotowego dokumentu",
+          text: "Po wydaniu karty ustalamy wygodny sposób jej przekazania i w miarę możliwości organizujemy wysyłkę na wskazany adres.",
+        },
+      ],
       checklist: [
         "Paszport i ważne prawo jazdy",
         "Dokumenty legalnego pobytu w Polsce",
@@ -59,22 +81,26 @@ const pl: Record<ServiceId, ServicePageDetail> = {
       ]),
     ],
     {
-      steps: [
+steps: [
         {
-          title: "Konsultacja i sprawdzenie dokumentów",
-          text: "Ustalamy odpowiedni program z uwzględnieniem kategorii, wieku i wcześniejszej kwalifikacji.",
+          title: "Badania lekarskie i test psychologiczny",
+          text: "Przed uzyskaniem KOD 95 trzeba przejść badania lekarskie i psychologiczne. Pomożemy zorganizować je w Polsce — zwykle w ciągu jednego dnia. Koszt orientacyjnie 350–400 zł, płatność w placówce medycznej.",
         },
         {
-          title: "Zapis do grupy",
-          text: "Dobieramy najbliższy termin rozpoczęcia szkolenia w naszym ośrodku w Warszawie.",
+          title: "Uzyskanie PKZ",
+          text: "PKZ (Profil Kierowcy Zawodowego) — elektroniczny profil kierowcy niezbędny do szkolenia KOD 95 w Polsce. Sprawdzamy i przygotowujemy dokumenty, pomagamy we wniosku, w przewidzianych przypadkach załatwiamy PKZ na podstawie pełnomocnictwa.",
         },
         {
-          title: "Teoria i praktyka",
-          text: "Zajęcia teoretyczne i praktyczne na własnej bazie szkoleniowej.",
+          title: "Szkolenie KOD 95",
+          text: "140 lub 280 godzin — w zależności od wieku, kategorii prawa jazdy i potrzebnej kwalifikacji. Po długim kursie trzeba zdać państwowy egzamin kwalifikacyjny — pomagamy przygotować się i wyjaśniamy jego przebieg.",
         },
         {
-          title: "Państwowy egzamin",
-          text: "Po zakończeniu programu — egzamin kwalifikacyjny w ustalonym trybie.",
+          title: "Karta kwalifikacji kierowcy",
+          text: "Po pomyślnym ukończeniu szkolenia wydawany jest dokument potwierdzający kwalifikację. Dla kierowców z zagranicznym prawem jazdy może to być polska Karta Kwalifikacji Kierowcy. W przewidzianych przypadkach odbieramy dokument na podstawie pełnomocnictwa.",
+        },
+        {
+          title: "Dostawa gotowego dokumentu",
+          text: "Po wydaniu karty ustalamy wygodny sposób jej przekazania i w miarę możliwości organizujemy wysyłkę na wskazany adres.",
         },
       ],
     },
@@ -96,6 +122,34 @@ const pl: Record<ServiceId, ServicePageDetail> = {
         "BAZA pomoże dobrać odpowiedni program na Litwie, sprawdzić dokumenty i zorganizować zapis w odpowiednim ośrodku. Możliwość uczestnictwa i dalszego załatwienia dokumentów ustalana jest indywidualnie.",
       ]),
     ],
+    {
+      steps: [
+        {
+          title: "Konsultacja i sprawdzenie dokumentów",
+          text: "Sprawdzamy dokumenty, ustalamy potrzebny program i możliwość odbycia wybranego kursu na Litwie.",
+        },
+        {
+          title: "Zapis na szkolenie",
+          text: "Pomagamy zapisać się do litewskiego ośrodka szkoleniowego, ustalamy terminy, koszt i format szkolenia.",
+        },
+        {
+          title: "Szkolenie zdalne",
+          text: "Kierowca otrzymuje dostęp do platformy edukacyjnej i przechodzi zajęcia przewidziane programem. Po krótkim kursie egzamin kwalifikacyjny nie jest wymagany. Możliwość odbycia kursu bez wyjazdu na Litwę ustalamy przed zapisem.",
+        },
+        {
+          title: "Litewski certyfikat KOD 95",
+          text: "Po pomyślnym ukończeniu programu litewski ośrodek szkoleniowy wydaje papierowy certyfikat KOD 95. Pomagamy zorganizować odbiór gotowego dokumentu.",
+        },
+        {
+          title: "Plastikowa karta KOD 95",
+          text: "W razie potrzeby można wyrobić plastikową kartę kwalifikacji: litewską — przez Regitra (pierwsze wydanie wymaga osobistej wizyty), polską — przez polski urząd na podstawie litewskiego certyfikatu. W przewidzianych przypadkach odbieramy kartę na podstawie pełnomocnictwa.",
+        },
+        {
+          title: "Odbiór dokumentów",
+          text: "Organizujemy przekazanie gotowego certyfikatu lub karty. W miarę możliwości wyślemy dokumenty na uzgodniony adres.",
+        },
+      ],
+    },
   ),
   "code95-lt-long": page(
     "Kwalifikacja wstępna kierowców zawodowych na Litwie — konsultacja i organizacja zapisu.",
@@ -118,22 +172,30 @@ const pl: Record<ServiceId, ServicePageDetail> = {
       ]),
     ],
     {
-      steps: [
+steps: [
         {
           title: "Konsultacja i sprawdzenie dokumentów",
-          text: "Pomagamy sprawdzić dokumenty kierowcy, ustalić potrzebny program i zrozumieć wymagania szkolenia na Litwie.",
+          text: "Sprawdzamy dokumenty, ustalamy potrzebny program i możliwość odbycia wybranego kursu na Litwie.",
         },
         {
           title: "Zapis na szkolenie",
-          text: "Organizujemy zapis w odpowiednim litewskim ośrodku i przekazujemy informacje o warunkach kursu.",
+          text: "Pomagamy zapisać się do litewskiego ośrodka szkoleniowego, ustalamy terminy, koszt i format szkolenia.",
         },
         {
-          title: "Przygotowanie teoretyczne i praktyczne",
-          text: "Kierowca realizuje ustalony program szkolenia zawodowego w litewskim ośrodku.",
+          title: "Szkolenie zdalne",
+          text: "Kierowca otrzymuje dostęp do platformy edukacyjnej i przechodzi zajęcia przewidziane programem. Po długim kursie trzeba zdać egzamin kwalifikacyjny — możliwość zdalnego zdawania i potrzebę zajęć praktycznych ustalamy przed rozpoczęciem szkolenia.",
         },
         {
-          title: "Egzamin kwalifikacyjny",
-          text: "Po zakończeniu szkolenia kierowca przechodzi ocenę wiedzy i umiejętności w ustalonym trybie. Po zdaniu wystawiane jest potwierdzenie kwalifikacji.",
+          title: "Litewski certyfikat KOD 95",
+          text: "Po pomyślnym ukończeniu programu litewski ośrodek szkoleniowy wydaje papierowy certyfikat KOD 95. Pomagamy zorganizować odbiór gotowego dokumentu.",
+        },
+        {
+          title: "Plastikowa karta KOD 95",
+          text: "W razie potrzeby można wyrobić plastikową kartę kwalifikacji: litewską — przez Regitra (pierwsze wydanie wymaga osobistej wizyty), polską — przez polski urząd na podstawie litewskiego certyfikatu. W przewidzianych przypadkach odbieramy kartę na podstawie pełnomocnictwa.",
+        },
+        {
+          title: "Odbiór dokumentów",
+          text: "Organizujemy przekazanie gotowego certyfikatu lub karty. W miarę możliwości wyślemy dokumenty na uzgodniony adres.",
         },
       ],
     },
@@ -301,6 +363,28 @@ const uk: Record<ServiceId, ServicePageDetail> = {
       ]),
     ],
     {
+steps: [
+        {
+          title: "Медкомісія та психотест",
+          text: "Перед отриманням КОД 95 необхідно пройти медичне та психологічне обстеження. Допоможемо організувати їх у Польщі — зазвичай за один день. Вартість орієнтовно 350–400 zł, оплата в медичному закладі.",
+        },
+        {
+          title: "Отримання PKZ",
+          text: "PKZ (Profil Kierowcy Zawodowego) — електронний профіль водія, необхідний для навчання КОД 95 у Польщі. Перевіряємо та готуємо документи, допомагаємо із заявою, у передбачених випадках оформлюємо PKZ за довіреністю.",
+        },
+        {
+          title: "Навчання КОД 95",
+          text: "Короткий курс — 35 годин (зазвичай 5 днів). За наявності відповідного чинного свідоцтва ADR можливе скорочення до 21 години (3 дні). Державний іспит після короткого курсу не потрібен.",
+        },
+        {
+          title: "Картка кваліфікації водія",
+          text: "Після успішного завершення навчання оформлюється документ, що підтверджує кваліфікацію. Для водіїв з іноземними посвідченнями це може бути польська Karta Kwalifikacji Kierowcy. У передбачених випадках отримуємо документ за довіреністю.",
+        },
+        {
+          title: "Доставка готового документа",
+          text: "Після отримання готової картки узгодимо зручний спосіб її передачі та за можливості організуємо відправку на вказану адресу.",
+        },
+      ],
       checklist: [
         "Паспорт і чинне водійське посвідчення",
         "Документи легального перебування в Польщі",
@@ -322,22 +406,26 @@ const uk: Record<ServiceId, ServicePageDetail> = {
       ]),
     ],
     {
-      steps: [
+steps: [
         {
-          title: "Консультація і перевірка документів",
-          text: "Визначаємо відповідну програму з урахуванням категорій, віку і раніше отриманої кваліфікації.",
+          title: "Медкомісія та психотест",
+          text: "Перед отриманням КОД 95 необхідно пройти медичне та психологічне обстеження. Допоможемо організувати їх у Польщі — зазвичай за один день. Вартість орієнтовно 350–400 zł, оплата в медичному закладі.",
         },
         {
-          title: "Запис у групу",
-          text: "Підбираємо найближчу дату початку навчання в нашому центрі у Варшаві.",
+          title: "Отримання PKZ",
+          text: "PKZ (Profil Kierowcy Zawodowego) — електронний профіль водія, необхідний для навчання КОД 95 у Польщі. Перевіряємо та готуємо документи, допомагаємо із заявою, у передбачених випадках оформлюємо PKZ за довіреністю.",
         },
         {
-          title: "Теорія і практика",
-          text: "Теоретичне навчання і практичні заняття на власній навчальній базі.",
+          title: "Навчання КОД 95",
+          text: "140 або 280 годин — залежно від віку, водійських категорій і необхідної кваліфікації. Після довгого курсу необхідно скласти державний кваліфікаційний іспит — допомагаємо підготуватися та пояснюємо порядок його проходження.",
         },
         {
-          title: "Державний іспит",
-          text: "Після завершення програми — кваліфікаційний іспит у встановленому порядку.",
+          title: "Картка кваліфікації водія",
+          text: "Після успішного завершення навчання оформлюється документ, що підтверджує кваліфікацію. Для водіїв з іноземними посвідченнями це може бути польська Karta Kwalifikacji Kierowcy. У передбачених випадках отримуємо документ за довіреністю.",
+        },
+        {
+          title: "Доставка готового документа",
+          text: "Після отримання готової картки узгодимо зручний спосіб її передачі та за можливості організуємо відправку на вказану адресу.",
         },
       ],
     },
@@ -359,6 +447,34 @@ const uk: Record<ServiceId, ServicePageDetail> = {
         "BAZA допоможе підібрати відповідну програму в Литві, перевірити необхідні документи і організувати запис у відповідний навчальний центр. Можливість проходження навчання і подальшого оформлення документів визначається індивідуально.",
       ]),
     ],
+    {
+      steps: [
+        {
+          title: "Консультація та перевірка документів",
+          text: "Перевіряємо документи, визначаємо необхідну програму та можливість проходження обраного курсу в Литві.",
+        },
+        {
+          title: "Запис на навчання",
+          text: "Допомагаємо записатися до литовського навчального центру, узгоджуємо терміни, вартість і формат навчання.",
+        },
+        {
+          title: "Дистанційне навчання",
+          text: "Водій отримує доступ до навчальної платформи та проходить заняття, передбачені програмою. Після короткого курсу кваліфікаційний іспит не потрібен. Можливість пройти курс без поїздки до Литви уточнюємо до запису.",
+        },
+        {
+          title: "Литовський сертифікат КОД 95",
+          text: "Після успішного завершення програми литовський навчальний центр оформлює паперовий сертифікат КОД 95. Допомагаємо організувати отримання готового документа.",
+        },
+        {
+          title: "Пластикова картка КОД 95",
+          text: "За потреби можна оформити пластикову картку кваліфікації: литовську — через Regitra (первинне оформлення потребує особистого відвідування), польську — через польський ужонд на підставі литовського сертифіката. У передбачених випадках отримуємо картку за довіреністю.",
+        },
+        {
+          title: "Отримання документів",
+          text: "Організуємо передачу готового сертифіката або картки. За можливості надішлемо документи на узгоджену адресу.",
+        },
+      ],
+    },
   ),
   "code95-lt-long": page(
     "Первинна професійна кваліфікація водіїв у Литві — консультація та організація запису.",
@@ -381,22 +497,30 @@ const uk: Record<ServiceId, ServicePageDetail> = {
       ]),
     ],
     {
-      steps: [
+steps: [
         {
-          title: "Консультація і перевірка документів",
-          text: "Допомагаємо перевірити водійські документи, визначити необхідну програму і розібратися у вимогах до навчання в Литві.",
+          title: "Консультація та перевірка документів",
+          text: "Перевіряємо документи, визначаємо необхідну програму та можливість проходження обраного курсу в Литві.",
         },
         {
           title: "Запис на навчання",
-          text: "Організуємо запис у відповідний литовський навчальний центр і надаємо інформацію про умови проходження курсу.",
+          text: "Допомагаємо записатися до литовського навчального центру, узгоджуємо терміни, вартість і формат навчання.",
         },
         {
-          title: "Теоретична і практична підготовка",
-          text: "Водій проходить установлену програму професійного навчання в литовському навчальному центрі.",
+          title: "Дистанційне навчання",
+          text: "Водій отримує доступ до навчальної платформи та проходить заняття, передбачені програмою. Після довгого курсу необхідно скласти кваліфікаційний іспит — можливість дистанційного складання та потребу в практичних заняттях уточнюємо до початку навчання.",
         },
         {
-          title: "Кваліфікаційний іспит",
-          text: "Після завершення навчання водій проходить оцінку професійних знань і навичок у встановленому порядку. Після успішного складання оформлюється підтвердження кваліфікації.",
+          title: "Литовський сертифікат КОД 95",
+          text: "Після успішного завершення програми литовський навчальний центр оформлює паперовий сертифікат КОД 95. Допомагаємо організувати отримання готового документа.",
+        },
+        {
+          title: "Пластикова картка КОД 95",
+          text: "За потреби можна оформити пластикову картку кваліфікації: литовську — через Regitra (первинне оформлення потребує особистого відвідування), польську — через польський ужонд на підставі литовського сертифіката. У передбачених випадках отримуємо картку за довіреністю.",
+        },
+        {
+          title: "Отримання документів",
+          text: "Організуємо передачу готового сертифіката або картки. За можливості надішлемо документи на узгоджену адресу.",
         },
       ],
     },
