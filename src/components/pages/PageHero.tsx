@@ -23,6 +23,7 @@ export function PageHero({
   image = heroTruck,
   imageAlt = "",
   imagePosition = "72% center",
+  facts,
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -37,6 +38,8 @@ export function PageHero({
   image?: string;
   imageAlt?: string;
   imagePosition?: string;
+  /** Быстрые факты стеклянными пилюлями внизу hero (длительность, экзамен и т.п.). */
+  facts?: string[];
 }) {
   const { locale } = useLocale();
   const label = ctaLabel ?? PAGES[locale].article.cta;
@@ -111,6 +114,18 @@ export function PageHero({
                 </Button>
               )
             ) : null}
+            {facts && facts.length > 0 && (
+              <ul className="mt-8 flex max-w-2xl flex-wrap gap-2">
+                {facts.map((fact) => (
+                  <li
+                    key={fact}
+                    className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur-md"
+                  >
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-6 z-[1] flex justify-center">

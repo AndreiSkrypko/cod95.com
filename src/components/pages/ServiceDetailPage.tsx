@@ -12,7 +12,6 @@ import { PAGES } from "@/i18n/pages-copy";
 import { localizedTags } from "@/i18n/tags";
 import { getServiceVisual } from "@/content/serviceVisuals";
 import { Reveal } from "@/components/landing/Reveal";
-import { SERVICE_ICONS } from "@/components/landing/serviceIcons";
 import { PageHero } from "./PageHero";
 
 export function ServiceDetailPage({ service }: { service: LandingService }) {
@@ -20,7 +19,6 @@ export function ServiceDetailPage({ service }: { service: LandingService }) {
   const copy = PAGES[locale].service;
   const text = m.services[service.id];
   useDocumentMeta(metaTitle(text.title), text.text);
-  const Icon = SERVICE_ICONS[service.id];
   const detail = localizedDetail(locale, service.id);
   const related = SERVICES.filter((s) => s.id !== service.id).slice(0, 4);
   const visual = getServiceVisual(service.id);
@@ -45,27 +43,18 @@ export function ServiceDetailPage({ service }: { service: LandingService }) {
         ctaTo="/zapis"
         ctaLabel={copy.cta}
         service={service.id}
+        facts={localizedTags(locale, service.id)}
       />
 
       <section className="section-y border-t border-border">
         <div className="container-page grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <Reveal className="flex items-center gap-4">
-              <span className="grid size-14 place-items-center rounded-2xl border border-primary/45 bg-primary/12 text-primary">
-                <Icon className="size-6" strokeWidth={1.6} aria-hidden="true" />
-              </span>
-              <ul className="flex flex-wrap gap-2">
-                {localizedTags(locale, service.id).map((t) => (
-                  <li key={t}>
-                    <Badge variant="chip">{t}</Badge>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
             {detail.sections.map((sec, i) => (
-              <Reveal key={sec.title} delay={i * 80} className="mt-10">
-                <h2 className="text-2xl font-bold text-foreground md:text-3xl">{sec.title}</h2>
+              <Reveal key={sec.title} delay={i * 60} className={i === 0 ? "" : "mt-12"}>
+                <p className="font-serif text-lg italic text-primary/90">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-foreground md:text-3xl">{sec.title}</h2>
                 {sec.paragraphs.map((p) => (
                   <p key={p.slice(0, 40)} className="mt-4 text-lg text-muted-foreground">
                     {p}
@@ -75,16 +64,18 @@ export function ServiceDetailPage({ service }: { service: LandingService }) {
             ))}
 
             {detail.steps && (
-              <Reveal className="mt-12">
-                <h2 className="text-2xl font-bold text-foreground">{copy.how}</h2>
-                <ol className="mt-6 space-y-4">
+              <Reveal className="mt-14">
+                <h2 className="text-2xl font-bold text-foreground md:text-3xl">{copy.how}</h2>
+                <ol className="relative mt-8 space-y-8 before:absolute before:bottom-4 before:left-[1.15rem] before:top-4 before:w-px before:bg-gradient-to-b before:from-primary/60 before:via-border before:to-transparent">
                   {detail.steps.map((step, i) => (
-                    <li key={step.title} className="surface-card flex gap-4 p-5 md:p-6">
-                      <span className="font-serif text-2xl italic text-primary">0{i + 1}</span>
-                      <span>
-                        <span className="font-display font-bold text-foreground">{step.title}</span>
-                        <p className="mt-1 text-muted-foreground">{step.text}</p>
+                    <li key={step.title} className="relative flex gap-5">
+                      <span className="relative z-[1] grid size-10 shrink-0 place-items-center rounded-full bg-primary font-display text-sm font-extrabold text-primary-foreground shadow-[0_0_0_5px_var(--background)]">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
+                      <div className="surface-card flex-1 p-5 md:p-6">
+                        <span className="font-display font-bold text-foreground">{step.title}</span>
+                        <p className="mt-1.5 text-muted-foreground">{step.text}</p>
+                      </div>
                     </li>
                   ))}
                 </ol>
@@ -92,16 +83,20 @@ export function ServiceDetailPage({ service }: { service: LandingService }) {
             )}
 
             {detail.checklist && (
-              <Reveal className="mt-12">
-                <h2 className="text-2xl font-bold text-foreground">{copy.docs}</h2>
-                <ul className="mt-6 space-y-3">
-                  {detail.checklist.map((item) => (
-                    <li key={item} className="flex gap-3 text-muted-foreground">
-                      <Check className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+              <Reveal className="mt-14">
+                <div className="rounded-xl border border-primary/30 bg-primary/[0.07] p-6 md:p-8">
+                  <h2 className="text-2xl font-bold text-foreground">{copy.docs}</h2>
+                  <ul className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2">
+                    {detail.checklist.map((item) => (
+                      <li key={item} className="flex gap-3 text-foreground/90">
+                        <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary/20">
+                          <Check className="size-4 text-primary" aria-hidden="true" />
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </Reveal>
             )}
           </div>
@@ -142,6 +137,19 @@ export function ServiceDetailPage({ service }: { service: LandingService }) {
               </Reveal>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-primary/[0.06]">
+        <div className="container-page flex flex-col items-center gap-6 py-14 text-center md:py-16">
+          <h2 className="max-w-2xl font-display text-2xl font-extrabold text-foreground md:text-3xl">
+            {copy.bandTitle}
+          </h2>
+          <p className="max-w-xl text-muted-foreground">{copy.bandLead}</p>
+          <BookButton service={service.id} variant="hero" size="xl">
+            {copy.bandCta}
+            <ArrowRight aria-hidden="true" />
+          </BookButton>
         </div>
       </section>
     </>

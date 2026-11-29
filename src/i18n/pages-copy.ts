@@ -242,6 +242,9 @@ const ru = {
     request: "Задать вопрос",
     all: "Все услуги",
     other: "Другие услуги",
+    bandTitle: "Не уверены, что эта услуга вам подходит?",
+    bandLead: "Расскажите о своей ситуации — проверим документы и предложим оптимальный вариант. Консультация бесплатна.",
+    bandCta: "Задать вопрос",
   },
   article: {
     eyebrow: "Статья",
@@ -506,6 +509,9 @@ const pl: typeof ru = {
     request: "Zadaj pytanie",
     all: "Wszystkie usługi",
     other: "Inne usługi",
+    bandTitle: "Nie masz pewności, że ta usługa Ci pasuje?",
+    bandLead: "Opowiedz o swojej sytuacji — sprawdzimy dokumenty i zaproponujemy optymalny wariant. Konsultacja jest bezpłatna.",
+    bandCta: "Zadaj pytanie",
   },
   article: {
     eyebrow: "Artykuł",
@@ -768,6 +774,9 @@ const uk: typeof ru = {
     request: "Задати питання",
     all: "Усі послуги",
     other: "Інші послуги",
+    bandTitle: "Не впевнені, що ця послуга вам підходить?",
+    bandLead: "Розкажіть про свою ситуацію — перевіримо документи і запропонуємо оптимальний варіант. Консультація безкоштовна.",
+    bandCta: "Задати питання",
   },
   article: {
     eyebrow: "Стаття",
