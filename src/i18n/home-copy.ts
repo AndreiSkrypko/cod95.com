@@ -14,7 +14,7 @@ const ru = {
   offers: {
     eyebrow: "Направления",
     title: "Услуги",
-    lead: "Курс, работа в Европе и документы для легального пребывания.",
+    lead: "Обучение КОД 95 в Польше и Литве, карта водителя, консультации по документам.",
     variants: "Возможные варианты обучения:",
     reply: "Ответ в рабочее время",
     all: "Все услуги →",
@@ -24,36 +24,6 @@ const ru = {
       title: "Не знаете, что выбрать?",
       text: "Ответьте на два вопроса — подберём курс под вашу категорию и дату выдачи прав.",
       cta: "Подобрать курс",
-    },
-    items: {
-      employment: {
-        title: "Работа водителем в Европе",
-        text: "Официальное трудоустройство по территории ЕС после обучения.",
-        points: ["Проверенные перевозчики-партнёры", "Помощь с опытом и без опыта"],
-        cta: "Найти работу",
-        alt: "Водитель у тягача на площадке в сумерках",
-      },
-      "short-course": {
-        title: "Короткий курс обучения",
-        text: "Для водителей, у которых категория «С» получена до 09.09.2009.",
-        points: ["3–5 рабочих дней", "Экзамен сдавать не нужно"],
-        cta: "Узнать стоимость",
-        alt: "Учебный класс с видом на город",
-      },
-      "long-course": {
-        title: "Длинный курс обучения",
-        text: "Для водителей, у которых категория «С» получена после 09.09.2009.",
-        points: ["Стационарный", "Онлайн", "Без экзамена — по ситуации"],
-        cta: "Узнать стоимость",
-        alt: "Учебный автопарк на площадке",
-      },
-      residence: {
-        title: "ВНЖ и карта побыту",
-        text: "Документы для легальной жизни и работы в Польше — вместо отдельной чип-карты.",
-        points: ["Подбор основания", "Подача и контроль сроков", "Сопровождение семьи"],
-        cta: "Задать вопрос",
-        alt: "Вечерняя улица у жилых домов",
-      },
     },
   },
   consult: {
@@ -163,7 +133,7 @@ const pl: typeof ru = {
   offers: {
     eyebrow: "Kierunki",
     title: "Usługi",
-    lead: "Kurs, praca w Europie i dokumenty do legalnego pobytu.",
+    lead: "Szkolenie KOD 95 w Polsce i na Litwie, karta kierowcy, konsultacje dotyczące dokumentów.",
     variants: "Możliwe warianty szkolenia:",
     reply: "Odpowiedź w godzinach pracy",
     all: "Wszystkie usługi →",
@@ -173,36 +143,6 @@ const pl: typeof ru = {
       title: "Nie wiesz, co wybrać?",
       text: "Odpowiedz na dwa pytania — dobierzemy kurs pod twoją kategorię i datę wydania praw.",
       cta: "Dobierz kurs",
-    },
-    items: {
-      employment: {
-        title: "Praca kierowcy w Europie",
-        text: "Oficjalne zatrudnienie na terenie UE po szkoleniu.",
-        points: ["Sprawdzeni przewoźnicy-partnerzy", "Pomoc z doświadczeniem i bez"],
-        cta: "Znajdź pracę",
-        alt: "Kierowca przy ciągniku na placu o zmierzchu",
-      },
-      "short-course": {
-        title: "Krótki kurs",
-        text: "Dla kierowców z kategorią C uzyskaną przed 09.09.2009.",
-        points: ["3–5 dni roboczych", "Bez egzaminu"],
-        cta: "Sprawdź cenę",
-        alt: "Sala szkoleniowa z widokiem na miasto",
-      },
-      "long-course": {
-        title: "Długi kurs",
-        text: "Dla kierowców z kategorią C uzyskaną po 09.09.2009.",
-        points: ["Stacjonarny", "Online", "Bez egzaminu — zależnie od sytuacji"],
-        cta: "Sprawdź cenę",
-        alt: "Flota szkoleniowa na placu",
-      },
-      residence: {
-        title: "Pobyt i karta pobytu",
-        text: "Dokumenty do legalnego życia i pracy w Polsce.",
-        points: ["Dobór podstawy", "Złożenie i terminy", "Wsparcie dla rodziny"],
-        cta: "Zadaj pytanie",
-        alt: "Wieczorna ulica przy domach",
-      },
     },
   },
   consult: {
@@ -311,7 +251,7 @@ const uk: typeof ru = {
   offers: {
     eyebrow: "Напрямки",
     title: "Послуги",
-    lead: "Курс, робота в Європі і документи для легального перебування.",
+    lead: "Навчання КОД 95 у Польщі та Литві, картка водія, консультації щодо документів.",
     variants: "Можливі варіанти навчання:",
     reply: "Відповідь у робочий час",
     all: "Усі послуги →",
@@ -321,36 +261,6 @@ const uk: typeof ru = {
       title: "Не знаєте, що обрати?",
       text: "Дайте відповідь на два питання — підберемо курс під вашу категорію та дату видачі прав.",
       cta: "Підібрати курс",
-    },
-    items: {
-      employment: {
-        title: "Робота водієм у Європі",
-        text: "Офіційне працевлаштування на території ЄС після навчання.",
-        points: ["Перевірені перевізники-партнери", "Допомога з досвідом і без"],
-        cta: "Знайти роботу",
-        alt: "Водій біля тягача на майданчику в сутінках",
-      },
-      "short-course": {
-        title: "Короткий курс",
-        text: "Для водіїв, у яких категорію C отримано до 09.09.2009.",
-        points: ["3–5 робочих днів", "Іспит складати не потрібно"],
-        cta: "Дізнатися вартість",
-        alt: "Навчальний клас з видом на місто",
-      },
-      "long-course": {
-        title: "Довгий курс",
-        text: "Для водіїв, у яких категорію C отримано після 09.09.2009.",
-        points: ["Стаціонарний", "Онлайн", "Без іспиту — за ситуацією"],
-        cta: "Дізнатися вартість",
-        alt: "Навчальний автопарк на майданчику",
-      },
-      residence: {
-        title: "ВНП і карта побиту",
-        text: "Документи для легального життя і роботи в Польщі.",
-        points: ["Підбір підстави", "Подання і контроль строків", "Супровід родини"],
-        cta: "Задати питання",
-        alt: "Вечірня вулиця біля житлових будинків",
-      },
     },
   },
   consult: {

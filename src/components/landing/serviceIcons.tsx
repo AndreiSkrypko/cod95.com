@@ -1,6 +1,7 @@
 import {
   CreditCard,
   GraduationCap,
+  MessagesSquare,
   RefreshCw,
   Sparkles,
   Timer,
@@ -15,4 +16,5 @@ export const SERVICE_ICONS: Record<ServiceId, LucideIcon> = {
   "code95-lt-long": Sparkles,
   "driver-card": CreditCard,
   "lt-retrain": RefreshCw,
+  consultations: MessagesSquare,
 };

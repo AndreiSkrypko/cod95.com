@@ -78,7 +78,7 @@ const pl: Record<ArticleSlug, ArticleText> = {
         title: "Legalny wjazd i pobyt",
         paragraphs: [
           "Szkolenie nie zastępuje zasad wizowych: na daty kursu musisz mieć legalną podstawę pobytu w Polsce.",
-          "Jeśli potrzebne jest zaproszenie od pracodawcy albo karta pobytu — to osobna usługa, ale można ją połączyć z przygotowaniem do KOD 95, żeby nie jechać dwa razy.",
+          "W sprawach legalizacji pobytu zalecamy zwracać się do wyspecjalizowanych prawników — podpowiedzą aktualne podstawy i wymagania.",
         ],
       },
       {
@@ -86,7 +86,7 @@ const pl: Record<ArticleSlug, ArticleText> = {
         paragraphs: [
           "Polecamy nocleg obok centrum — podpowiemy sprawdzone opcje.",
           "Płatność według umowy, możliwa rata; pracodawca może opłacić kurs — ustalimy na konsultacji.",
-          "Po szkoleniu pomagamy z wymianą prawa jazdy na polskie i zatrudnieniem u partnerów, jeśli planujesz zostać w UE.",
+          "Jeśli planujesz pracować w UE dalej, na konsultacji podpowiemy, jakie dokumenty zawodowe będą potrzebne po szkoleniu.",
         ],
       },
     ],
@@ -216,7 +216,7 @@ const uk: Record<ArticleSlug, ArticleText> = {
         paragraphs: [
           "Рекомендуємо житло поруч із навчальним центром — підкажемо перевірені варіанти.",
           "Оплата за договором, можлива розстрочка; роботодавець може оплатити курс — уточнимо на консультації.",
-          "Після навчання допомагаємо із заміною прав на польські і працевлаштуванням у партнерів-перевізників, якщо плануєте залишатися в ЄС.",
+          "Якщо плануєте працювати в ЄС і далі, на консультації підкажемо, які професійні документи знадобляться після навчання.",
         ],
       },
     ],
@@ -245,7 +245,7 @@ const uk: Record<ArticleSlug, ArticleText> = {
         title: "Коли обирають Польщу",
         paragraphs: [
           "Польський центр у Варшаві, іспит у WORD, супровід російською — звичний маршрут для водіїв з Білорусі та України.",
-          "Зручно, якщо ви вже плануєте працювати в польського перевізника, міняти права на польські або оформлювати ВНП.",
+          "Зручно, якщо ви плануєте працювати в польського перевізника або проходити навчання у Варшаві.",
         ],
       },
       {

@@ -32,6 +32,7 @@ const SERVICE_VISUALS: Record<ServiceId, PageVisual> = {
   "code95-lt-long": { src: europeMap, alt: "Первоначальная квалификация КОД 95 в Литве" },
   "driver-card": { src: classDetail, alt: "Подготовка документов для карты водителя" },
   "lt-retrain": { src: lifeNight, alt: "Рейс по европейской трассе" },
+  consultations: { src: consultOffice, alt: "Консультация в учебном центре BAZA" },
 };
 
 export function getServiceVisual(id: ServiceId): PageVisual {

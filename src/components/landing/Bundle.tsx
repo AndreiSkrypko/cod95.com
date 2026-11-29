@@ -3,7 +3,7 @@ import { BookButton } from "./BookingDialog";
 import truckCab from "@/assets/truck-cab.webp";
 import { Reveal } from "./Reveal";
 
-const STEPS = ["КОД 95", "Замена прав", "ВНЖ"];
+const STEPS = ["КОД 95", "Карта водителя", "Консультации"];
 
 export function Bundle() {
   return (
@@ -24,7 +24,7 @@ export function Bundle() {
               Скидка при <span className="accent-serif">пакете</span> услуг
             </h2>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
-              Закажите две услуги и больше — например, обучение на КОД 95 и замену прав — и получите
+              Закажите две услуги и больше — например, обучение на КОД 95 и оформление карты водителя — и получите
               персональную скидку. Размер рассчитаем на консультации.
             </p>
 

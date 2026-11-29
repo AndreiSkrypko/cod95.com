@@ -17,6 +17,7 @@ const NAV_SERVICE_IDS: ServiceId[] = [
   "code95-lt-long",
   "lt-retrain",
   "driver-card",
+  "consultations",
 ];
 import { BookButton, useBooking } from "./BookingDialog";
 import { LanguageMenu, LanguageSwitch } from "./LanguageSwitch";
@@ -30,9 +31,6 @@ const linkOnHero = `${linkBase} text-white/80 hover:text-white`;
 export function SiteHeader() {
   const openBooking = useBooking();
   const { locale, m } = useLocale();
-  const consultItem = SERVICES_CATALOG[locale].categories
-    .flatMap((c) => c.items)
-    .find((i) => i.action.kind === "book");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -101,17 +99,6 @@ export function SiteHeader() {
                           </Link>
                         </li>
                       ))}
-                      {consultItem && (
-                        <li>
-                          <button
-                            type="button"
-                            onClick={() => openBooking()}
-                            className="block w-full rounded-sm px-3 py-2 text-left text-[0.8125rem] font-medium leading-snug text-muted-foreground transition-colors hover:bg-primary/8 hover:text-foreground"
-                          >
-                            {consultItem.title}
-                          </button>
-                        </li>
-                      )}
                     </ul>
                   </div>
                 </div>
@@ -256,20 +243,6 @@ export function SiteHeader() {
                               </Link>
                             </li>
                           ))}
-                          {consultItem && (
-                            <li>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setOpen(false);
-                                  openBooking();
-                                }}
-                                className="block w-full py-2 pl-4 text-left text-sm text-muted-foreground transition-colors hover:text-foreground"
-                              >
-                                {consultItem.title}
-                              </button>
-                            </li>
-                          )}
                         </ul>
                       )}
                     </div>

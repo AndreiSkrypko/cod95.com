@@ -65,8 +65,8 @@ const ru = {
       a: "Да. Официальный договор, фиксированная цена, чеки на каждый платёж. Работодатель тоже может оплатить курс — подробности на консультации.",
     },
     {
-      q: "Помогаете ли с ВНЖ, приглашением и заменой прав?",
-      a: "Да. Карта побыту, приглашение от воеводы, обмен прав и трудоустройство — в одном окне. При пакете услуг действует скидка.",
+      q: "Чем карта водителя отличается от КОД 95?",
+      a: "Карта водителя нужна для цифрового тахографа — она фиксирует время работы и отдыха. КОД 95 подтверждает профессиональную квалификацию. Это разные документы для разных целей — поможем разобраться, что нужно именно вам.",
     },
   ],
   reviews: {
@@ -123,7 +123,7 @@ const ru = {
     titleBefore: "BAZA — ваш партнёр на пути в",
     titleAccent: "Европу",
     goalTitle: "Наша цель",
-    goal: "Помочь водителям-международникам легально работать в ЕС: КОД 95, документы, ВНЖ и выход на стабильный заработок.",
+    goal: "Помочь водителям-международникам легально работать в ЕС: профессиональная подготовка КОД 95, документы и поддержка на каждом этапе.",
     mission:
       "Сделать путь простым и предсказуемым: понятный курс, честная цена, поддержка на каждом этапе вместо хаоса с бумагами.",
     sameTeam:
@@ -137,7 +137,7 @@ const ru = {
       },
       {
         title: "Сопровождение",
-        text: "От первого звонка до документов на руках и, при необходимости, трудоустройства.",
+        text: "От первого звонка до документов на руках — менеджер на связи в рабочее время.",
       },
       {
         title: "Опыт в логистике",
@@ -210,7 +210,7 @@ const ru = {
   catalog: {
     eyebrow: "Наши услуги",
     title: "Полный каталог для водителей‑международников",
-    lead: "Обучение КОД 95, документы, ADR, ВНЖ и трудоустройство. Выберите направление — расскажем сроки и стоимость.",
+    lead: "Обучение КОД 95 в Польше и Литве, карта водителя для тахографа, консультации по профессиональным вопросам. Выберите направление — расскажем сроки и стоимость.",
   },
   service: {
     eyebrow: "Услуга",
@@ -263,7 +263,7 @@ const pl: typeof ru = {
     thanksTitle: "Dziękujemy za zgłoszenie — BAZA",
     thanksDescription: "Zgłoszenie przyjęte. Oddzwonimy w godzinach pracy.",
     servicesTitle: "Nasze usługi — BAZA",
-    servicesDescription: "Katalog usług BAZA: KOD 95, dokumenty, pobyt i zatrudnienie.",
+    servicesDescription: "Katalog usług BAZA: szkolenia KOD 95 w Polsce i na Litwie, karta kierowcy, konsultacje.",
     articlesTitle: "Artykuły o KOD 95 — BAZA",
     articlesDescription:
       "Praktyczne materiały o kursach KOD 95, dokumentach i wyjeździe do Warszawy.",
@@ -309,8 +309,8 @@ const pl: typeof ru = {
       a: "Tak. Oficjalna umowa, stała cena, potwierdzenie każdej wpłaty. Pracodawca też może opłacić kurs — szczegóły na konsultacji.",
     },
     {
-      q: "Pomagacie z pobytem, zaproszeniem i wymianą prawa jazdy?",
-      a: "Tak. Karta pobytu, zaproszenie od wojewody, wymiana prawa jazdy i zatrudnienie — w jednym miejscu. Przy pakiecie usług jest zniżka.",
+      q: "Czym karta kierowcy różni się od KOD 95?",
+      a: "Karta kierowcy jest potrzebna do tachografu cyfrowego — rejestruje czas pracy i odpoczynku. KOD 95 potwierdza kwalifikacje zawodowe. To różne dokumenty do różnych celów — pomożemy ustalić, czego potrzebujesz.",
     },
   ],
   reviews: {
@@ -381,7 +381,7 @@ const pl: typeof ru = {
       },
       {
         title: "Wsparcie",
-        text: "Od pierwszego telefonu do dokumentów w ręku i, jeśli trzeba, zatrudnienia.",
+        text: "Od pierwszego telefonu do dokumentów w ręku — menedżer jest w kontakcie w godzinach pracy.",
       },
       {
         title: "Doświadczenie w logistyce",
@@ -454,7 +454,7 @@ const pl: typeof ru = {
   catalog: {
     eyebrow: "Nasze usługi",
     title: "Pełny katalog dla kierowców międzynarodowych",
-    lead: "Szkolenie KOD 95, dokumenty, ADR, pobyt i zatrudnienie. Wybierz kierunek — powiemy terminy i cenę.",
+    lead: "Szkolenie KOD 95 w Polsce i na Litwie, karta kierowcy do tachografu, konsultacje zawodowe. Wybierz kierunek — powiemy terminy i cenę.",
   },
   service: {
     eyebrow: "Usługa",
@@ -506,7 +506,7 @@ const uk: typeof ru = {
     thanksTitle: "Дякуємо за заявку — BAZA",
     thanksDescription: "Заявку прийнято. Передзвонимо в робочий час.",
     servicesTitle: "Наші послуги — BAZA",
-    servicesDescription: "Каталог послуг BAZA: КОД 95, документи, ВНП і працевлаштування.",
+    servicesDescription: "Каталог послуг BAZA: навчання КОД 95 у Польщі та Литві, картка водія, консультації.",
     articlesTitle: "Статті про КОД 95 — BAZA",
     articlesDescription: "Практичні матеріали про курси КОД 95, документи і поїздку до Варшави.",
   },
@@ -551,8 +551,8 @@ const uk: typeof ru = {
       a: "Так. Офіційний договір, фіксована ціна, чеки на кожен платіж. Роботодавець теж може оплатити курс — подробиці на консультації.",
     },
     {
-      q: "Чи допомагаєте з ВНП, запрошенням і заміною прав?",
-      a: "Так. Карта побиту, запрошення від воєводи, обмін прав і працевлаштування — в одному вікні. За пакета послуг діє знижка.",
+      q: "Чим картка водія відрізняється від КОД 95?",
+      a: "Картка водія потрібна для цифрового тахографа — вона фіксує час роботи та відпочинку. КОД 95 підтверджує професійну кваліфікацію. Це різні документи для різних цілей — допоможемо розібратися, що потрібно саме вам.",
     },
   ],
   reviews: {
@@ -609,7 +609,7 @@ const uk: typeof ru = {
     titleBefore: "BAZA — ваш партнер на шляху в",
     titleAccent: "Європу",
     goalTitle: "Наша мета",
-    goal: "Допомогти водіям-міжнародникам легально працювати в ЄС: КОД 95, документи, ВНП і вихід на стабільний заробіток.",
+    goal: "Допомогти водіям-міжнародникам легально працювати в ЄС: професійна підготовка КОД 95, документи і підтримка на кожному етапі.",
     mission:
       "Зробити шлях простим і передбачуваним: зрозумілий курс, чесна ціна, підтримка на кожному етапі замість хаосу з паперами.",
     sameTeam:
@@ -623,7 +623,7 @@ const uk: typeof ru = {
       },
       {
         title: "Супровід",
-        text: "Від першого дзвінка до документів у руках і, за потреби, працевлаштування.",
+        text: "Від першого дзвінка до документів у руках — менеджер на зв’язку в робочий час.",
       },
       {
         title: "Досвід у логістиці",
@@ -696,7 +696,7 @@ const uk: typeof ru = {
   catalog: {
     eyebrow: "Наші послуги",
     title: "Повний каталог для водіїв-міжнародників",
-    lead: "Навчання КОД 95, документи, ADR, ВНП і працевлаштування. Оберіть напрям — розкажемо строки і вартість.",
+    lead: "Навчання КОД 95 у Польщі та Литві, картка водія для тахографа, консультації з професійних питань. Оберіть напрям — розкажемо строки і вартість.",
   },
   service: {
     eyebrow: "Послуга",

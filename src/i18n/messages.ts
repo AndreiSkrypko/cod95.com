@@ -27,6 +27,10 @@ const ruServices: ServiceCopy = {
     title: "Литовский КОД 95 → Польский КОД 95",
     text: "Консультация и сопровождение: документы, подача заявления, условия определяются индивидуально.",
   },
+  consultations: {
+    title: "Консультации по профессиональным вопросам",
+    text: "Проверка документов и помощь в подготовке к работе водителем в Европе.",
+  },
 };
 
 const plServices: ServiceCopy = {
@@ -54,6 +58,10 @@ const plServices: ServiceCopy = {
     title: "Litewski KOD 95 → Polski KOD 95",
     text: "Konsultacja i wsparcie: dokumenty, złożenie wniosku — warunki indywidualnie.",
   },
+  consultations: {
+    title: "Konsultacje w sprawach zawodowych",
+    text: "Sprawdzenie dokumentów i pomoc w przygotowaniu do pracy kierowcy w Europie.",
+  },
 };
 
 const ukServices: ServiceCopy = {
@@ -80,6 +88,10 @@ const ukServices: ServiceCopy = {
   "lt-retrain": {
     title: "Литовський КОД 95 → Польський КОД 95",
     text: "Консультація та супровід: документи, подання заяви — умови визначаються індивідуально.",
+  },
+  consultations: {
+    title: "Консультації з професійних питань",
+    text: "Перевірка документів і допомога в підготовці до роботи водієм у Європі.",
   },
 };
 

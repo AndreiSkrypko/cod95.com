@@ -8,6 +8,7 @@ const pl: Record<ServiceId, string[]> = {
   "code95-lt-long": ["Litwa", "Kwalifikacja wstępna"],
   "driver-card": ["Tachograf", "Dokumenty"],
   "lt-retrain": ["Litwa → Polska", "Konsultacja"],
+  consultations: ["Dokumenty", "Konsultacja"],
 };
 
 const uk: Record<ServiceId, string[]> = {
@@ -17,6 +18,7 @@ const uk: Record<ServiceId, string[]> = {
   "code95-lt-long": ["Литва", "Первинна кваліфікація"],
   "driver-card": ["Тахограф", "Документи"],
   "lt-retrain": ["Литва → Польща", "Консультація"],
+  consultations: ["Документи", "Консультація"],
 };
 
 export function localizedTags(locale: Locale, id: ServiceId): string[] {
