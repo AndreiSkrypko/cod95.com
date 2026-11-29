@@ -13,6 +13,8 @@ function buildFormValues(payload: LeadPayload, formKey: BitrixFormKey): Record<s
     payload.serviceLabel ? `Услуга: ${payload.serviceLabel}` : "",
     payload.comment ? `Комментарий: ${payload.comment}` : "",
     `Страница: ${payload.pageUrl}`,
+    payload.locale ? `Язык: ${payload.locale}` : "",
+    payload.utm ? `UTM: ${payload.utm}` : "",
   ]
     .filter(Boolean)
     .join("\n");

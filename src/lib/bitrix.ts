@@ -50,6 +50,8 @@ export type LeadPayload = {
   serviceLabel: string;
   comment?: string;
   pageUrl: string;
+  locale?: string;
+  utm?: string;
 };
 
 export { submitBitrixLead } from "@/lib/bitrix-api";

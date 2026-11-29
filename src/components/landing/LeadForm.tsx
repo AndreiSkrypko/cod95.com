@@ -1,23 +1,15 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-import { SERVICES } from "@/content/landing";
 import { useLocale } from "@/i18n/locale";
 import { resolveBitrixFormKey } from "@/lib/bitrix";
 import { submitBitrixLead } from "@/lib/bitrix-api";
 import { BitrixClickEmbed, openBitrixClickForm } from "@/components/bitrix/BitrixClickEmbed";
+import { getUtmTags, formatUtmTags } from "@/lib/utm";
 
 function leadSchema(m: ReturnType<typeof useLocale>["m"]) {
   return z.object({
@@ -26,16 +18,12 @@ function leadSchema(m: ReturnType<typeof useLocale>["m"]) {
       .string()
       .trim()
       .regex(/^[+\d][\d\s()-]{7,20}$/, m.form.errPhone),
-    service: z.string().min(1, m.form.errService),
-    comment: z.string().trim().max(1000, m.form.errComment).optional(),
   });
 }
 
 type Errors = {
   name?: string;
   phone?: string;
-  service?: string;
-  comment?: string;
 };
 
 const fieldClass =
@@ -53,19 +41,16 @@ export function LeadForm({
   plain?: boolean;
 }) {
   const navigate = useNavigate();
-  const { m } = useLocale();
+  const { m, locale } = useLocale();
   const schema = leadSchema(m);
   const formTitle = title ?? m.form.title;
-  const [service, setService] = useState(defaultService);
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [submitFailed, setSubmitFailed] = useState(false);
   const [showBitrixEmbed, setShowBitrixEmbed] = useState(false);
+  const service = defaultService;
   const bitrixFormKey = resolveBitrixFormKey(service);
   const bitrixTriggerId = `${formId ?? "lead"}-b24`;
-
-  useEffect(() => {
-    setService(defaultService);
-  }, [defaultService]);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -75,8 +60,6 @@ export function LeadForm({
     const parsed = schema.safeParse({
       name: data.get("name"),
       phone: data.get("phone"),
-      service,
-      comment: data.get("comment") || undefined,
     });
     if (!parsed.success) {
       const next: Errors = {};
@@ -89,13 +72,13 @@ export function LeadForm({
     }
     setErrors({});
 
-    const serviceLabel =
-      m.services[parsed.data.service as keyof typeof m.services]?.title ?? parsed.data.service;
+    const serviceLabel = service
+      ? (m.services[service as keyof typeof m.services]?.title ?? service)
+      : "";
 
     const openBitrixWithContext = async () => {
-      const hint = [serviceLabel, parsed.data.comment].filter(Boolean).join(" — ");
       try {
-        const clip = [parsed.data.name, parsed.data.phone, hint].filter(Boolean).join("\n");
+        const clip = [parsed.data.name, parsed.data.phone, serviceLabel].filter(Boolean).join("\n");
         if (clip && navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(clip);
         }
@@ -106,7 +89,9 @@ export function LeadForm({
       await new Promise((r) => window.setTimeout(r, 400));
       const opened = await openBitrixClickForm(bitrixTriggerId);
       if (opened) {
-        toast.message(hint ? `${m.form.bitrixConfirm} ${hint}` : m.form.bitrixConfirm);
+        toast.message(
+          serviceLabel ? `${m.form.bitrixConfirm} ${serviceLabel}` : m.form.bitrixConfirm,
+        );
         return true;
       }
       return false;
@@ -115,7 +100,7 @@ export function LeadForm({
     const run = async () => {
       setSubmitting(true);
       try {
-        const formKey = resolveBitrixFormKey(parsed.data.service);
+        const formKey = service ? resolveBitrixFormKey(service) : "consult";
         const pageUrl = typeof window !== "undefined" ? window.location.href : "https://cod95.com";
         const isLocal =
           typeof window !== "undefined" &&
@@ -123,25 +108,30 @@ export function LeadForm({
 
         if (isLocal) {
           const opened = await openBitrixWithContext();
-          if (!opened) toast.error(m.form.errSubmit);
+          if (!opened) {
+            setSubmitFailed(true);
+            toast.error(m.form.errSubmit);
+          }
           return;
         }
 
+        const utm = formatUtmTags(getUtmTags());
         const result = await submitBitrixLead(formKey, {
           name: parsed.data.name,
           phone: parsed.data.phone,
           serviceLabel,
-          comment: parsed.data.comment,
           pageUrl,
+          locale,
+          ...(utm ? { utm } : {}),
         });
 
         if (result.ok) {
           form.reset();
-          setService(defaultService);
           void navigate({ to: "/spasibo" });
           return;
         }
 
+        setSubmitFailed(true);
         const opened = await openBitrixWithContext();
         if (!opened) toast.error(m.form.errSubmit);
       } finally {
@@ -150,6 +140,16 @@ export function LeadForm({
     };
 
     void run();
+  };
+
+  const openFallbackForm = () => {
+    setShowBitrixEmbed(true);
+    window.setTimeout(() => {
+      void openBitrixClickForm(bitrixTriggerId).then((opened) => {
+        if (opened) toast.message(m.form.bitrixFallback);
+        else toast.error(m.form.bitrixAltUnavailable);
+      });
+    }, 300);
   };
 
   return (
@@ -202,65 +202,20 @@ export function LeadForm({
           {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
         </div>
       </div>
-      <div className="mt-5 space-y-2">
-        <Label
-          htmlFor={`${formId ?? "lead"}-service`}
-          className="font-display font-semibold text-foreground"
-        >
-          {m.form.service}
-        </Label>
-        <Select value={service} onValueChange={setService}>
-          <SelectTrigger
-            id={`${formId ?? "lead"}-service`}
-            className={fieldClass}
-            aria-invalid={!!errors.service}
-          >
-            <SelectValue placeholder={m.form.servicePh} />
-          </SelectTrigger>
-          <SelectContent>
-            {SERVICES.map((o) => (
-              <SelectItem key={o.id} value={o.id}>
-                {m.services[o.id].title}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        {errors.service && <p className="text-sm text-destructive">{errors.service}</p>}
-      </div>
-      <div className="mt-5 space-y-2">
-        <Label
-          htmlFor={`${formId ?? "lead"}-comment`}
-          className="font-display font-semibold text-foreground"
-        >
-          {m.form.comment}
-        </Label>
-        <Textarea
-          id={`${formId ?? "lead"}-comment`}
-          name="comment"
-          rows={4}
-          placeholder={m.form.commentPh}
-          className="rounded-md border-input bg-background-deep/50 text-base transition-colors focus-visible:border-primary/60"
-        />
-      </div>
-      <Button type="submit" variant="hero" size="xl" className="mt-7 w-full" disabled={submitting}>
+      {service ? <input type="hidden" name="service" value={service} /> : null}
+      <Button type="submit" variant="hero" size="xl" className="mt-6 w-full" disabled={submitting}>
         {submitting ? m.form.submitting : m.form.submit}
       </Button>
       <p className="mt-4 text-sm text-ink-soft">{m.form.consent}</p>
-      <button
-        type="button"
-        className="mt-3 w-full text-center text-sm font-medium text-primary underline-offset-4 hover:underline"
-        onClick={() => {
-          setShowBitrixEmbed(true);
-          window.setTimeout(() => {
-            void openBitrixClickForm(bitrixTriggerId).then((opened) => {
-              if (opened) toast.message(m.form.bitrixFallback);
-              else toast.error(m.form.bitrixAltUnavailable);
-            });
-          }, 300);
-        }}
-      >
-        {m.form.bitrixAlt}
-      </button>
+      {submitFailed ? (
+        <button
+          type="button"
+          className="mt-3 w-full text-center text-sm font-medium text-primary underline-offset-4 hover:underline"
+          onClick={openFallbackForm}
+        >
+          {m.form.bitrixAlt}
+        </button>
+      ) : null}
       {showBitrixEmbed ? (
         <BitrixClickEmbed key={bitrixFormKey} formKey={bitrixFormKey} triggerId={bitrixTriggerId} />
       ) : null}
