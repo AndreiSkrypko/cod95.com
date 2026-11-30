@@ -99,6 +99,10 @@ export function Hero() {
       </div>
       <div className="hero-backdrop-scrim-dark" aria-hidden />
       <div className="hero-aura" aria-hidden />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[30%] bg-[linear-gradient(180deg,transparent_0%,oklch(0.18_0.03_260/55%)_55%,var(--background)_100%)]"
+      />
 
       <div className="container-page relative z-[1] flex min-h-svh flex-col gap-4 pt-page-intro pb-7 lg:pb-8">
         <PageBreadcrumbs className="[--accent-foreground:var(--primary-glow)]" />
