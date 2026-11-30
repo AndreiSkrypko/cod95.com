@@ -49,9 +49,22 @@ export function StoryBlock() {
   const { locale } = useLocale();
   const story = HOME[locale].story;
   return (
-    <section className="home-band section-y text-foreground" aria-labelledby="home-story-title">
-      <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
-        <div className="flex flex-col">
+    <section
+      className="home-band section-y relative overflow-hidden text-foreground"
+      aria-labelledby="home-story-title"
+    >
+      <img
+        src={storyGlobeCard}
+        alt={story.imageAlt}
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[70%_center] opacity-80"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent lg:via-background/40"
+      />
+      <div className="container-page relative">
+        <div className="flex max-w-xl flex-col">
           <Reveal>
             <p className="eyebrow eyebrow-rule">{story.eyebrow}</p>
             <h2 id="home-story-title" className="type-section-title mt-4">
@@ -70,14 +83,6 @@ export function StoryBlock() {
             </Button>
           </Reveal>
         </div>
-        <Reveal delay={80} variant="clip" className="overflow-hidden rounded-md shadow-lift">
-          <img
-            src={storyGlobeCard}
-            alt={story.imageAlt}
-            loading="lazy"
-            className="aspect-[4/3] w-full object-cover object-[62%_center] lg:self-center"
-          />
-        </Reveal>
       </div>
     </section>
   );
@@ -203,9 +208,20 @@ export function ConsultSplit() {
   const { locale } = useLocale();
   const consult = HOME[locale].consult;
   return (
-    <section className="home-band-warm section-y border-t border-border">
-      <div className="container-page grid items-center gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]">
-        <div>
+    <section className="home-band-warm section-y relative overflow-hidden border-t border-border">
+      <img
+        loading="lazy"
+        decoding="async"
+        src={consultOffice}
+        alt={consult.imageAlt}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] opacity-70"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/45"
+      />
+      <div className="container-page relative">
+        <div className="max-w-xl">
           <h2 className="font-display text-4xl font-extrabold md:text-5xl">{consult.title}</h2>
           <div className="mt-5 space-y-4 text-lg text-muted-foreground">
             <p>{consult.p1}</p>
@@ -214,16 +230,6 @@ export function ConsultSplit() {
           <BookButton variant="hero" size="xl" className="mt-8">
             {consult.cta}
           </BookButton>
-        </div>
-        <div className="overflow-hidden rounded-md shadow-card">
-          <img
-            loading="lazy"
-            decoding="async"
-
-            src={consultOffice}
-            alt={consult.imageAlt}
-            className="aspect-[16/10] max-h-72 w-full object-cover"
-          />
         </div>
       </div>
     </section>
@@ -287,29 +293,36 @@ export function Perks() {
   const perks = HOME[locale].perks;
   const consultCta = HOME[locale].consult.cta;
   return (
-    <section id="advantages" className="home-band-warm section-y border-t border-border">
-      <div className="container-page">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <Reveal>
-            <p className="eyebrow eyebrow-rule">{perks.eyebrow}</p>
-            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight md:text-5xl">
-              {perks.title}
-            </h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-muted">{perks.lead}</p>
-            <BookButton variant="hero" size="xl" className="mt-7">
-              {consultCta}
-              <ArrowRight aria-hidden />
-            </BookButton>
-          </Reveal>
-          <Reveal delay={80} variant="clip" className="overflow-hidden rounded-md shadow-lift">
-            <img
-              src={perksMapClipboard}
-              alt={perks.imageAlt}
-              loading="lazy"
-              className="aspect-[16/9] w-full object-cover"
-            />
-          </Reveal>
-        </div>
+    <section
+      id="advantages"
+      className="home-band-warm section-y relative overflow-hidden border-t border-border"
+    >
+      <img
+        src={perksMapClipboard}
+        alt={perks.imageAlt}
+        loading="lazy"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[75%_top] opacity-70"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent lg:via-background/30"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-background via-background/85 to-transparent"
+      />
+      <div className="container-page relative">
+        <Reveal>
+          <p className="eyebrow eyebrow-rule">{perks.eyebrow}</p>
+          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight md:text-5xl">
+            {perks.title}
+          </h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-muted">{perks.lead}</p>
+          <BookButton variant="hero" size="xl" className="mt-7">
+            {consultCta}
+            <ArrowRight aria-hidden />
+          </BookButton>
+        </Reveal>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {perks.items.map((p, i) => {
             const Icon = PERK_ICONS[i % PERK_ICONS.length]!;
