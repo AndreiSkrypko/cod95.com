@@ -889,43 +889,22 @@
 }
 
 /* Интерактив: фары тягача в hero моргают при наведении на грузовик */
-.hero-truck-hotzone {
-  pointer-events: auto;
-  position: absolute;
-  left: 50%;
-  top: 36%;
-  width: 46%;
-  height: 48%;
-  pointer-events: none;
-}
 .hero-headlight {
   position: absolute;
-  width: 17%;
   aspect-ratio: 1;
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgb(255 255 235 / 95%) 0%,
-    rgb(255 236 170 / 72%) 38%,
-    transparent 72%
+    rgb(255 255 240 / 100%) 0%,
+    rgb(255 244 200 / 85%) 22%,
+    rgb(255 236 170 / 40%) 45%,
+    transparent 68%
   );
   opacity: 0;
   filter: blur(1px);
 }
-.hero-headlight-left {
-  left: 9%;
-  top: 76%;
-}
-.hero-headlight-right {
-  left: 54%;
-  top: 76%;
-}
 .hero-headlight-beam {
   position: absolute;
-  left: 5%;
-  top: 78%;
-  width: 56%;
-  height: 34%;
   background: linear-gradient(
     180deg,
     transparent 0%,

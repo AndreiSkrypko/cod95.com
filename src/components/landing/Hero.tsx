@@ -1,21 +1,21 @@
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Building2, MapPin, Warehouse } from "lucide-react";
+import { ArrowRight, Building2, MapPin, Warehouse } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageBreadcrumbs } from "@/components/layout/PageBreadcrumbs";
 import { BookButton } from "./BookingDialog";
 import heroTruck from "@/assets/hero-globe-baza.webp";
 import { useLocale } from "@/i18n/locale";
-import { CountryFlag } from "@/components/CountryFlag";
-import type { ServiceId } from "@/content/landing";
 
-const PROGRAM_IDS = [
-  "short-course",
-  "long-course",
-  "code95-lt-short",
-  "code95-lt-long",
-] as const satisfies readonly ServiceId[];
 const ADVANTAGE_ICONS = [Building2, Warehouse, MapPin] as const;
+
+/* Позиции элементов в долях исходной картинки (1280×720) */
+const IMG_W = 1280;
+const IMG_H = 720;
+const TRUCK_RECT = { x: 0.5, y: 0.42, w: 0.43, h: 0.5 };
+const LIGHT_LEFT = { x: 0.524, y: 0.769 };
+const LIGHT_RIGHT = { x: 0.664, y: 0.758 };
+const BEAM_SPAN = { x: 0.44, y: 0.8, w: 0.26, h: 0.15 };
 
 function useParallax<T extends HTMLElement>(speed = 0.15) {
   const ref = useRef<T>(null);
@@ -39,23 +39,79 @@ function useParallax<T extends HTMLElement>(speed = 0.15) {
   return ref;
 }
 
-/** Первый экран: ночное фото + программы на стекле внизу того же экрана. */
+/** Первый экран: ночное фото + текстовый оффер; фары тягача моргают при наведении. */
 export function Hero() {
   const photo = useParallax<HTMLDivElement>();
-  const hotzone = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const { m } = useLocale();
   const advantages = m.bazaAdvantages;
 
-  const onHeroMouseMove = (event: MouseEvent<HTMLElement>) => {
-    const zone = hotzone.current;
+  /* Точная привязка фар и зоны тягача к пикселям картинки с учётом object-fit: cover */
+  useEffect(() => {
+    const backdrop = photo.current;
+    const img = imgRef.current;
+    if (!backdrop || !img) return;
+
+    const place = () => {
+      const bw = backdrop.clientWidth;
+      const bh = backdrop.clientHeight;
+      if (!bw || !bh) return;
+      const scale = Math.max(bw / IMG_W, bh / IMG_H);
+      const rw = IMG_W * scale;
+      const rh = IMG_H * scale;
+      const posX = parseFloat(getComputedStyle(img).objectPosition) / 100 || 0.58;
+      const ox = (bw - rw) * posX;
+      const oy = (bh - rh) / 2;
+
+      const px = (fx: number) => ox + fx * rw;
+      const py = (fy: number) => oy + fy * rh;
+
+      const setBox = (selector: string, cx: number, cy: number, sizeFrac: number) => {
+        const el = backdrop.querySelector<HTMLElement>(selector);
+        if (!el) return;
+        const size = sizeFrac * rw;
+        el.style.left = `${px(cx) - size / 2}px`;
+        el.style.top = `${py(cy) - size / 2}px`;
+        el.style.width = `${size}px`;
+      };
+      setBox(".hero-headlight-left", LIGHT_LEFT.x, LIGHT_LEFT.y, 0.026);
+      setBox(".hero-headlight-right", LIGHT_RIGHT.x, LIGHT_RIGHT.y, 0.026);
+
+      const beam = backdrop.querySelector<HTMLElement>(".hero-headlight-beam");
+      if (beam) {
+        beam.style.left = `${px(BEAM_SPAN.x)}px`;
+        beam.style.top = `${py(BEAM_SPAN.y)}px`;
+        beam.style.width = `${BEAM_SPAN.w * rw}px`;
+        beam.style.height = `${BEAM_SPAN.h * rh}px`;
+      }
+    };
+
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [photo]);
+
+  const onHeroMouseMove = (event: React.MouseEvent<HTMLElement>) => {
     const section = event.currentTarget;
-    if (!zone) return;
-    const r = zone.getBoundingClientRect();
+    const backdrop = photo.current;
+    if (!backdrop) return;
+    const bRect = backdrop.getBoundingClientRect();
+    const scale = Math.max(backdrop.clientWidth / IMG_W, backdrop.clientHeight / IMG_H);
+    const rw = IMG_W * scale;
+    const rh = IMG_H * scale;
+    const img = imgRef.current;
+    const posX = (img ? parseFloat(getComputedStyle(img).objectPosition) / 100 : 0.58) || 0.58;
+    const ox = (backdrop.clientWidth - rw) * posX;
+    const oy = (backdrop.clientHeight - rh) / 2;
+    const tx = bRect.left + ox + TRUCK_RECT.x * rw;
+    const ty = bRect.top + oy + TRUCK_RECT.y * rh;
+    const tw = TRUCK_RECT.w * rw;
+    const th = TRUCK_RECT.h * rh;
     const inside =
-      event.clientX >= r.left &&
-      event.clientX <= r.right &&
-      event.clientY >= r.top &&
-      event.clientY <= r.bottom;
+      event.clientX >= tx &&
+      event.clientX <= tx + tw &&
+      event.clientY >= ty &&
+      event.clientY <= ty + th;
     section.classList.toggle("is-truck-hover", inside);
   };
 
@@ -69,30 +125,29 @@ export function Hero() {
     >
       <div ref={photo} className="hero-backdrop">
         <img
+          ref={imgRef}
           src={heroTruck}
           alt=""
-          width={1672}
-          height={941}
+          width={IMG_W}
+          height={IMG_H}
           fetchPriority="high"
           className="hero-backdrop-photo"
         />
-        <div ref={hotzone} className="hero-truck-hotzone" aria-hidden>
-          <span className="hero-headlight hero-headlight-left" />
-          <span className="hero-headlight hero-headlight-right" />
-          <span className="hero-headlight-beam" />
-        </div>
+        <span className="hero-headlight hero-headlight-left" aria-hidden />
+        <span className="hero-headlight hero-headlight-right" aria-hidden />
+        <span className="hero-headlight-beam" aria-hidden />
       </div>
       <div className="hero-backdrop-scrim-dark" aria-hidden />
       <div className="hero-aura" aria-hidden />
 
       <div className="container-page relative z-[1] flex min-h-svh flex-col gap-4 pt-page-intro pb-7 lg:pb-8">
         <PageBreadcrumbs className="[--accent-foreground:var(--primary-glow)]" />
-        <div className="grid flex-1 items-center gap-10 lg:grid-cols-[minmax(0,21fr)_minmax(0,20fr)] lg:gap-8 xl:gap-14">
-          <div className="max-w-xl lg:max-w-none">
+        <div className="flex flex-1 items-center">
+          <div className="max-w-xl">
             <h1 className="type-hero-display text-hero-foreground">
               {m.hero.headline}
               <br />
-              <span className="hero-serif-accent">{m.hero.line2}</span>
+              <span className="text-primary-glow">{m.hero.line2}</span>
             </h1>
             <p className="type-subtitle hero-copy mt-2.5 lg:mt-3 text-hero-foreground">
               {m.hero.subtitle}
@@ -119,67 +174,6 @@ export function Hero() {
                   </li>
                 );
               })}
-            </ul>
-          </div>
-
-          <div
-            id="programs"
-            className="mt-8 scroll-mt-24 lg:mt-0"
-            aria-labelledby="home-programs-title"
-          >
-            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-              <div>
-                <h2
-                  id="home-programs-title"
-                  className="font-display text-lg font-extrabold tracking-tight text-hero-foreground lg:text-xl"
-                >
-                  {m.hero.programsTitle}
-                </h2>
-                <p className="mt-0.5 text-sm text-hero-ink/75">{m.hero.programsLead}</p>
-              </div>
-              <Link
-                to="/informaciya"
-                hash="kurs"
-                className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md border border-primary/40 bg-primary/15 px-4 py-2 font-display text-[0.8125rem] font-bold text-primary-glow backdrop-blur-md transition hover:bg-primary/25 hover:text-white max-sm:order-3 max-sm:w-full max-sm:justify-center lg:min-h-12"
-              >
-                {m.hero.coursePick}
-                <ArrowRight className="size-3.5" aria-hidden />
-              </Link>
-            </div>
-
-            <ul className="mt-3 flex flex-col gap-2 lg:mt-5 lg:grid lg:grid-cols-2 lg:gap-3 xl:gap-3.5">
-              {PROGRAM_IDS.map((serviceId, i) => (
-                <li key={serviceId}>
-                  <Link
-                    to="/uslugi/$serviceId"
-                    params={{ serviceId }}
-                    className={`hero-program-card hero-program-reveal hero-program-reveal-${i + 1} group relative flex h-full items-center gap-3 overflow-hidden rounded-md border border-white/15 bg-[oklch(0.19_0.03_262/55%)] px-3.5 py-2.5 backdrop-blur-xl transition-all duration-300 lg:min-h-[8.75rem] lg:flex-col lg:items-stretch lg:gap-0 lg:px-4 lg:py-4 xl:px-5`}
-                  >
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="mb-1 flex items-center gap-2 font-display text-[0.625rem] font-bold uppercase tracking-[0.14em] text-hero-muted lg:mb-1.5">
-                        <CountryFlag
-                          country={serviceId.startsWith("code95-lt") ? "lt" : "pl"}
-                          className="h-3.5 w-[1.3125rem]"
-                        />
-                        {serviceId.startsWith("code95-lt") ? m.hero.country.lt : m.hero.country.pl}
-                      </span>
-                      <span className="font-display text-[0.9375rem] font-extrabold leading-snug tracking-tight text-hero-foreground lg:text-base">
-                        {m.hero.tiles[i]!.label}
-                      </span>
-                      <span className="mt-1 hidden text-[0.8125rem] leading-snug text-hero-muted lg:mt-1.5 lg:block lg:flex-1">
-                        {m.hero.tiles[i]!.note}
-                      </span>
-                    </span>
-                    <span className="shrink-0 font-display text-[0.8125rem] font-extrabold tracking-wide text-primary-glow lg:mt-3 lg:text-sm">
-                      {m.hero.tiles[i]!.fact}
-                    </span>
-                    <ArrowUpRight
-                      className="size-4 shrink-0 text-primary-glow transition-transform duration-300 group-hover:rotate-45 lg:absolute lg:right-5 lg:top-4"
-                      aria-hidden
-                    />
-                  </Link>
-                </li>
-              ))}
             </ul>
           </div>
         </div>
