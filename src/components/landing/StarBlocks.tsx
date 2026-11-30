@@ -16,6 +16,7 @@ import lifeNight from "@/assets/life-night.webp";
 import offerResidence from "@/assets/offer-residence.webp";
 import consultOffice from "@/assets/consult-office.webp";
 import storyDocuments from "@/assets/story-documents.webp";
+import { getServiceVisual } from "@/content/serviceVisuals";
 import globeRoutesTruck from "@/assets/globe-routes-truck.webp";
 import { ContactAside } from "./ContactAside";
 import { BookButton, useBooking } from "./BookingDialog";
@@ -73,9 +74,19 @@ export function StoryBlock() {
 function OfferCard({ item }: { item: CatalogItem }) {
   const openBooking = useBooking();
   const isCourse = item.country === "pl" || item.country === "lt";
+  const visual = item.action.kind === "service" ? getServiceVisual(item.action.serviceId) : null;
   const inner = (
     <>
-      <span className="flex items-start justify-between gap-2">
+      {visual && (
+        <img
+          src={visual.src}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%] object-cover opacity-45 [mask-image:linear-gradient(to_right,transparent,black_78%)]"
+        />
+      )}
+      <span className="relative flex items-start justify-between gap-2">
         {isCourse ? (
           <span />
         ) : (
@@ -88,13 +99,13 @@ function OfferCard({ item }: { item: CatalogItem }) {
           className={item.country === "lt-pl" ? "[&>span]:h-4 [&>span]:w-6" : "h-4 w-6"}
         />
       </span>
-      <h3 className="mt-1.5 font-display text-lg font-extrabold leading-snug text-foreground">
+      <h3 className="relative mt-1.5 font-display text-lg font-extrabold leading-snug text-foreground">
         {item.title}
       </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-2">
+      <p className="relative mt-2 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-2">
         {item.short}
       </p>
-      <span className="mt-4 inline-flex items-center gap-1.5 font-display text-sm font-bold text-primary transition-all group-hover:gap-2.5">
+      <span className="relative mt-4 inline-flex items-center gap-1.5 font-display text-sm font-bold text-primary transition-all group-hover:gap-2.5">
         {item.cta}
         <ArrowRight className="size-3.5" aria-hidden />
       </span>

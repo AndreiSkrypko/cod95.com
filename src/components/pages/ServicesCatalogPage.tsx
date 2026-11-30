@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { BookButton } from "@/components/landing/BookingDialog";
 import { Reveal } from "@/components/landing/Reveal";
-import { PAGE_VISUALS } from "@/content/serviceVisuals";
+import { getServiceVisual, PAGE_VISUALS } from "@/content/serviceVisuals";
 import { useDocumentMeta } from "@/i18n/document";
 import { useLocale } from "@/i18n/locale";
 import { PAGES } from "@/i18n/pages-copy";
@@ -44,23 +44,33 @@ function CatalogCta({ item, compact }: { item: CatalogItem; compact?: boolean })
 const compactCtaClass = "mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary";
 
 function ProgramGridCard({ item, wholeCardLink }: { item: CatalogItem; wholeCardLink?: boolean }) {
+  const visual = item.action.kind === "service" ? getServiceVisual(item.action.serviceId) : null;
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-card px-4 py-4 shadow-sm sm:px-5">
-      <p className="flex items-start justify-between gap-2 text-[0.6875rem] font-semibold uppercase tracking-wide text-primary">
+      {visual && (
+        <img
+          src={visual.src}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-[62%] object-cover opacity-45 [mask-image:linear-gradient(to_right,transparent,black_78%)]"
+        />
+      )}
+      <p className="relative flex items-start justify-between gap-2 text-[0.6875rem] font-semibold uppercase tracking-wide text-primary">
         <span>{item.subtitle}</span>
         <CountryFlag
           country={item.country}
           className={item.country === "lt-pl" ? "[&>span]:h-4 [&>span]:w-6" : "h-4 w-6"}
         />
       </p>
-      <h3 className="mt-1.5 font-display text-base font-extrabold leading-snug text-foreground">
+      <h3 className="relative mt-1.5 font-display text-base font-extrabold leading-snug text-foreground">
         {item.title}
       </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-2">
+      <p className="relative mt-2 flex-1 text-sm leading-relaxed text-muted-foreground line-clamp-2">
         {item.short}
       </p>
       {wholeCardLink ? (
-        <span className={compactCtaClass}>
+        <span className={`relative ${compactCtaClass}`}>
           {item.cta}
           <ArrowRight className="size-3.5" aria-hidden />
         </span>
@@ -92,7 +102,16 @@ function CatalogServiceList({ items }: { items: CatalogItem[] }) {
                   ))}
                 </div>
               </div>
-              <div className="shrink-0 md:pt-1 md:text-right">
+              <div className="flex shrink-0 flex-col gap-4 md:pt-1 md:text-right">
+                {item.action.kind === "service" && (
+                  <img
+                    src={getServiceVisual(item.action.serviceId).src}
+                    alt=""
+                    aria-hidden
+                    loading="lazy"
+                    className="hidden aspect-[16/10] w-56 rounded-md border border-border object-cover md:block"
+                  />
+                )}
                 <CatalogCta item={item} />
               </div>
             </div>
