@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PageBreadcrumbs } from "@/components/layout/PageBreadcrumbs";
 import { BookButton } from "./BookingDialog";
 import heroTruck from "@/assets/hero-globe-baza.webp";
+import heroTruckLit from "@/assets/hero-truck-lit.webp";
 import { useLocale } from "@/i18n/locale";
 
 const ADVANTAGE_ICONS = [Building2, Warehouse, MapPin] as const;
@@ -13,9 +14,6 @@ const ADVANTAGE_ICONS = [Building2, Warehouse, MapPin] as const;
 const IMG_W = 1280;
 const IMG_H = 720;
 const TRUCK_RECT = { x: 0.5, y: 0.42, w: 0.43, h: 0.5 };
-const LIGHT_LEFT = { x: 0.524, y: 0.769 };
-const LIGHT_RIGHT = { x: 0.664, y: 0.758 };
-const BEAM_SPAN = { x: 0.44, y: 0.8, w: 0.26, h: 0.15 };
 
 function useParallax<T extends HTMLElement>(speed = 0.15) {
   const ref = useRef<T>(null);
@@ -45,51 +43,6 @@ export function Hero() {
   const imgRef = useRef<HTMLImageElement>(null);
   const { m } = useLocale();
   const advantages = m.bazaAdvantages;
-
-  /* Точная привязка фар и зоны тягача к пикселям картинки с учётом object-fit: cover */
-  useEffect(() => {
-    const backdrop = photo.current;
-    const img = imgRef.current;
-    if (!backdrop || !img) return;
-
-    const place = () => {
-      const bw = backdrop.clientWidth;
-      const bh = backdrop.clientHeight;
-      if (!bw || !bh) return;
-      const scale = Math.max(bw / IMG_W, bh / IMG_H);
-      const rw = IMG_W * scale;
-      const rh = IMG_H * scale;
-      const posX = parseFloat(getComputedStyle(img).objectPosition) / 100 || 0.58;
-      const ox = (bw - rw) * posX;
-      const oy = (bh - rh) / 2;
-
-      const px = (fx: number) => ox + fx * rw;
-      const py = (fy: number) => oy + fy * rh;
-
-      const setBox = (selector: string, cx: number, cy: number, sizeFrac: number) => {
-        const el = backdrop.querySelector<HTMLElement>(selector);
-        if (!el) return;
-        const size = sizeFrac * rw;
-        el.style.left = `${px(cx) - size / 2}px`;
-        el.style.top = `${py(cy) - size / 2}px`;
-        el.style.width = `${size}px`;
-      };
-      setBox(".hero-headlight-left", LIGHT_LEFT.x, LIGHT_LEFT.y, 0.026);
-      setBox(".hero-headlight-right", LIGHT_RIGHT.x, LIGHT_RIGHT.y, 0.026);
-
-      const beam = backdrop.querySelector<HTMLElement>(".hero-headlight-beam");
-      if (beam) {
-        beam.style.left = `${px(BEAM_SPAN.x)}px`;
-        beam.style.top = `${py(BEAM_SPAN.y)}px`;
-        beam.style.width = `${BEAM_SPAN.w * rw}px`;
-        beam.style.height = `${BEAM_SPAN.h * rh}px`;
-      }
-    };
-
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [photo]);
 
   const onHeroMouseMove = (event: React.MouseEvent<HTMLElement>) => {
     const section = event.currentTarget;
@@ -133,9 +86,14 @@ export function Hero() {
           fetchPriority="high"
           className="hero-backdrop-photo"
         />
-        <span className="hero-headlight hero-headlight-left" aria-hidden />
-        <span className="hero-headlight hero-headlight-right" aria-hidden />
-        <span className="hero-headlight-beam" aria-hidden />
+        <img
+          src={heroTruckLit}
+          alt=""
+          width={IMG_W}
+          height={IMG_H}
+          aria-hidden
+          className="hero-backdrop-photo hero-lit-photo"
+        />
       </div>
       <div className="hero-backdrop-scrim-dark" aria-hidden />
       <div className="hero-aura" aria-hidden />

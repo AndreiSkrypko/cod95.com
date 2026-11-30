@@ -888,36 +888,12 @@
   }
 }
 
-/* Интерактив: фары тягача в hero моргают при наведении на грузовик */
-.hero-headlight {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgb(255 255 240 / 100%) 0%,
-    rgb(255 244 200 / 85%) 22%,
-    rgb(255 236 170 / 40%) 45%,
-    transparent 68%
-  );
+
+/* Интерактив: при наведении на тягач фары моргают — проявляется версия фото с горящими фарами */
+.hero-lit-photo {
   opacity: 0;
-  filter: blur(1px);
 }
-.hero-headlight-beam {
-  position: absolute;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgb(255 244 200 / 22%) 45%,
-    rgb(255 244 200 / 32%) 62%,
-    transparent 100%
-  );
-  clip-path: polygon(0 0, 100% 38%, 100% 72%, 0 26%);
-  opacity: 0;
-  filter: blur(4px);
-}
-.is-truck-hover .hero-headlight,
-.is-truck-hover .hero-headlight-beam {
+.is-truck-hover .hero-lit-photo {
   animation: hero-headlight-flash 1.4s ease-in-out infinite;
 }
 @keyframes hero-headlight-flash {
@@ -941,8 +917,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-truck-hover .hero-headlight,
-  .is-truck-hover .hero-headlight-beam {
+  .is-truck-hover .hero-lit-photo {
     animation: none;
     opacity: 0.9;
   }
