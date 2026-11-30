@@ -1,6 +1,17 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  ClipboardList,
+  GraduationCap,
+  Languages,
+  Route,
+  ScrollText,
+  Truck,
+  Warehouse,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HOME } from "@/i18n/home-copy";
 import { PAGES } from "@/i18n/pages-copy";
@@ -17,7 +28,8 @@ import offerResidence from "@/assets/offer-residence.webp";
 import consultOffice from "@/assets/consult-office.webp";
 import storyDocuments from "@/assets/story-documents.webp";
 import { getServiceVisual } from "@/content/serviceVisuals";
-import globeRoutesTruck from "@/assets/globe-routes-truck.webp";
+import storyGlobeCard from "@/assets/story-globe-card.webp";
+import perksMapClipboard from "@/assets/perks-map-clipboard.webp";
 import { ContactAside } from "./ContactAside";
 import { BookButton, useBooking } from "./BookingDialog";
 import { heroPhone, useLocale } from "@/i18n/locale";
@@ -38,7 +50,7 @@ export function StoryBlock() {
   const story = HOME[locale].story;
   return (
     <section className="home-band section-y text-foreground" aria-labelledby="home-story-title">
-      <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-14">
+      <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
         <div className="flex flex-col">
           <Reveal>
             <p className="eyebrow eyebrow-rule">{story.eyebrow}</p>
@@ -60,10 +72,10 @@ export function StoryBlock() {
         </div>
         <Reveal delay={80} variant="clip" className="overflow-hidden rounded-md shadow-lift">
           <img
-            src={globeRoutesTruck}
+            src={storyGlobeCard}
             alt={story.imageAlt}
             loading="lazy"
-            className="aspect-[16/11] w-full object-cover lg:aspect-auto lg:h-full"
+            className="aspect-[4/3] w-full object-cover object-[62%_center] lg:self-center"
           />
         </Reveal>
       </div>
@@ -259,49 +271,68 @@ export function Code95Block() {
 
 /** Scroll-driven parallax with inertia: the mover eases toward its scroll-driven target instead of snapping to it, so the descent feels smooth. No-op on mobile (track height collapses to content). */
 /** Раздел «Наши преимущества» на главной. */
+const PERK_ICONS = [
+  Building2,
+  Warehouse,
+  GraduationCap,
+  ScrollText,
+  Languages,
+  Truck,
+  Route,
+  ClipboardList,
+] as const;
+
 export function Perks() {
   const { locale } = useLocale();
   const perks = HOME[locale].perks;
+  const consultCta = HOME[locale].consult.cta;
   return (
     <section id="advantages" className="home-band-warm section-y border-t border-border">
       <div className="container-page">
-        <Reveal className="max-w-3xl">
-          <p className="eyebrow eyebrow-rule">{perks.eyebrow}</p>
-          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight md:text-5xl">
-            {perks.title}
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink-muted">{perks.lead}</p>
-        </Reveal>
-        <div className="mt-10 grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-4 lg:self-stretch">
-            <figure className="h-full">
-              <div className="h-full overflow-hidden rounded-md shadow-lift">
-                <img
-                  src={advantagesInstructor}
-                  alt={perks.imageAlt}
-                  loading="lazy"
-                  className="aspect-[3/4] h-full w-full object-cover"
-                />
-              </div>
-            </figure>
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <Reveal>
+            <p className="eyebrow eyebrow-rule">{perks.eyebrow}</p>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight md:text-5xl">
+              {perks.title}
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-muted">{perks.lead}</p>
+            <BookButton variant="hero" size="xl" className="mt-7">
+              {consultCta}
+              <ArrowRight aria-hidden />
+            </BookButton>
           </Reveal>
-          <ul className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-8 xl:grid-cols-3">
-            {perks.items.map((p, i) => (
+          <Reveal delay={80} variant="clip" className="overflow-hidden rounded-md shadow-lift">
+            <img
+              src={perksMapClipboard}
+              alt={perks.imageAlt}
+              loading="lazy"
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </Reveal>
+        </div>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {perks.items.map((p, i) => {
+            const Icon = PERK_ICONS[i % PERK_ICONS.length]!;
+            return (
               <li key={p.title}>
-                <Reveal delay={i * 35} className="surface-card h-full p-5">
+                <Reveal
+                  delay={i * 35}
+                  className="surface-card group relative h-full overflow-hidden p-5"
+                >
                   <span
-                    aria-hidden="true"
-                    className="mb-3 block font-display text-xs font-bold tabular-nums tracking-widest text-accent-foreground"
-                  >
-                    {String(i + 1).padStart(2, "0")}
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(14rem_9rem_at_100%_100%,oklch(0.68_0.2_48/12%),transparent_70%)] opacity-80"
+                  />
+                  <span className="relative mb-4 grid size-11 place-items-center rounded-lg bg-primary/15 ring-1 ring-primary/35">
+                    <Icon className="size-5 text-primary-glow" strokeWidth={1.9} aria-hidden />
                   </span>
-                  <h3 className="font-display text-base font-bold text-ink">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{p.text}</p>
+                  <h3 className="relative font-display text-base font-bold text-ink">{p.title}</h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-ink-muted">{p.text}</p>
                 </Reveal>
               </li>
-            ))}
-          </ul>
-        </div>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
