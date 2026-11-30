@@ -904,26 +904,25 @@
   opacity: 0;
 }
 .is-truck-hover .hero-lit-photo {
-  animation: hero-headlight-flash 2.2s linear infinite;
+  animation: hero-headlight-flash 1.4s ease-in-out infinite;
 }
 @keyframes hero-headlight-flash {
   0%,
-  4% {
+  100% {
     opacity: 0;
   }
   8%,
-  13% {
+  18% {
     opacity: 1;
   }
-  17% {
-    opacity: 0;
+  26% {
+    opacity: 0.15;
   }
-  21%,
-  27% {
+  34%,
+  46% {
     opacity: 1;
   }
-  32%,
-  100% {
+  60% {
     opacity: 0;
   }
 }
