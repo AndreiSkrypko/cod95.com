@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Building2, MapPin, Warehouse } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageBreadcrumbs } from "@/components/layout/PageBreadcrumbs";
 import { BookButton } from "./BookingDialog";
-import heroTruck from "@/assets/hero-truck.webp";
+import heroTruck from "@/assets/hero-globe-baza.webp";
 import { useLocale } from "@/i18n/locale";
 import { CountryFlag } from "@/components/CountryFlag";
 import type { ServiceId } from "@/content/landing";
@@ -42,20 +42,45 @@ function useParallax<T extends HTMLElement>(speed = 0.15) {
 /** Первый экран: ночное фото + программы на стекле внизу того же экрана. */
 export function Hero() {
   const photo = useParallax<HTMLDivElement>();
+  const hotzone = useRef<HTMLDivElement>(null);
   const { m } = useLocale();
   const advantages = m.bazaAdvantages;
 
+  const onHeroMouseMove = (event: MouseEvent<HTMLElement>) => {
+    const zone = hotzone.current;
+    const section = event.currentTarget;
+    if (!zone) return;
+    const r = zone.getBoundingClientRect();
+    const inside =
+      event.clientX >= r.left &&
+      event.clientX <= r.right &&
+      event.clientY >= r.top &&
+      event.clientY <= r.bottom;
+    section.classList.toggle("is-truck-hover", inside);
+  };
+
   return (
-    <section id="top" data-home-hero className="hero-viewport isolate">
+    <section
+      id="top"
+      data-home-hero
+      className="hero-viewport isolate"
+      onMouseMove={onHeroMouseMove}
+      onMouseLeave={(e) => e.currentTarget.classList.remove("is-truck-hover")}
+    >
       <div ref={photo} className="hero-backdrop">
         <img
           src={heroTruck}
           alt=""
-          width={1920}
-          height={1080}
+          width={1672}
+          height={941}
           fetchPriority="high"
           className="hero-backdrop-photo"
         />
+        <div ref={hotzone} className="hero-truck-hotzone" aria-hidden>
+          <span className="hero-headlight hero-headlight-left" />
+          <span className="hero-headlight hero-headlight-right" />
+          <span className="hero-headlight-beam" />
+        </div>
       </div>
       <div className="hero-backdrop-scrim-dark" aria-hidden />
       <div className="hero-aura" aria-hidden />
