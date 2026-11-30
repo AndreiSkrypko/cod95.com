@@ -139,7 +139,7 @@ export function Hero() {
         </div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-6 z-[1] hidden justify-center lg:flex">
-        <span className="hero-scroll-cue flex size-9 items-center justify-center rounded-full border border-white/15 text-white/50">
+        <span className="flex size-9 items-center justify-center rounded-full border border-white/15 text-white/50 motion-safe:animate-bounce">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
               d="m6 9 6 6 6-6"
