@@ -951,3 +951,26 @@
     opacity: 0.9;
   }
 }
+
+/* Soft section transitions: replace hard border line with edge-fading divider */
+main section.border-t,
+div.border-t.border-border {
+  border-color: transparent;
+  position: relative;
+}
+main section.border-t::before,
+div.border-t.border-border::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--border) 45%, transparent) 18%,
+    color-mix(in oklab, var(--border) 45%, transparent) 82%,
+    transparent 100%
+  );
+}

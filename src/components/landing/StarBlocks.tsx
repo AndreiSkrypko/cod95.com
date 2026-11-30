@@ -63,6 +63,10 @@ export function StoryBlock() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent lg:via-background/40"
       />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--background)_0%,transparent_10%,transparent_90%,var(--background)_100%)]"
+      />
       <div className="container-page relative">
         <div className="flex max-w-xl flex-col">
           <Reveal>
@@ -220,6 +224,10 @@ export function ConsultSplit() {
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/45"
       />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--background)_0%,transparent_10%,transparent_90%,var(--background)_100%)]"
+      />
       <div className="container-page relative">
         <div className="max-w-xl">
           <h2 className="font-display text-4xl font-extrabold md:text-5xl">{consult.title}</h2>
@@ -306,6 +314,10 @@ export function Perks() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent lg:via-background/30"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--background)_0%,transparent_10%,transparent_90%,var(--background)_100%)]"
       />
       <div
         aria-hidden

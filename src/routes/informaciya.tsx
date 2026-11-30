@@ -68,6 +68,10 @@ function InfoPage() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/45"
         />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--background)_0%,transparent_10%,transparent_90%,var(--background)_100%)]"
+        />
         <div className="container-page relative">
           <Reveal>
             <div className="max-w-xl">
