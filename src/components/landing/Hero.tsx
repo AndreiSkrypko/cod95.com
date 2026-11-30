@@ -77,23 +77,25 @@ export function Hero() {
       onMouseLeave={(e) => e.currentTarget.classList.remove("is-truck-hover")}
     >
       <div ref={photo} className="hero-backdrop">
-        <img
-          ref={imgRef}
-          src={heroTruck}
-          alt=""
-          width={IMG_W}
-          height={IMG_H}
-          fetchPriority="high"
-          className="hero-backdrop-photo"
-        />
-        <img
-          src={heroTruckLit}
-          alt=""
-          width={IMG_W}
-          height={IMG_H}
-          aria-hidden
-          className="hero-backdrop-photo hero-lit-photo"
-        />
+        <div className="hero-photo-stack">
+          <img
+            ref={imgRef}
+            src={heroTruck}
+            alt=""
+            width={IMG_W}
+            height={IMG_H}
+            fetchPriority="high"
+            className="hero-backdrop-photo"
+          />
+          <img
+            src={heroTruckLit}
+            alt=""
+            width={IMG_W}
+            height={IMG_H}
+            aria-hidden
+            className="hero-backdrop-photo hero-lit-photo"
+          />
+        </div>
       </div>
       <div className="hero-backdrop-scrim-dark" aria-hidden />
       <div className="hero-aura" aria-hidden />

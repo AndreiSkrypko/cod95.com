@@ -889,6 +889,16 @@
 }
 
 
+/* Оба слоя hero-фото анимируются одним контейнером, чтобы не расходиться при зуме */
+.hero-photo-stack {
+  position: absolute;
+  inset: 0;
+  animation: var(--animate-hero-drive);
+}
+.hero-photo-stack .hero-backdrop-photo {
+  animation: none;
+}
+
 /* Интерактив: при наведении на тягач фары моргают — проявляется версия фото с горящими фарами */
 .hero-lit-photo {
   opacity: 0;
