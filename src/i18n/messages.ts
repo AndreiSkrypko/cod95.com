@@ -4,12 +4,12 @@ type ServiceCopy = Record<ServiceId, { title: string; text: string }>;
 
 const ruServices: ServiceCopy = {
   "short-course": {
-    title: "Короткий курс обучения",
-    text: "Для водителей, у которых категория «С» получена до 09.09.2009. 3–5 рабочих дней, экзамен сдавать не нужно.",
+    title: "Польский короткий КОД 95",
+    text: "Периодическое обучение: 5 дней (35 часов), 3 дня при наличии действующего ADR. Экзамен сдавать не нужно.",
   },
   "long-course": {
-    title: "Длинный курс обучения",
-    text: "Первичная квалификация КОД 95: теория и практика, экзамен в WORD. Сопровождаем на русском языке.",
+    title: "Польский длинный КОД 95",
+    text: "Первоначальная квалификация: 140 или 280 часов — теория, практика и государственный экзамен.",
   },
   "code95-lt-short": {
     title: "Литовский короткий КОД 95",
@@ -35,12 +35,12 @@ const ruServices: ServiceCopy = {
 
 const plServices: ServiceCopy = {
   "short-course": {
-    title: "Krótki kurs",
-    text: "Dla kierowców z kategorią C uzyskaną przed 09.09.2009. 3–5 dni roboczych, bez egzaminu.",
+    title: "Polski krótki KOD 95",
+    text: "Szkolenie okresowe: 5 dni (35 godzin), 3 dni z ważnym świadectwem ADR. Bez egzaminu.",
   },
   "long-course": {
-    title: "Długi kurs",
-    text: "Kwalifikacja wstępna KOD 95: teoria i praktyka, egzamin w WORD. Towarzyszymy po rosyjsku.",
+    title: "Polski długi KOD 95",
+    text: "Kwalifikacja wstępna: 140 lub 280 godzin — teoria, praktyka i państwowy egzamin.",
   },
   "code95-lt-short": {
     title: "Litewski krótki KOD 95",
@@ -66,12 +66,12 @@ const plServices: ServiceCopy = {
 
 const ukServices: ServiceCopy = {
   "short-course": {
-    title: "Короткий курс",
-    text: "Для водіїв, у яких категорію C отримано до 09.09.2009. 3–5 робочих днів, іспит складати не потрібно.",
+    title: "Польський короткий КОД 95",
+    text: "Періодичне навчання: 5 днів (35 годин), 3 дні за наявності чинного ADR. Іспит складати не потрібно.",
   },
   "long-course": {
-    title: "Довгий курс",
-    text: "Первинна кваліфікація КОД 95: теорія і практика, іспит у WORD. Супроводжуємо російською.",
+    title: "Польський довгий КОД 95",
+    text: "Початкова кваліфікація: 140 або 280 годин — теорія, практика та державний іспит.",
   },
   "code95-lt-short": {
     title: "Литовський короткий КОД 95",

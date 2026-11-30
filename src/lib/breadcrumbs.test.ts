@@ -22,7 +22,7 @@ describe("getBreadcrumbItems", () => {
     const items = getBreadcrumbItems("/uslugi/short-course");
     expect(items[0]?.label).toBe("Главная");
     expect(items[1]).toEqual({ label: "Наши услуги", to: "/uslugi" });
-    expect(items[2]?.label).toContain("Короткий курс");
+    expect(items[2]?.label).toContain("Польский короткий КОД 95");
     expect(items[2]?.to).toBeUndefined();
   });
 
