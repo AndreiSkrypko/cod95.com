@@ -119,7 +119,7 @@ const ru = {
       "Точный вид обучения определяется после проверки водительских документов и ранее пройденного обучения.",
     shortTitle: "Короткий КОД 95",
     shortText:
-      "Вероятно, вам подойдёт периодическое обучение КОД 95 продолжительностью 35 часов. Возможность прохождения курса подтвердим после проверки документов.",
+      "Вероятно, вам подойдёт периодическое обучение КОД 95: 5 дней (35 часов) — стандартный курс, 3 дня (21 час) — при наличии соответствующего действующего свидетельства ADR. Возможность прохождения курса подтвердим после проверки документов.",
     shortCta: "Узнать стоимость",
     longTitle: "Первоначальная квалификация",
     longText:
@@ -386,7 +386,7 @@ const pl: typeof ru = {
       "Dokładny rodzaj szkolenia określamy po sprawdzeniu dokumentów kierowcy i wcześniej odbytego szkolenia.",
     shortTitle: "Krótki KOD 95",
     shortText:
-      "Prawdopodobnie pasuje Ci szkolenie okresowe KOD 95 o wymiarze 35 godzin. Możliwość odbycia kursu potwierdzimy po sprawdzeniu dokumentów.",
+      "Prawdopodobnie pasuje Ci szkolenie okresowe KOD 95: 5 dni (35 godzin) — kurs standardowy, 3 dni (21 godzin) — przy ważnym świadectwie ADR. Możliwość odbycia kursu potwierdzimy po sprawdzeniu dokumentów.",
     shortCta: "Sprawdź cenę",
     longTitle: "Kwalifikacja wstępna",
     longText:
@@ -651,7 +651,7 @@ const uk: typeof ru = {
       "Точний вид навчання визначається після перевірки водійських документів і раніше пройденого навчання.",
     shortTitle: "Короткий КОД 95",
     shortText:
-      "Ймовірно, вам підійде періодичне навчання КОД 95 тривалістю 35 годин. Можливість проходження курсу підтвердимо після перевірки документів.",
+      "Ймовірно, вам підійде періодичне навчання КОД 95: 5 днів (35 годин) — стандартний курс, 3 дні (21 година) — за наявності відповідного чинного свідоцтва ADR. Можливість проходження курсу підтвердимо після перевірки документів.",
     shortCta: "Дізнатися вартість",
     longTitle: "Початкова кваліфікація",
     longText:

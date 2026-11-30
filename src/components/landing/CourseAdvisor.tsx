@@ -37,6 +37,15 @@ function advice(
       cta: copy.additionalCta,
     };
   }
+  // Истёкшая квалификация продлевается периодическим (коротким) курсом независимо от даты категории.
+  if (qualification === "expired") {
+    return {
+      service: "short-course",
+      title: copy.shortTitle,
+      text: copy.shortText,
+      cta: copy.shortCta,
+    };
+  }
   if (issued === "before") {
     return {
       service: "short-course",
