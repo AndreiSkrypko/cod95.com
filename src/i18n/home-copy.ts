@@ -9,7 +9,7 @@ const ru = {
     p3: "Здесь можно получить консультацию, пройти обучение и узнать, как устроена работа на международных маршрутах.",
     accent: "BAZA — место, где водитель чувствует себя как дома.",
     cta: "Познакомиться со школой",
-    imageAlt: "Документы водителя и карта квалификации на столе",
+    imageAlt: "Маршруты международных перевозок по Европе — Польша и Литва",
   },
   offers: {
     eyebrow: "Направления",
@@ -128,7 +128,7 @@ const pl: typeof ru = {
     p3: "Tutaj możesz uzyskać konsultację, przejść szkolenie i dowiedzieć się, jak wygląda praca na trasach międzynarodowych.",
     accent: "BAZA — miejsce, w którym kierowca czuje się jak u siebie.",
     cta: "Poznaj szkołę",
-    imageAlt: "Dokumenty kierowcy i karta kwalifikacji na stole",
+    imageAlt: "Trasy transportu międzynarodowego w Europie — Polska i Litwa",
   },
   offers: {
     eyebrow: "Kierunki",
@@ -246,7 +246,7 @@ const uk: typeof ru = {
     p3: "Тут ви можете отримати консультацію, пройти навчання й дізнатися, як влаштована робота на міжнародних маршрутах.",
     accent: "BAZA — місце, де водій почувається як вдома.",
     cta: "Познайомитися зі школою",
-    imageAlt: "Документи водія та картка кваліфікації на столі",
+    imageAlt: "Маршрути міжнародних перевезень Європою — Польща та Литва",
   },
   offers: {
     eyebrow: "Напрямки",

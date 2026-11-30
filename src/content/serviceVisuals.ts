@@ -3,6 +3,7 @@ import classroom from "@/assets/classroom.webp";
 import articleBelarus from "@/assets/articles/article-belarus-varshava.webp";
 import classDetail from "@/assets/class-detail.webp";
 import tachographCard from "@/assets/tachograph-card.webp";
+import storyDocuments from "@/assets/story-documents.webp";
 import consultOffice from "@/assets/consult-office.webp";
 import europeMap from "@/assets/europe-map.webp";
 import heroTruck from "@/assets/hero-truck.webp";
@@ -33,7 +34,7 @@ const SERVICE_VISUALS: Record<ServiceId, PageVisual> = {
   "code95-lt-long": { src: europeMap, alt: "Первоначальная квалификация КОД 95 в Литве" },
   "driver-card": { src: tachographCard, alt: "Карта водителя вставляется в тахограф" },
   "lt-retrain": { src: lifeNight, alt: "Рейс по европейской трассе" },
-  consultations: { src: consultOffice, alt: "Консультация в учебном центре BAZA" },
+  consultations: { src: storyDocuments, alt: "Документы водителя на столе консультанта" },
 };
 
 export function getServiceVisual(id: ServiceId): PageVisual {
