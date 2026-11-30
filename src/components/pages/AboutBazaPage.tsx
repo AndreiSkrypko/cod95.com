@@ -165,7 +165,7 @@ export function AboutBazaPage() {
             <p key={p.slice(0, 28)}>{p}</p>
           ))}
         </div>
-        <p className="accent-serif type-accent-quote mt-8">{copy.practice.accent}</p>
+        <p className="type-accent-quote mt-8 border-l-2 border-primary pl-5 text-accent-foreground">{copy.practice.accent}</p>
       </AboutSection>
 
       <section className="section-y border-t border-border bg-background">
