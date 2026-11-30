@@ -38,7 +38,7 @@ export function StoryBlock() {
   const story = HOME[locale].story;
   return (
     <section className="home-band section-y text-foreground" aria-labelledby="home-story-title">
-      <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+      <div className="container-page grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-14">
         <div className="flex flex-col">
           <Reveal>
             <p className="eyebrow eyebrow-rule">{story.eyebrow}</p>
@@ -63,7 +63,7 @@ export function StoryBlock() {
             src={globeRoutesTruck}
             alt={story.imageAlt}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover"
+            className="aspect-[16/11] w-full object-cover lg:aspect-auto lg:h-full"
           />
         </Reveal>
       </div>
