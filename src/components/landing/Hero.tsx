@@ -12,7 +12,7 @@ const ADVANTAGE_ICONS = [Building2, Warehouse, MapPin] as const;
 
 /* Позиции элементов в долях исходной картинки (1280×720) */
 const IMG_W = 1280;
-const IMG_H = 720;
+const IMG_H = 1036;
 const TRUCK_RECT = { x: 0.5, y: 0.42, w: 0.43, h: 0.5 };
 
 function useParallax<T extends HTMLElement>(speed = 0.15) {

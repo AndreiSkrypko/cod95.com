@@ -831,10 +831,10 @@
 
 @keyframes hero-drive {
   from {
-    transform: translate3d(1.5%, 0, 0) scale(1.04);
+    transform: translate3d(0.8%, 0, 0) scale(1.02);
   }
   to {
-    transform: translate3d(-2.5%, 0, 0) scale(1.07);
+    transform: translate3d(-1.2%, 0, 0) scale(1.045);
   }
 }
 
