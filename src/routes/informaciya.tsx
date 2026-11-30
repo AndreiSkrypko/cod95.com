@@ -56,28 +56,31 @@ function InfoPage() {
         litImage={infoHeroCardLit}
         litEffect="scan"
       />
-      <section className="section-y border-t border-border">
-        <div className="container-page grid items-center gap-12 lg:grid-cols-2">
+      <section className="section-y relative overflow-hidden border-t border-border">
+        <img
+          loading="lazy"
+          decoding="async"
+          src={infoDetailDocuments}
+          alt={info.imageAlt}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] opacity-70"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/45"
+        />
+        <div className="container-page relative">
           <Reveal>
-            <h2 className="font-display text-3xl font-extrabold text-foreground">
-              {info.explainerTitle}
-            </h2>
-            {info.paragraphs.map((p) => (
-              <p key={p.slice(0, 48)} className="mt-5 text-lg text-muted-foreground">
-                {p}
-              </p>
-            ))}
+            <div className="max-w-xl">
+              <h2 className="font-display text-3xl font-extrabold text-foreground">
+                {info.explainerTitle}
+              </h2>
+              {info.paragraphs.map((p) => (
+                <p key={p.slice(0, 48)} className="mt-5 text-lg text-muted-foreground">
+                  {p}
+                </p>
+              ))}
+            </div>
           </Reveal>
-          <div className="overflow-hidden rounded-md shadow-card">
-            <img
-              loading="lazy"
-              decoding="async"
-
-              src={infoDetailDocuments}
-              alt={info.imageAlt}
-              className="aspect-[4/3] w-full object-cover"
-            />
-          </div>
         </div>
       </section>
       <CourseAdvisor />
