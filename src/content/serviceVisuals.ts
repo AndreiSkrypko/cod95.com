@@ -4,6 +4,7 @@ import tachographCard from "@/assets/tachograph-card.webp";
 import svcShortCalendar from "@/assets/svc-short-calendar.webp";
 import svcLongClassroom from "@/assets/svc-long-classroom.webp";
 import svcLtCertificate from "@/assets/svc-lt-certificate.webp";
+import svcLtCertificate2 from "@/assets/svc-lt-certificate-2.webp";
 import svcPlCard from "@/assets/svc-pl-card.webp";
 import svcConsultHands from "@/assets/svc-consult-hands.webp";
 import storyDocuments from "@/assets/story-documents.webp";
@@ -30,7 +31,7 @@ const SERVICE_VISUALS: Record<ServiceId, PageVisual> = {
   "short-course": { src: svcShortCalendar, alt: "Календарь курса — 5 дней занятий" },
   "long-course": { src: svcLongClassroom, alt: "Учебный класс длинного курса" },
   "code95-lt-short": { src: svcLtCertificate, alt: "Литовский сертификат КОД 95" },
-  "code95-lt-long": { src: svcLtCertificate, alt: "Литовский сертификат КОД 95" },
+  "code95-lt-long": { src: svcLtCertificate2, alt: "Литовский сертификат КОД 95 в папке с флагом" },
   "driver-card": { src: tachographCard, alt: "Карта водителя вставляется в тахограф" },
   "lt-retrain": { src: svcPlCard, alt: "Польская карта квалификации водителя" },
   consultations: { src: svcConsultHands, alt: "Консультант заполняет документы с клиентом" },
