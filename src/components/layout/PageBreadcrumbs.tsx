@@ -31,7 +31,7 @@ export function PageBreadcrumbs({ className }: { className?: string }) {
             <Fragment key={`${item.label}-${index}`}>
               <BreadcrumbItem className="inline-flex">
                 {isLast ? (
-                  <BreadcrumbPage className="block max-w-40 truncate font-bold uppercase tracking-[0.22em] text-accent-foreground sm:max-w-72">
+                  <BreadcrumbPage className="block font-bold uppercase tracking-[0.22em] text-accent-foreground">
                     {item.label}
                   </BreadcrumbPage>
                 ) : item.to ? (
