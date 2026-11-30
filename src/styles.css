@@ -900,12 +900,30 @@
 }
 
 /* Интерактив: при наведении на тягач фары моргают — проявляется версия фото с горящими фарами */
-.hero-lit-photo {
+.hero-lit-photo,
+.hero-scan-photo {
   opacity: 0;
   animation: none;
 }
 .is-truck-hover .hero-lit-photo {
   animation: hero-headlight-flash 1.4s ease-in-out infinite;
+}
+
+.is-truck-hover .hero-scan-photo {
+  animation: hero-scan-glow 2.6s ease-in-out infinite;
+}
+@keyframes hero-scan-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35%,
+  55% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.2;
+  }
 }
 @keyframes hero-headlight-flash {
   0%,

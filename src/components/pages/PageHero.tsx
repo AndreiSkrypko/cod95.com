@@ -25,6 +25,7 @@ export function PageHero({
   imagePosition = "72% center",
   facts,
   litImage,
+  litEffect,
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -43,6 +44,8 @@ export function PageHero({
   facts?: string[];
   /** Слой с «горящими» элементами: проявляется при наведении на визуальную зону справа. */
   litImage?: string;
+  /** Ритм подсветки: flash — двойной блиц как фары; scan — медленное переливание. */
+  litEffect?: "flash" | "scan";
 }) {
   const { locale } = useLocale();
   const label = ctaLabel ?? PAGES[locale].article.cta;
@@ -84,7 +87,10 @@ export function PageHero({
             src={litImage}
             alt=""
             aria-hidden
-            className="page-hero-photo hero-lit-photo"
+            className={cn(
+              "page-hero-photo",
+              litEffect === "scan" ? "hero-scan-photo" : "hero-lit-photo",
+            )}
             style={{ objectPosition: imagePosition }}
           />
         ) : null}

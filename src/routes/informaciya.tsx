@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { PageHero } from "@/components/pages/PageHero";
-import infoHeroClassroom from "@/assets/baza/info-hero-classroom.webp";
+import infoHeroCard from "@/assets/info-hero-card.webp";
+import infoHeroCardLit from "@/assets/info-hero-card-lit.webp";
 import { useDocumentMeta } from "@/i18n/document";
 import { useLocale } from "@/i18n/locale";
 import { PAGES } from "@/i18n/pages-copy";
@@ -44,13 +45,16 @@ function InfoPage() {
         eyebrow={info.eyebrow}
         title={
           <>
-            {info.titleBefore} <span className="accent-serif">{info.titleAccent}</span>{" "}
+            {info.titleBefore} <span className="text-primary-glow">{info.titleAccent}</span>{" "}
             {info.titleAfter}
           </>
         }
         lead={info.lead}
-        image={infoHeroClassroom}
+        image={infoHeroCard}
         imageAlt={info.imageAlt}
+        imagePosition="68% center"
+        litImage={infoHeroCardLit}
+        litEffect="scan"
       />
       <section className="section-y border-t border-border">
         <div className="container-page grid items-center gap-12 lg:grid-cols-2">
