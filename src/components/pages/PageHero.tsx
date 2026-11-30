@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, MouseEvent as ReactMouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -24,6 +24,7 @@ export function PageHero({
   imageAlt = "",
   imagePosition = "72% center",
   facts,
+  litImage,
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -40,6 +41,8 @@ export function PageHero({
   imagePosition?: string;
   /** Быстрые факты стеклянными пилюлями внизу hero (длительность, экзамен и т.п.). */
   facts?: string[];
+  /** Слой с «горящими» элементами: проявляется при наведении на визуальную зону справа. */
+  litImage?: string;
 }) {
   const { locale } = useLocale();
   const label = ctaLabel ?? PAGES[locale].article.cta;
@@ -50,8 +53,25 @@ export function PageHero({
     (ctaLabel !== undefined || lead !== undefined || eyebrow !== undefined || hasCrumbs);
   const isDefaultTruck = image === heroTruck;
 
+  const onHeroMouseMove = litImage
+    ? (event: ReactMouseEvent<HTMLElement>) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        const inVisualZone = event.clientX > rect.left + rect.width * 0.42;
+        event.currentTarget.classList.toggle("is-truck-hover", inVisualZone);
+      }
+    : undefined;
+  const onHeroMouseLeave = litImage
+    ? (event: ReactMouseEvent<HTMLElement>) => {
+        event.currentTarget.classList.remove("is-truck-hover");
+      }
+    : undefined;
+
   return (
-    <section data-page-hero className="page-hero hero-viewport">
+    <section
+      data-page-hero
+      className="page-hero hero-viewport"
+      {...(onHeroMouseMove ? { onMouseMove: onHeroMouseMove, onMouseLeave: onHeroMouseLeave } : {})}
+    >
       <div className="hero-backdrop">
         <img
           src={image}
@@ -59,6 +79,15 @@ export function PageHero({
           className={cn(isDefaultTruck ? "hero-backdrop-photo" : "page-hero-photo")}
           style={isDefaultTruck ? undefined : { objectPosition: imagePosition }}
         />
+        {litImage ? (
+          <img
+            src={litImage}
+            alt=""
+            aria-hidden
+            className="page-hero-photo hero-lit-photo"
+            style={{ objectPosition: imagePosition }}
+          />
+        ) : null}
       </div>
       <div className="hero-backdrop-scrim-dark" aria-hidden="true" />
       <div

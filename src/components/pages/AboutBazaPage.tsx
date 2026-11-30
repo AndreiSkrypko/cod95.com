@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { ABOUT_PHOTOS } from "@/assets/baza/about-photos";
-import aboutHeroNight from "@/assets/baza/about-hero-night.webp";
+import aboutHeroGlobe from "@/assets/about-hero-globe.webp";
+import aboutHeroGlobeLit from "@/assets/about-hero-globe-lit.webp";
 import { BookButton } from "@/components/landing/BookingDialog";
 import { Reveal } from "@/components/landing/Reveal";
 import { Button } from "@/components/ui/button";
@@ -44,9 +45,10 @@ export function AboutBazaPage() {
         subtitle={copy.hero.subtitle}
         lead={copy.hero.lead[0]}
         heroActions={heroCtas}
-        image={aboutHeroNight}
-        imageAlt="Инструктор идёт к учебному тягачу DAF на ночной площадке учебного центра"
-        imagePosition="60% center"
+        image={aboutHeroGlobe}
+        imageAlt="Ночная Европа из космоса со светящимися маршрутами и метками городов"
+        imagePosition="center center"
+        litImage={aboutHeroGlobeLit}
       />
 
       <AboutSection

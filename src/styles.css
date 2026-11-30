@@ -902,6 +902,7 @@
 /* Интерактив: при наведении на тягач фары моргают — проявляется версия фото с горящими фарами */
 .hero-lit-photo {
   opacity: 0;
+  animation: none;
 }
 .is-truck-hover .hero-lit-photo {
   animation: hero-headlight-flash 1.4s ease-in-out infinite;
