@@ -34,6 +34,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   // Прозрачная шапка со светлым текстом поверх тёмного hero; вся тема сайта тёмная.
   const onHero = !scrolled;
   const linkClass = onHero ? linkOnHero : linkLight;
@@ -60,7 +61,12 @@ export function SiteHeader() {
         <nav aria-label={m.header.nav} className="hidden items-center lg:flex">
           {NAV_LINKS.map((item) =>
             item.to === "/uslugi" ? (
-              <div key={item.key} className="group relative">
+              <div
+                key={item.key}
+                className="group relative"
+                onMouseEnter={() => setServicesOpen(true)}
+                onMouseLeave={() => setServicesOpen(false)}
+              >
                 <Link
                   to={item.to}
                   className={cn(linkClass, "inline-flex items-center gap-1")}
@@ -76,7 +82,12 @@ export function SiteHeader() {
                     className="size-3.5 transition-transform duration-200 group-hover:rotate-180"
                   />
                 </Link>
-                <div className="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-opacity duration-200 focus-within:visible focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                <div
+                  className={cn(
+                    "absolute left-0 top-full z-50 pt-2 transition-opacity duration-200",
+                    servicesOpen ? "visible opacity-100" : "invisible opacity-0",
+                  )}
+                >
                   <div className="w-72 rounded-md border border-border bg-surface p-2 shadow-lift">
                     <ul>
                       {NAV_SERVICE_IDS.map((id) => (
@@ -84,6 +95,7 @@ export function SiteHeader() {
                           <Link
                             to="/uslugi/$serviceId"
                             params={{ serviceId: id }}
+                            onClick={() => setServicesOpen(false)}
                             className="block rounded-sm px-3 py-2 text-[0.8125rem] font-medium leading-snug text-muted-foreground transition-colors hover:bg-primary/8 hover:text-foreground"
                           >
                             {m.services[id].title}

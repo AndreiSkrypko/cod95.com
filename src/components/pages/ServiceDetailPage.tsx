@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { BookButton } from "@/components/landing/BookingDialog";
@@ -13,6 +14,89 @@ import { localizedTags } from "@/i18n/tags";
 import { getServiceVisual } from "@/content/serviceVisuals";
 import { Reveal } from "@/components/landing/Reveal";
 import { PageHero } from "./PageHero";
+
+/** Таймлайн с прорисовкой при скролле: линия заполняется, шаги зажигаются. */
+function StepsTimeline({
+  title,
+  steps,
+}: {
+  title: string;
+  steps: ReadonlyArray<{ title: string; text: string }>;
+}) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const el = listRef.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const trigger = window.innerHeight * 0.72;
+        const p = (trigger - r.top) / Math.max(r.height, 1);
+        setProgress(Math.min(1, Math.max(0, p)));
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const n = steps.length;
+
+  return (
+    <Reveal className="mt-14">
+      <h2 className="text-2xl font-bold text-foreground md:text-3xl">{title}</h2>
+      <ol ref={listRef} className="relative mt-8 space-y-8">
+        {/* неактивная направляющая */}
+        <span
+          aria-hidden="true"
+          className="absolute bottom-4 left-[1.15rem] top-4 w-px bg-border"
+        />
+        {/* янтарный прогресс, прорисовывается при скролле */}
+        <span
+          aria-hidden="true"
+          className="absolute left-[1.15rem] top-4 w-px origin-top bg-gradient-to-b from-primary to-primary/70 shadow-[0_0_8px_var(--primary)]"
+          style={{
+            height: `calc((100% - 2rem) * ${progress})`,
+            transition: "height 120ms linear",
+          }}
+        />
+        {steps.map((step, i) => {
+          const isActive = progress >= (i + 0.45) / n;
+          return (
+            <li key={step.title} className="relative flex gap-5">
+              <span
+                className={`relative z-[1] grid size-10 shrink-0 place-items-center rounded-full font-display text-sm font-extrabold shadow-[0_0_0_5px_var(--background)] transition-all duration-500 ${
+                  isActive
+                    ? "scale-100 bg-primary text-primary-foreground shadow-[0_0_0_5px_var(--background),0_0_18px_color-mix(in_oklch,var(--primary)_60%,transparent)]"
+                    : "scale-90 border border-border bg-secondary text-muted-foreground"
+                }`}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div
+                className={`surface-card flex-1 p-5 transition-all duration-500 md:p-6 ${
+                  isActive ? "translate-x-0 opacity-100" : "translate-x-2 opacity-45"
+                }`}
+              >
+                <span className="font-display font-bold text-foreground">{step.title}</span>
+                <p className="mt-1.5 text-muted-foreground">{step.text}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </Reveal>
+  );
+}
 
 export function ServiceDetailPage({ service }: { service: LandingService }) {
   const { locale, m } = useLocale();
@@ -63,24 +147,7 @@ export function ServiceDetailPage({ service }: { service: LandingService }) {
               </Reveal>
             ))}
 
-            {detail.steps && (
-              <Reveal className="mt-14">
-                <h2 className="text-2xl font-bold text-foreground md:text-3xl">{copy.how}</h2>
-                <ol className="relative mt-8 space-y-8 before:absolute before:bottom-4 before:left-[1.15rem] before:top-4 before:w-px before:bg-gradient-to-b before:from-primary/60 before:via-border before:to-transparent">
-                  {detail.steps.map((step, i) => (
-                    <li key={step.title} className="relative flex gap-5">
-                      <span className="relative z-[1] grid size-10 shrink-0 place-items-center rounded-full bg-primary font-display text-sm font-extrabold text-primary-foreground shadow-[0_0_0_5px_var(--background)]">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <div className="surface-card flex-1 p-5 md:p-6">
-                        <span className="font-display font-bold text-foreground">{step.title}</span>
-                        <p className="mt-1.5 text-muted-foreground">{step.text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </Reveal>
-            )}
+            {detail.steps && <StepsTimeline title={copy.how} steps={detail.steps} />}
 
             {detail.checklist && (
               <Reveal className="mt-14">
