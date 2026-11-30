@@ -14,7 +14,7 @@
  */
 
 @theme inline {
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
 
@@ -892,39 +892,39 @@
 .hero-truck-hotzone {
   pointer-events: auto;
   position: absolute;
-  left: 34%;
-  top: 46%;
-  width: 42%;
-  height: 46%;
+  left: 50%;
+  top: 36%;
+  width: 46%;
+  height: 48%;
   pointer-events: none;
 }
 .hero-headlight {
   position: absolute;
-  width: 12%;
+  width: 17%;
   aspect-ratio: 1;
   border-radius: 9999px;
   background: radial-gradient(
     circle,
     rgb(255 255 235 / 95%) 0%,
-    rgb(255 236 170 / 55%) 38%,
+    rgb(255 236 170 / 72%) 38%,
     transparent 72%
   );
   opacity: 0;
   filter: blur(1px);
 }
 .hero-headlight-left {
-  left: 5%;
-  top: 66%;
+  left: 9%;
+  top: 76%;
 }
 .hero-headlight-right {
-  left: 33%;
-  top: 66%;
+  left: 54%;
+  top: 76%;
 }
 .hero-headlight-beam {
   position: absolute;
-  left: 2%;
-  top: 68%;
-  width: 46%;
+  left: 5%;
+  top: 78%;
+  width: 56%;
   height: 34%;
   background: linear-gradient(
     180deg,
