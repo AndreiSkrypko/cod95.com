@@ -2,6 +2,7 @@ import type { ServiceId } from "@/content/landing";
 import classroom from "@/assets/classroom.webp";
 import articleBelarus from "@/assets/articles/article-belarus-varshava.webp";
 import classDetail from "@/assets/class-detail.webp";
+import tachographCard from "@/assets/tachograph-card.webp";
 import consultOffice from "@/assets/consult-office.webp";
 import europeMap from "@/assets/europe-map.webp";
 import heroTruck from "@/assets/hero-truck.webp";
@@ -30,7 +31,7 @@ const SERVICE_VISUALS: Record<ServiceId, PageVisual> = {
   "long-course": { src: trainingTrucks, alt: "Учебный автопарк на площадке" },
   "code95-lt-short": { src: europeMap, alt: "Периодическое обучение КОД 95 в Литве" },
   "code95-lt-long": { src: europeMap, alt: "Первоначальная квалификация КОД 95 в Литве" },
-  "driver-card": { src: classDetail, alt: "Подготовка документов для карты водителя" },
+  "driver-card": { src: tachographCard, alt: "Карта водителя вставляется в тахограф" },
   "lt-retrain": { src: lifeNight, alt: "Рейс по европейской трассе" },
   consultations: { src: consultOffice, alt: "Консультация в учебном центре BAZA" },
 };

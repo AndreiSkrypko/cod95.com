@@ -15,6 +15,7 @@ import lifeBriefing from "@/assets/life-briefing.webp";
 import lifeNight from "@/assets/life-night.webp";
 import offerResidence from "@/assets/offer-residence.webp";
 import consultOffice from "@/assets/consult-office.webp";
+import storyDocuments from "@/assets/story-documents.webp";
 import { ContactAside } from "./ContactAside";
 import { BookButton, useBooking } from "./BookingDialog";
 import { heroPhone, useLocale } from "@/i18n/locale";
@@ -57,7 +58,7 @@ export function StoryBlock() {
         </div>
         <Reveal delay={80} variant="clip" className="overflow-hidden rounded-md shadow-lift">
           <img
-            src={lifeBriefing}
+            src={storyDocuments}
             alt={story.imageAlt}
             loading="lazy"
             className="aspect-[4/3] w-full object-cover"
