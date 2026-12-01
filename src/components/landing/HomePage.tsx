@@ -19,9 +19,9 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <OfferRow />
       <StoryBlock />
       <Perks />
-      <OfferRow />
       <ConsultSplit />
       <HomeFaq />
       <ArticlesBlock />

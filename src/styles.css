@@ -974,3 +974,14 @@ div.border-t.border-border::before {
     transparent 100%
   );
 }
+
+.svc-route-line {
+  filter: drop-shadow(0 0 6px oklch(0.75 0.15 70 / 80%));
+  stroke-dasharray: 6 10;
+  animation: svc-route-flow 8s linear infinite;
+}
+@keyframes svc-route-flow {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
