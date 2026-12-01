@@ -200,7 +200,7 @@ export function OfferRow() {
                     to={card.to}
                     className={cn(
                       "group relative flex h-full min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:rotate-0 hover:border-primary/50 hover:shadow-glow xl:min-h-[26rem]",
-                      "xl:rotate-[2.8deg]",
+                      "xl:rotate-[1.5deg] xl:-skew-x-[5deg]",
                     )}
                   >
                     <img
@@ -223,7 +223,7 @@ export function OfferRow() {
                       aria-hidden
                       className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(120%_60%_at_50%_-10%,oklch(1_0_0/12%)_0%,transparent_60%)]"
                     />
-                    <span className="relative flex flex-1 flex-col p-6">
+                    <span className="relative flex flex-1 flex-col p-6 xl:skew-x-[5deg] xl:rotate-[-1.5deg]">
                       <span className="flex items-center gap-2 font-display text-xl font-extrabold text-primary-glow">
                         {String(i + 1).padStart(2, "0")}
                         <span aria-hidden className="h-px w-5 bg-primary/70" />
