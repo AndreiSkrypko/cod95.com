@@ -205,11 +205,11 @@ export function OfferRow() {
                       aria-hidden
                       loading="lazy"
                       decoding="async"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                     />
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.13_0.03_260/94%)_0%,oklch(0.13_0.03_260/88%)_30%,oklch(0.13_0.03_260/35%)_52%,oklch(0.13_0.03_260/12%)_72%,oklch(0.13_0.03_260/45%)_100%)]"
+                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.13_0.03_260/92%)_0%,oklch(0.13_0.03_260/78%)_26%,oklch(0.13_0.03_260/18%)_46%,transparent_60%,oklch(0.13_0.03_260/22%)_100%)]"
                     />
                     <span
                       aria-hidden
