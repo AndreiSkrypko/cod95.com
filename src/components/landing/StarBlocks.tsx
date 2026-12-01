@@ -180,9 +180,13 @@ export function OfferRow() {
   return (
     <section id="services" className="section-y relative overflow-hidden border-t border-border">
       <img
+        loading="lazy"
+        decoding="async"
         src={svcSectionBg}
         alt=""
         aria-hidden
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_60%]"
       />
       <div
