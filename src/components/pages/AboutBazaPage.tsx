@@ -4,6 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { ABOUT_PHOTOS } from "@/assets/baza/about-photos";
 import aboutHeroGlobe from "@/assets/about-hero-globe.webp";
 import aboutHeroGlobeLit from "@/assets/about-hero-globe-lit.webp";
+import aboutBgPhilosophy from "@/assets/about-bg-philosophy.webp";
+import aboutBgHistory from "@/assets/about-bg-history.webp";
+import aboutBgPractice from "@/assets/about-bg-practice.webp";
 import { BookButton } from "@/components/landing/BookingDialog";
 import { Reveal } from "@/components/landing/Reveal";
 import { Button } from "@/components/ui/button";
@@ -53,7 +56,7 @@ export function AboutBazaPage() {
 
       <AboutSection
         variant="plain"
-        image={ABOUT_PHOTOS.philosophy}
+        image={aboutBgPhilosophy}
         imageAlt={copy.philosophy.imageAlt}
         imageSide="right"
       >
@@ -71,7 +74,7 @@ export function AboutBazaPage() {
 
       <AboutSection
         variant="deep"
-        image={ABOUT_PHOTOS.history}
+        image={aboutBgHistory}
         imageAlt={copy.history.imageAlt}
         imageSide="left"
       >
@@ -154,7 +157,7 @@ export function AboutBazaPage() {
 
       <AboutSection
         variant="deep"
-        image={ABOUT_PHOTOS.practice}
+        image={aboutBgPractice}
         imageAlt={copy.practice.imageAlt}
         imageSide="right"
       >
@@ -165,7 +168,9 @@ export function AboutBazaPage() {
             <p key={p.slice(0, 28)}>{p}</p>
           ))}
         </div>
-        <p className="type-accent-quote mt-8 border-l-2 border-primary pl-5 text-accent-foreground">{copy.practice.accent}</p>
+        <p className="type-accent-quote mt-8 border-l-2 border-primary pl-5 text-accent-foreground">
+          {copy.practice.accent}
+        </p>
       </AboutSection>
 
       <section className="section-y border-t border-border bg-background">
@@ -234,44 +239,30 @@ function AboutSection({
   imageSide: "left" | "right";
   variant: "plain" | "deep";
 }) {
-  const imageBlock = (
-    <Reveal
-      variant="clip"
-      className={cn(
-        "overflow-hidden rounded-md shadow-lift",
-        imageSide === "left" ? "order-2 lg:order-1" : "order-2",
-      )}
-    >
-      <img src={image} alt={imageAlt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-    </Reveal>
-  );
-  const textBlock = (
-    <Reveal
-      className={cn("order-1 max-w-xl lg:max-w-none", imageSide === "left" ? "lg:order-2" : "")}
-    >
-      {children}
-    </Reveal>
-  );
-
   return (
     <section
       className={cn(
-        "section-y border-t border-border",
+        "section-y relative overflow-hidden border-t border-border",
         variant === "deep" ? "bg-background-deep" : "bg-background",
       )}
     >
-      <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        {imageSide === "left" ? (
-          <>
-            {imageBlock}
-            {textBlock}
-          </>
-        ) : (
-          <>
-            {textBlock}
-            {imageBlock}
-          </>
-        )}
+      <img
+        src={image}
+        alt={imageAlt}
+        loading="lazy"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[68%_center] opacity-70"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent lg:via-background/45"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--background)_0%,transparent_10%,transparent_90%,var(--background)_100%)]"
+      />
+      <div className="container-page relative">
+        <Reveal className="max-w-xl">{children}</Reveal>
       </div>
     </section>
   );
