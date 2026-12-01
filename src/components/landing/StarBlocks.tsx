@@ -198,69 +198,100 @@ export function OfferRow() {
                 <Reveal delay={i * 45} className="h-full">
                   <Link
                     to={card.to}
-                    className={cn(
-                      "group relative flex h-full min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:rotate-0 hover:border-primary/50 hover:shadow-glow xl:min-h-[26rem]",
-                      "xl:rotate-[-1.5deg] xl:skew-x-[5deg]",
-                    )}
+                    className="group relative block h-full min-h-[24rem] [perspective:1200px] xl:min-h-[26rem]"
                   >
-                    <img
-                      src={SVC_CARD_IMAGES[card.image]}
-                      alt=""
-                      aria-hidden
-                      loading="lazy"
-                      decoding="async"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                    />
                     <span
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.13_0.03_260/92%)_0%,oklch(0.13_0.03_260/78%)_26%,oklch(0.13_0.03_260/18%)_46%,transparent_60%,oklch(0.13_0.03_260/22%)_100%)]"
-                    />
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
-                    />
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(120%_60%_at_50%_-10%,oklch(1_0_0/12%)_0%,transparent_60%)]"
-                    />
-                    <span className="relative flex flex-1 flex-col p-6 xl:-skew-x-[5deg] xl:rotate-[1.5deg]">
-                      <span className="flex items-center gap-2 font-display text-xl font-extrabold text-primary-glow">
-                        {String(i + 1).padStart(2, "0")}
-                        <span aria-hidden className="h-px w-5 bg-primary/70" />
-                      </span>
-                      <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight text-hero-foreground drop-shadow">
-                        {card.title}
-                      </h3>
-                      <p className="mt-1.5 max-w-[16rem] text-sm leading-snug text-white/85">
-                        {card.sub}
-                      </p>
-                      <span className="mt-auto flex items-end justify-between pt-6">
-                        {card.pin ? (
-                          <span className="relative flex h-12 w-10 items-start justify-center">
-                            <svg
-                              viewBox="0 0 24 24"
-                              className="absolute inset-0 h-full w-full drop-shadow-[0_0_10px_oklch(0.72_0.14_75/70%)]"
-                              fill="oklch(0.2 0.04 265)"
-                              stroke="oklch(0.75 0.14 75)"
-                              strokeWidth="1.2"
-                              aria-hidden
-                            >
-                              <path d="M12 2c3.9 0 7 3.1 7 7 0 5.2-7 13-7 13S5 14.2 5 9c0-3.9 3.1-7 7-7Z" />
-                            </svg>
-                            <span className="relative mt-[9px] font-display text-[0.65rem] font-extrabold text-primary-glow">
-                              {card.pin}
-                            </span>
-                          </span>
-                        ) : (
-                          <span
-                            aria-hidden
-                            className="mb-1 ml-1 size-3 rounded-full bg-primary shadow-[0_0_12px_oklch(0.72_0.14_75/90%)] ring-2 ring-primary/40"
-                          />
-                        )}
-                        <ArrowRight
-                          className="size-5 text-primary opacity-0 transition-all duration-500 group-hover:translate-x-1 group-hover:opacity-100"
+                      className={cn(
+                        "relative block h-full min-h-[inherit] svc-flip-inner",
+                        "xl:rotate-[-1.5deg] xl:skew-x-[5deg] xl:group-hover:rotate-0 xl:group-hover:skew-x-0",
+                      )}
+                    >
+                      <span className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-colors duration-500 group-hover:border-primary/50 svc-flip-face">
+                        <img
+                          src={SVC_CARD_IMAGES[card.image]}
+                          alt=""
                           aria-hidden
+                          loading="lazy"
+                          decoding="async"
+                          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                         />
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.13_0.03_260/92%)_0%,oklch(0.13_0.03_260/78%)_26%,oklch(0.13_0.03_260/18%)_46%,transparent_60%,oklch(0.13_0.03_260/22%)_100%)]"
+                        />
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+                        />
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(120%_60%_at_50%_-10%,oklch(1_0_0/12%)_0%,transparent_60%)]"
+                        />
+                        <span className="relative flex flex-1 flex-col p-6 xl:-skew-x-[5deg] xl:rotate-[1.5deg] xl:group-hover:skew-x-0 xl:group-hover:rotate-0">
+                          <span className="flex items-center gap-2 font-display text-xl font-extrabold text-primary-glow">
+                            {String(i + 1).padStart(2, "0")}
+                            <span aria-hidden className="h-px w-5 bg-primary/70" />
+                          </span>
+                          <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight text-hero-foreground drop-shadow">
+                            {card.title}
+                          </h3>
+                          <p className="mt-1.5 max-w-[16rem] text-sm leading-snug text-white/85">
+                            {card.sub}
+                          </p>
+                          <span className="mt-auto flex items-end justify-between pt-6">
+                            {card.pin ? (
+                              <span className="relative flex h-12 w-10 items-start justify-center">
+                                <svg
+                                  viewBox="0 0 24 24"
+                                  className="absolute inset-0 h-full w-full drop-shadow-[0_0_10px_oklch(0.72_0.14_75/70%)]"
+                                  fill="oklch(0.2 0.04 265)"
+                                  stroke="oklch(0.75 0.14 75)"
+                                  strokeWidth="1.2"
+                                  aria-hidden
+                                >
+                                  <path d="M12 2c3.9 0 7 3.1 7 7 0 5.2-7 13-7 13S5 14.2 5 9c0-3.9 3.1-7 7-7Z" />
+                                </svg>
+                                <span className="relative mt-[9px] font-display text-[0.65rem] font-extrabold text-primary-glow">
+                                  {card.pin}
+                                </span>
+                              </span>
+                            ) : (
+                              <span
+                                aria-hidden
+                                className="mb-1 ml-1 size-3 rounded-full bg-primary shadow-[0_0_12px_oklch(0.72_0.14_75/90%)] ring-2 ring-primary/40"
+                              />
+                            )}
+                            <ArrowRight
+                              className="size-5 text-primary opacity-60 transition-all duration-500 group-hover:translate-x-1"
+                              aria-hidden
+                            />
+                          </span>
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden={false}
+                        className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-primary/40 bg-[linear-gradient(150deg,oklch(0.2_0.05_265)_0%,oklch(0.15_0.03_260)_100%)] shadow-glow backdrop-blur-xl svc-flip-face svc-flip-back"
+                      >
+                        <span
+                          aria-hidden
+                          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
+                        />
+                        <span className="relative flex flex-1 flex-col p-6">
+                          <span className="flex items-center gap-2 font-display text-xl font-extrabold text-primary-glow">
+                            {String(i + 1).padStart(2, "0")}
+                            <span aria-hidden className="h-px w-5 bg-primary/70" />
+                          </span>
+                          <h3 className="mt-3 font-display text-xl font-extrabold leading-tight text-hero-foreground">
+                            {card.title}
+                          </h3>
+                          <p className="mt-4 flex-1 text-sm leading-relaxed text-white/85">
+                            {card.back}
+                          </p>
+                          <span className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-full bg-gradient-accent px-4 py-2 font-display text-sm font-bold text-primary-foreground">
+                            {offers.more}
+                            <ArrowRight className="size-3.5" aria-hidden />
+                          </span>
+                        </span>
                       </span>
                     </span>
                   </Link>

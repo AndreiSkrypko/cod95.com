@@ -20,10 +20,12 @@ const ru = {
     reply: "Ответ в рабочее время",
     all: "Все услуги →",
     groups: { pl: "Польские программы", lt: "Литовские программы", other: "Дополнительные услуги" },
+    more: "Узнать стоимость",
     cards: [
       {
         title: "Польский КОД 95",
         sub: "Официальное обучение в Варшаве",
+        back: "Периодическое обучение и первичная квалификация в собственном центре BAZA. Занятия на русском, практика на тягаче, экзамен в WORD.",
         pin: "PL",
         image: "pl",
         to: "/uslugi/short-course",
@@ -31,6 +33,7 @@ const ru = {
       {
         title: "Литовский КОД 95",
         sub: "Гибкий формат с сопровождением",
+        back: "Программы в Литве с гибким графиком: онлайн-теория и короткая очная часть. Организуем запись и сопровождаем документы.",
         pin: "LT",
         image: "lt",
         to: "/uslugi/code95-lt-short",
@@ -38,6 +41,7 @@ const ru = {
       {
         title: "Карта тахографа",
         sub: "Помощь в оформлении",
+        back: "Помогаем оформить карту водителя для тахографа: подготовим заявление, проверим документы и подскажем сроки.",
         pin: null,
         image: "tacho",
         to: "/uslugi/driver-card",
@@ -45,6 +49,7 @@ const ru = {
       {
         title: "Дополнительные услуги",
         sub: "От консультации до медкомиссии",
+        back: "Консультации по квалификации, переоформление КОД 95, помощь с документами и подготовкой к медкомиссии.",
         pin: null,
         image: "extra",
         to: "/uslugi",
@@ -162,10 +167,12 @@ const pl: typeof ru = {
     reply: "Odpowiedź w godzinach pracy",
     all: "Wszystkie usługi →",
     groups: { pl: "Polskie programy", lt: "Litewskie programy", other: "Usługi dodatkowe" },
+    more: "Sprawdź cenę",
     cards: [
       {
         title: "Polski kod 95",
         sub: "Oficjalne szkolenie w Warszawie",
+        back: "Szkolenie okresowe i kwalifikacja wstępna we własnym ośrodku BAZA. Zajęcia w języku rosyjskim, praktyka na ciągniku, egzamin w WORD.",
         pin: "PL",
         image: "pl",
         to: "/uslugi/short-course",
@@ -173,6 +180,7 @@ const pl: typeof ru = {
       {
         title: "Litewski kod 95",
         sub: "Elastyczny format z wsparciem",
+        back: "Programy na Litwie z elastycznym grafikiem: teoria online i krótka część stacjonarna. Organizujemy zapis i dokumenty.",
         pin: "LT",
         image: "lt",
         to: "/uslugi/code95-lt-short",
@@ -180,6 +188,7 @@ const pl: typeof ru = {
       {
         title: "Karta tachografu",
         sub: "Pomoc w uzyskaniu",
+        back: "Pomagamy uzyskać kartę kierowcy do tachografu: przygotujemy wniosek, sprawdzimy dokumenty i podpowiemy terminy.",
         pin: null,
         image: "tacho",
         to: "/uslugi/driver-card",
@@ -187,6 +196,7 @@ const pl: typeof ru = {
       {
         title: "Usługi dodatkowe",
         sub: "Od konsultacji po badania lekarskie",
+        back: "Konsultacje dotyczące kwalifikacji, przekwalifikowanie kodu 95, pomoc z dokumentami i przygotowaniem do badań.",
         pin: null,
         image: "extra",
         to: "/uslugi",
@@ -303,10 +313,12 @@ const uk: typeof ru = {
     reply: "Відповідь у робочий час",
     all: "Усі послуги →",
     groups: { pl: "Польські програми", lt: "Литовські програми", other: "Додаткові послуги" },
+    more: "Дізнатися вартість",
     cards: [
       {
         title: "Польський КОД 95",
         sub: "Офіційне навчання у Варшаві",
+        back: "Періодичне навчання та первинна кваліфікація у власному центрі BAZA. Заняття російською, практика на тягачі, іспит у WORD.",
         pin: "PL",
         image: "pl",
         to: "/uslugi/short-course",
@@ -314,6 +326,7 @@ const uk: typeof ru = {
       {
         title: "Литовський КОД 95",
         sub: "Гнучкий формат із супроводом",
+        back: "Програми в Литві з гнучким графіком: онлайн-теорія та коротка очна частина. Організуємо запис і супроводжуємо документи.",
         pin: "LT",
         image: "lt",
         to: "/uslugi/code95-lt-short",
@@ -321,6 +334,7 @@ const uk: typeof ru = {
       {
         title: "Картка тахографа",
         sub: "Допомога в оформленні",
+        back: "Допомагаємо оформити картку водія для тахографа: підготуємо заяву, перевіримо документи і підкажемо строки.",
         pin: null,
         image: "tacho",
         to: "/uslugi/driver-card",
@@ -328,6 +342,7 @@ const uk: typeof ru = {
       {
         title: "Додаткові послуги",
         sub: "Від консультації до медкомісії",
+        back: "Консультації з кваліфікації, переоформлення КОД 95, допомога з документами та підготовкою до медкомісії.",
         pin: null,
         image: "extra",
         to: "/uslugi",
