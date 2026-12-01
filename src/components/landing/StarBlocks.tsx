@@ -13,6 +13,7 @@ import {
   Warehouse,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { HOME } from "@/i18n/home-copy";
 import { PAGES } from "@/i18n/pages-copy";
 import { CountryFlag } from "@/components/CountryFlag";
@@ -197,7 +198,13 @@ export function OfferRow() {
                 <Reveal delay={i * 45} className="h-full">
                   <Link
                     to={card.to}
-                    className="group relative flex h-full min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-glow xl:min-h-[26rem]"
+                    className={cn(
+                      "group relative flex h-full min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:rotate-0 hover:border-primary/50 hover:shadow-glow xl:min-h-[26rem]",
+                      i === 0 && "xl:-rotate-[2.5deg] xl:translate-y-3",
+                      i === 1 && "xl:-rotate-[0.8deg] xl:translate-y-1",
+                      i === 2 && "xl:rotate-[0.8deg] xl:translate-y-1",
+                      i === 3 && "xl:rotate-[2.5deg] xl:translate-y-3",
+                    )}
                   >
                     <img
                       src={SVC_CARD_IMAGES[card.image]}
