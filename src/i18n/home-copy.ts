@@ -82,36 +82,28 @@ const ru = {
     imageAlt: "Практическое занятие на учебной площадке BAZA",
     items: [
       {
-        title: "Офис в Минске",
-        text: "Консультация, проверка прав и договор до поездки — не нужно сразу ехать в Варшаву с непроверенным пакетом документов.",
+        title: "Обучение без посредников",
+        text: "Польские программы КОД 95 проводим самостоятельно в собственном учебном центре в Варшаве. Напрямую организуем обучение и отвечаем за его проведение.",
       },
       {
-        title: "Своя учебная база",
-        text: "Класс, гараж, площадка и симулятор на нашей территории в Варшаве — всё в одном месте, без «арендованного угла».",
+        title: "Опыт международных перевозок с 2013 года",
+        text: "За BAZA стоит действующая транспортная компания с собственным парком тягачей и опытными водителями. Знаем профессию изнутри и предлагаем дополнительные практические занятия на тягаче.",
       },
       {
-        title: "Проводим обучение сами",
-        text: "Польские программы КОД 95 ведём в аккредитованном центре, а не передаём вас сторонней школе.",
+        title: "Офисы в Минске и Варшаве",
+        text: "Проконсультируем, проверим документы и составим план действий ещё до поездки — это помогает избежать лишних поездок и сэкономить время.",
       },
       {
-        title: "Прозрачный договор",
-        text: "Стоимость фиксируем до старта, работаем как юрлицо. Оплата с подтверждением, без доплат «по ходу».",
+        title: "Обучение на русском и онлайн-подготовка",
+        text: "Объясняем материал на понятном языке. Онлайн-занятия и учебные материалы можно проходить с компьютера или телефона в удобное время.",
       },
       {
-        title: "Понятно на русском",
-        text: "Требования ЕС, WORD и выбор курса объясняем простым языком — без лишней бюрократической терминологии.",
+        title: "Гибкие условия оплаты",
+        text: "Для отдельных услуг предусмотрены отсрочка платежа или оформление без предоплаты. Условия согласовываем заранее — без неожиданных расходов.",
       },
       {
-        title: "Практика на технике",
-        text: "Не только теория в классе: отработка на учебных тягачах и площадке, при необходимости — дополнительные часы.",
-      },
-      {
-        title: "Дорога и жильё",
-        text: "Помогаем спланировать поездку из Минска и региона, подскажем варианты проживания рядом с центром на время курса.",
-      },
-      {
-        title: "Подбор под вашу ситуацию",
-        text: "Короткий или длинный курс, онлайн-теория, литовский код — итог зависит от даты категории C и документов, разбираем на консультации.",
+        title: "Быстрая организация и отправка документов",
+        text: "Отлаженные процессы записи, обучения и документального сопровождения сокращают ожидание. Готовые документы оперативно отправляем по согласованному адресу.",
       },
     ],
   },
@@ -231,36 +223,28 @@ const pl: typeof ru = {
     imageAlt: "Praktyka na placu szkoleniowym BAZA",
     items: [
       {
-        title: "Biuro w Mińsku",
-        text: "Konsultacja, dokumenty i umowa przed wyjazdem — bez jedzenia od razu do Warszawy z niepełnym pakietem.",
+        title: "Szkolenie bez pośredników",
+        text: "Polskie programy KOD 95 prowadzimy samodzielnie we własnym ośrodku szkoleniowym w Warszawie. Bezpośrednio organizujemy szkolenie i odpowiadamy za jego przeprowadzenie.",
       },
       {
-        title: "Własna baza",
-        text: "Sala, garaż, plac i symulator na naszym terenie w Warszawie — wszystko w jednym miejscu.",
+        title: "Doświadczenie w transporcie międzynarodowym od 2013 roku",
+        text: "Za BAZA stoi działająca firma transportowa z własną flotą ciągników i doświadczonymi kierowcami. Znamy zawód od środka i oferujemy dodatkowe zajęcia praktyczne na ciągniku.",
       },
       {
-        title: "Szkolenie u nas",
-        text: "Polskie programy KOD 95 prowadzimy sami w akredytowanym centrum.",
+        title: "Biura w Mińsku i Warszawie",
+        text: "Doradzimy, sprawdzimy dokumenty i ułożymy plan działania jeszcze przed wyjazdem — to pozwala uniknąć zbędnych podróży i zaoszczędzić czas.",
       },
       {
-        title: "Jasna umowa",
-        text: "Koszt przed startem, praca jako firma. Płatność z potwierdzeniem, bez dopłat w trakcie.",
+        title: "Szkolenie w języku rosyjskim i przygotowanie online",
+        text: "Materiał tłumaczymy w zrozumiałym języku. Zajęcia online i materiały szkoleniowe można przerabiać na komputerze lub telefonie w dogodnym czasie.",
       },
       {
-        title: "Po rosyjsku",
-        text: "Wymagania UE, WORD i wybór kursu — jasnym językiem, bez zbędnego urzędniczego żargonu.",
+        title: "Elastyczne warunki płatności",
+        text: "Dla wybranych usług przewidziano odroczenie płatności lub realizację bez przedpłaty. Warunki uzgadniamy z wyprzedzeniem — bez niespodziewanych kosztów.",
       },
       {
-        title: "Praktyka na sprzęcie",
-        text: "Nie tylko teoria: ciągniki szkoleniowe, plac, w razie potrzeby dodatkowe godziny jazdy.",
-      },
-      {
-        title: "Dojazd i nocleg",
-        text: "Pomagamy zaplanować wyjazd z Mińska i regionu, podpowiemy nocleg blisko centrum na czas kursu.",
-      },
-      {
-        title: "Dobór pod Twoją sytuację",
-        text: "Kurs krótki lub długi, teoria online, litewski kod — zależy od daty kategorii C i dokumentów.",
+        title: "Szybka organizacja i wysyłka dokumentów",
+        text: "Sprawne procesy zapisów, szkolenia i obsługi dokumentowej skracają oczekiwanie. Gotowe dokumenty niezwłocznie wysyłamy na uzgodniony adres.",
       },
     ],
   },
@@ -381,36 +365,28 @@ const uk: typeof ru = {
     imageAlt: "Практичне заняття на навчальному майданчику BAZA",
     items: [
       {
-        title: "Офіс у Мінську",
-        text: "Консультація, перевірка прав і договір до поїздки — не обов’язково одразу їхати до Варшави з неперевіреним пакетом.",
+        title: "Навчання без посередників",
+        text: "Польські програми КОД 95 проводимо самостійно у власному навчальному центрі у Варшаві. Безпосередньо організовуємо навчання та відповідаємо за його проведення.",
       },
       {
-        title: "Своя навчальна база",
-        text: "Клас, гараж, майданчик і симулятор на нашій території у Варшаві — усе в одному місці.",
+        title: "Досвід міжнародних перевезень з 2013 року",
+        text: "За BAZA стоїть діюча транспортна компанія з власним парком тягачів і досвідченими водіями. Знаємо професію зсередини та пропонуємо додаткові практичні заняття на тягачі.",
       },
       {
-        title: "Навчання проводимо самі",
-        text: "Польські програми КОД 95 ведемо в акредитованому центрі, а не передаємо вас сторонній школі.",
+        title: "Офіси в Мінську та Варшаві",
+        text: "Проконсультуємо, перевіримо документи і складемо план дій ще до поїздки — це допомагає уникнути зайвих поїздок і заощадити час.",
       },
       {
-        title: "Прозорий договір",
-        text: "Вартість фіксуємо до старту, працюємо як юрособа. Оплата з підтвердженням, без доплат «по ходу».",
+        title: "Навчання російською та онлайн-підготовка",
+        text: "Пояснюємо матеріал зрозумілою мовою. Онлайн-заняття та навчальні матеріали можна проходити з комп'ютера або телефону в зручний час.",
       },
       {
-        title: "Зрозуміло російською",
-        text: "Вимоги ЄС, WORD і вибір курсу — простою мовою, без зайвої бюрократичної термінології.",
+        title: "Гнучкі умови оплати",
+        text: "Для окремих послуг передбачені відстрочка платежу або оформлення без передоплати. Умови узгоджуємо заздалегідь — без несподіваних витрат.",
       },
       {
-        title: "Практика на техніці",
-        text: "Не лише теорія в класі: відпрацювання на навчальних тягачах і майданчику, за потреби — додаткові години.",
-      },
-      {
-        title: "Дорога і житло",
-        text: "Допомагаємо спланувати поїздку з Мінська й регіону, підкажемо проживання поруч із центром на час курсу.",
-      },
-      {
-        title: "Підбір під вашу ситуацію",
-        text: "Короткий чи довгий курс, онлайн-теорія, литовський код — залежить від дати категорії C і документів.",
+        title: "Швидка організація та відправка документів",
+        text: "Налагоджені процеси запису, навчання та документального супроводу скорочують очікування. Готові документи оперативно відправляємо за узгодженою адресою.",
       },
     ],
   },
