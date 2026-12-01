@@ -986,19 +986,24 @@ div.border-t.border-border::before {
   }
 }
 
-/* 3D flip for service cards */
+/* Flip service cards edge-on without mirroring: front rotates away, back rotates in */
 .svc-flip-inner {
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.group:hover .svc-flip-inner,
-.group:focus-visible .svc-flip-inner {
-  transform: rotateY(180deg);
+.svc-flip-front {
+  transition:
+    transform 0.28s ease-in,
+    border-color 0.5s;
 }
-.svc-flip-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+.group:hover .svc-flip-front,
+.group:focus-visible .svc-flip-front {
+  transform: rotateY(-90deg);
 }
-.svc-flip-back {
-  transform: rotateY(180deg);
+.svc-flip-backface {
+  transform: rotateY(90deg);
+  transition: transform 0.28s 0.28s ease-out;
+}
+.group:hover .svc-flip-backface,
+.group:focus-visible .svc-flip-backface {
+  transform: rotateY(0deg);
 }

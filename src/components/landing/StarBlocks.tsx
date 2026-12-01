@@ -206,7 +206,7 @@ export function OfferRow() {
                         "xl:rotate-[-1.5deg] xl:skew-x-[5deg]",
                       )}
                     >
-                      <span className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-colors duration-500 group-hover:border-primary/50 svc-flip-face">
+                      <span className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl group-hover:border-primary/50 svc-flip-front">
                         <img
                           src={SVC_CARD_IMAGES[card.image]}
                           alt=""
@@ -270,7 +270,7 @@ export function OfferRow() {
                       </span>
                       <span
                         aria-hidden={false}
-                        className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-primary/40 bg-[linear-gradient(150deg,oklch(0.2_0.05_265)_0%,oklch(0.15_0.03_260)_100%)] shadow-glow backdrop-blur-xl svc-flip-face svc-flip-back"
+                        className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-primary/40 bg-[linear-gradient(150deg,oklch(0.2_0.05_265)_0%,oklch(0.15_0.03_260)_100%)] shadow-glow backdrop-blur-xl svc-flip-backface"
                       >
                         <span
                           aria-hidden
