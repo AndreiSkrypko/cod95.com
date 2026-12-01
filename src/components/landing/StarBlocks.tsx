@@ -17,6 +17,7 @@ import { HOME } from "@/i18n/home-copy";
 import { PAGES } from "@/i18n/pages-copy";
 import { CountryFlag } from "@/components/CountryFlag";
 import { SERVICES_CATALOG, type CatalogItem } from "@/i18n/services-catalog";
+import svcSectionBg from "@/assets/svc-section-bg.webp";
 import svcCardPl from "@/assets/svc-card-pl.webp";
 import svcCardLt from "@/assets/svc-card-lt.webp";
 import svcCardTacho from "@/assets/svc-card-tacho.webp";
@@ -167,40 +168,36 @@ export function OfferRow() {
   const { locale } = useLocale();
   const offers = HOME[locale].offers;
   return (
-    <section
-      id="services"
-      className="home-band section-y relative overflow-hidden border-t border-border"
-    >
+    <section id="services" className="section-y relative overflow-hidden border-t border-border">
+      <img
+        src={svcSectionBg}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_30%]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.15_0.03_260/80%)_0%,oklch(0.15_0.03_260/55%)_30%,oklch(0.15_0.03_260/45%)_60%,oklch(0.15_0.03_260/85%)_100%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--background)_0%,transparent_8%,transparent_94%,var(--background)_100%)]"
+      />
       <div className="container-page relative">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow eyebrow-rule">{offers.eyebrow}</p>
-          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight md:text-5xl">
+          <h2 className="font-display text-4xl font-extrabold tracking-tight md:text-5xl">
             {offers.title} <span className="text-primary-glow">{offers.accent}</span>
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink-muted">{offers.lead}</p>
+          <p className="mt-3 text-lg leading-relaxed text-white/85">{offers.lead}</p>
         </Reveal>
-        <div className="relative mt-10">
-          <svg
-            aria-hidden
-            className="pointer-events-none absolute -bottom-5 left-0 hidden h-16 w-full xl:block"
-            viewBox="0 0 1200 64"
-            fill="none"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M30 20 C 200 64, 340 4, 520 34 S 860 60, 1170 26"
-              stroke="oklch(0.78 0.14 75 / 75%)"
-              strokeWidth="2"
-              className="svc-route-line"
-            />
-          </svg>
-          <ul className="relative grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="relative mt-10 xl:mt-12">
+          <ul className="relative grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {offers.cards.map((card, i) => (
               <li key={card.title} className="h-full">
                 <Reveal delay={i * 45} className="h-full">
                   <Link
                     to={card.to}
-                    className="group relative flex h-full min-h-[24rem] xl:min-h-[26rem] flex-col overflow-hidden rounded-md border border-white/10 shadow-card transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow"
+                    className="group relative flex h-full min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-glow xl:min-h-[26rem]"
                   >
                     <img
                       src={SVC_CARD_IMAGES[card.image]}
@@ -208,15 +205,19 @@ export function OfferRow() {
                       aria-hidden
                       loading="lazy"
                       decoding="async"
-                      className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="pointer-events-none absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.15_0.03_260/82%)_0%,oklch(0.15_0.03_260/55%)_34%,oklch(0.15_0.03_260/30%)_58%,oklch(0.15_0.03_260/88%)_100%)]"
+                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.13_0.03_260/94%)_0%,oklch(0.13_0.03_260/88%)_30%,oklch(0.13_0.03_260/35%)_52%,oklch(0.13_0.03_260/12%)_72%,oklch(0.13_0.03_260/45%)_100%)]"
                     />
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-white/[0.04] backdrop-blur-[2px] [mask-image:linear-gradient(180deg,black,transparent)]"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent"
+                    />
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(120%_60%_at_50%_-10%,oklch(1_0_0/12%)_0%,transparent_60%)]"
                     />
                     <span className="relative flex flex-1 flex-col p-6">
                       <span className="flex items-center gap-2 font-display text-xl font-extrabold text-primary-glow">
@@ -226,18 +227,30 @@ export function OfferRow() {
                       <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight text-hero-foreground drop-shadow">
                         {card.title}
                       </h3>
-                      <p className="mt-1.5 max-w-[16rem] text-sm leading-snug text-white/80">
+                      <p className="mt-1.5 max-w-[16rem] text-sm leading-snug text-white/85">
                         {card.sub}
                       </p>
                       <span className="mt-auto flex items-end justify-between pt-6">
                         {card.pin ? (
-                          <span className="flex size-11 items-center justify-center rounded-full border border-primary/60 bg-background/70 font-display text-sm font-extrabold text-primary-glow shadow-glow backdrop-blur-sm">
-                            {card.pin}
+                          <span className="relative flex h-12 w-10 items-start justify-center">
+                            <svg
+                              viewBox="0 0 24 24"
+                              className="absolute inset-0 h-full w-full drop-shadow-[0_0_10px_oklch(0.72_0.14_75/70%)]"
+                              fill="oklch(0.2 0.04 265)"
+                              stroke="oklch(0.75 0.14 75)"
+                              strokeWidth="1.2"
+                              aria-hidden
+                            >
+                              <path d="M12 2c3.9 0 7 3.1 7 7 0 5.2-7 13-7 13S5 14.2 5 9c0-3.9 3.1-7 7-7Z" />
+                            </svg>
+                            <span className="relative mt-[9px] font-display text-[0.65rem] font-extrabold text-primary-glow">
+                              {card.pin}
+                            </span>
                           </span>
                         ) : (
                           <span
                             aria-hidden
-                            className="size-2.5 rounded-full bg-primary shadow-glow"
+                            className="mb-1 ml-1 size-3 rounded-full bg-primary shadow-[0_0_12px_oklch(0.72_0.14_75/90%)] ring-2 ring-primary/40"
                           />
                         )}
                         <ArrowRight
@@ -251,6 +264,20 @@ export function OfferRow() {
               </li>
             ))}
           </ul>
+          <svg
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-1 z-10 hidden h-20 w-full xl:block"
+            viewBox="0 0 1200 96"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M110 40 C 260 96, 330 60, 420 52 S 640 30, 760 62 S 1020 88, 1120 50"
+              stroke="oklch(0.8 0.13 78 / 85%)"
+              strokeWidth="2"
+              className="svc-route-line"
+            />
+          </svg>
         </div>
         <p className="mt-10">
           <Link to="/uslugi" className="font-display font-bold text-primary">
