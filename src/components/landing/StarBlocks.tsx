@@ -203,7 +203,7 @@ export function OfferRow() {
                     <span
                       className={cn(
                         "relative block h-full min-h-[inherit] svc-flip-inner",
-                        "xl:rotate-[-1.5deg] xl:skew-x-[5deg] xl:group-hover:rotate-0 xl:group-hover:skew-x-0",
+                        "xl:rotate-[-1.5deg] xl:skew-x-[5deg]",
                       )}
                     >
                       <span className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-colors duration-500 group-hover:border-primary/50 svc-flip-face">
@@ -227,7 +227,7 @@ export function OfferRow() {
                           aria-hidden
                           className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(120%_60%_at_50%_-10%,oklch(1_0_0/12%)_0%,transparent_60%)]"
                         />
-                        <span className="relative flex flex-1 flex-col p-6 xl:-skew-x-[5deg] xl:rotate-[1.5deg] xl:group-hover:skew-x-0 xl:group-hover:rotate-0">
+                        <span className="relative flex flex-1 flex-col p-6 xl:-skew-x-[5deg] xl:rotate-[1.5deg]">
                           <span className="flex items-center gap-2 font-display text-xl font-extrabold text-primary-glow">
                             {String(i + 1).padStart(2, "0")}
                             <span aria-hidden className="h-px w-5 bg-primary/70" />
@@ -276,7 +276,7 @@ export function OfferRow() {
                           aria-hidden
                           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
                         />
-                        <span className="relative flex flex-1 flex-col p-6">
+                        <span className="relative flex flex-1 flex-col p-6 xl:-skew-x-[5deg] xl:rotate-[1.5deg]">
                           <span className="flex items-center gap-2 font-display text-xl font-extrabold text-primary-glow">
                             {String(i + 1).padStart(2, "0")}
                             <span aria-hidden className="h-px w-5 bg-primary/70" />
