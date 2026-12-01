@@ -200,7 +200,7 @@ export function OfferRow() {
                     to={card.to}
                     className={cn(
                       "group relative flex h-full min-h-[24rem] flex-col overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] shadow-[0_18px_50px_-12px_oklch(0_0_0/60%)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:rotate-0 hover:border-primary/50 hover:shadow-glow xl:min-h-[26rem]",
-                      "xl:rotate-[1.8deg]",
+                      "xl:rotate-[2.8deg]",
                     )}
                   >
                     <img
