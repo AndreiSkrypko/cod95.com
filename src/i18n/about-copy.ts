@@ -42,6 +42,7 @@ export type AboutPageCopy = {
     imageAlt: string;
   };
   path: {
+    eyebrow: string;
     h2: string;
     intro: string;
     steps: { title: string; text: string }[];
@@ -126,6 +127,7 @@ const ru: AboutPageCopy = {
     imageAlt: "Учебный тягач BAZA на площадке",
   },
   path: {
+    eyebrow: "ВАШ ПУТЬ",
     h2: "От первого вопроса до понятного плана действий",
     intro:
       "Необязательно заранее знать, какая программа вам нужна. Мы поможем оценить исходную ситуацию и определить следующие шаги.",
@@ -235,6 +237,7 @@ const pl: AboutPageCopy = {
     imageAlt: "Zajęcia praktyczne BAZA",
   },
   path: {
+    eyebrow: "TWOJA DROGA",
     h2: "Od pierwszego pytania do jasnego planu",
     steps: ru.path.steps,
     cta: "Uzyskaj konsultację",
@@ -298,6 +301,7 @@ const uk: AboutPageCopy = {
     imageAlt: "Практичне заняття BAZA",
   },
   path: {
+    eyebrow: "ВАШ ШЛЯХ",
     h2: "Від першого запитання до зрозумілого плану",
     steps: ru.path.steps,
     cta: "Отримати консультацію",

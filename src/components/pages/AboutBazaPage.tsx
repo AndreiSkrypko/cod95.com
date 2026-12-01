@@ -7,6 +7,12 @@ import aboutHeroGlobeLit from "@/assets/about-hero-globe-lit.webp";
 import aboutBgPhilosophy from "@/assets/about-bg-philosophy.webp";
 import aboutBgHistory from "@/assets/about-bg-history.webp";
 import aboutBgPractice from "@/assets/about-bg-practice.webp";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { BookButton } from "@/components/landing/BookingDialog";
 import { Reveal } from "@/components/landing/Reveal";
 import { Button } from "@/components/ui/button";
@@ -173,35 +179,46 @@ export function AboutBazaPage() {
         </p>
       </AboutSection>
 
-      <section className="section-y border-t border-border bg-background">
-        <div className="container-page">
-          <div className="max-w-3xl">
-            <Reveal>
-              <h2 className="type-section-title">{copy.path.h2}</h2>
-              <p className="type-prose mt-8">{copy.path.intro}</p>
-            </Reveal>
+      <section className="section-y border-t border-border bg-background-deep">
+        <div className="container-page grid gap-14 xl:grid-cols-12 xl:gap-10">
+          <div className="xl:col-span-5">
+            <div className="xl:sticky xl:top-32">
+              <Reveal>
+                <p className="eyebrow eyebrow-rule">{copy.path.eyebrow}</p>
+                <h2 className="type-section-title mt-4">{copy.path.h2}</h2>
+                <p className="type-prose mt-8">{copy.path.intro}</p>
+              </Reveal>
+              <Reveal delay={120}>
+                <BookButton variant="subtle" size="xl" className="mt-10">
+                  {copy.path.cta}
+                  <ArrowRight aria-hidden />
+                </BookButton>
+              </Reveal>
+            </div>
           </div>
-          <ol className="mt-10 max-w-3xl border-t border-border">
-            {copy.path.steps.map((step, i) => (
-              <li key={step.title} className="border-b border-border">
-                <Reveal delay={i * 40} className="flex gap-6 py-8 sm:gap-8 sm:py-9">
-                  <span className="w-12 shrink-0 font-display text-2xl font-extrabold leading-none text-primary tabular-nums sm:text-3xl">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="min-w-0 pt-0.5">
-                    <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">
+          <Reveal className="xl:col-span-7">
+            <Accordion type="single" collapsible className="border-t border-border-strong">
+              {copy.path.steps.map((step, i) => (
+                <AccordionItem
+                  key={step.title}
+                  value={`step${i}`}
+                  className="group border-b border-border-strong transition-colors duration-500 data-[state=open]:border-primary/50"
+                >
+                  <AccordionTrigger className="gap-6 py-7 text-left font-display text-lg font-bold text-foreground hover:no-underline md:text-2xl [&>svg]:size-5 [&>svg]:text-primary">
+                    <span className="flex items-baseline gap-5 md:gap-8">
+                      <span className="font-serif text-xl font-medium italic text-ink-soft transition-colors duration-500 group-data-[state=open]:text-primary md:text-2xl">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       {step.title}
-                    </h3>
-                    <p className="type-lead mt-2">{step.text}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-          <BookButton variant="hero" size="xl" className="mt-10 max-w-3xl">
-            {copy.path.cta}
-            <ArrowRight aria-hidden />
-          </BookButton>
+                    </span>
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-8 pl-10 text-base text-muted-foreground md:pl-16 md:text-lg">
+                    {step.text}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </Reveal>
         </div>
       </section>
 
