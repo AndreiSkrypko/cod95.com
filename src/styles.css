@@ -991,19 +991,27 @@ div.border-t.border-border::before {
   transform-style: preserve-3d;
 }
 .svc-flip-front {
+  /* unhover: front returns in the second half, after the back has turned away */
   transition:
-    transform 0.28s ease-in,
+    transform 0.28s 0.28s ease-out,
     border-color 0.5s;
 }
 .group:hover .svc-flip-front,
 .group:focus-visible .svc-flip-front {
   transform: rotateY(-90deg);
+  /* hover: front leaves first, immediately */
+  transition:
+    transform 0.28s ease-in,
+    border-color 0.5s;
 }
 .svc-flip-backface {
   transform: rotateY(90deg);
-  transition: transform 0.28s 0.28s ease-out;
+  /* unhover: back turns away first, immediately */
+  transition: transform 0.28s ease-in;
 }
 .group:hover .svc-flip-backface,
 .group:focus-visible .svc-flip-backface {
   transform: rotateY(0deg);
+  /* hover: back arrives in the second half */
+  transition: transform 0.28s 0.28s ease-out;
 }
