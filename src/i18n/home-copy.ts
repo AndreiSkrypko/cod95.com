@@ -13,9 +13,9 @@ const ru = {
   },
   offers: {
     eyebrow: "Направления",
-    title: "С чего",
-    accent: "начать",
-    lead: "4 ключевых направления для водителей.",
+    title: "Выберите",
+    accent: "услугу",
+    lead: "Основные направления BAZA для водителей из СНГ.",
     variants: "Возможные варианты обучения:",
     reply: "Ответ в рабочее время",
     all: "Все услуги →",
@@ -24,7 +24,7 @@ const ru = {
     cards: [
       {
         title: "Польский КОД 95",
-        sub: "Официальное обучение в Варшаве",
+        sub: "Очное обучение",
         back: "Периодическое обучение и первичная квалификация в собственном центре BAZA. Занятия на русском, практика на тягаче, экзамен в WORD.",
         pin: "PL",
         image: "pl",
@@ -32,7 +32,7 @@ const ru = {
       },
       {
         title: "Литовский КОД 95",
-        sub: "Гибкий формат с сопровождением",
+        sub: "Дистанционно + очный этап",
         back: "Программы в Литве с гибким графиком: онлайн-теория и короткая очная часть. Организуем запись и сопровождаем документы.",
         pin: "LT",
         image: "lt",
@@ -40,7 +40,7 @@ const ru = {
       },
       {
         title: "Карта тахографа",
-        sub: "Помощь в оформлении",
+        sub: "Оформление документов",
         back: "Помогаем оформить карту водителя для тахографа: подготовим заявление, проверим документы и подскажем сроки.",
         pin: null,
         image: "tacho",
@@ -48,7 +48,7 @@ const ru = {
       },
       {
         title: "Дополнительные услуги",
-        sub: "От консультации до медкомиссии",
+        sub: "Сопутствующая помощь",
         back: "Консультации по квалификации, переоформление КОД 95, помощь с документами и подготовкой к медкомиссии.",
         pin: null,
         image: "extra",
@@ -160,9 +160,9 @@ const pl: typeof ru = {
   },
   offers: {
     eyebrow: "Kierunki",
-    title: "Od czego",
-    accent: "zacząć",
-    lead: "4 kluczowe kierunki dla kierowców.",
+    title: "Wybierz",
+    accent: "usługę",
+    lead: "Główne kierunki BAZA dla kierowców z WNP.",
     variants: "Możliwe warianty szkolenia:",
     reply: "Odpowiedź w godzinach pracy",
     all: "Wszystkie usługi →",
@@ -171,7 +171,7 @@ const pl: typeof ru = {
     cards: [
       {
         title: "Polski kod 95",
-        sub: "Oficjalne szkolenie w Warszawie",
+        sub: "Szkolenie stacjonarne",
         back: "Szkolenie okresowe i kwalifikacja wstępna we własnym ośrodku BAZA. Zajęcia w języku rosyjskim, praktyka na ciągniku, egzamin w WORD.",
         pin: "PL",
         image: "pl",
@@ -179,7 +179,7 @@ const pl: typeof ru = {
       },
       {
         title: "Litewski kod 95",
-        sub: "Elastyczny format z wsparciem",
+        sub: "Zdalnie + etap stacjonarny",
         back: "Programy na Litwie z elastycznym grafikiem: teoria online i krótka część stacjonarna. Organizujemy zapis i dokumenty.",
         pin: "LT",
         image: "lt",
@@ -187,7 +187,7 @@ const pl: typeof ru = {
       },
       {
         title: "Karta tachografu",
-        sub: "Pomoc w uzyskaniu",
+        sub: "Formalności dokumentowe",
         back: "Pomagamy uzyskać kartę kierowcy do tachografu: przygotujemy wniosek, sprawdzimy dokumenty i podpowiemy terminy.",
         pin: null,
         image: "tacho",
@@ -195,7 +195,7 @@ const pl: typeof ru = {
       },
       {
         title: "Usługi dodatkowe",
-        sub: "Od konsultacji po badania lekarskie",
+        sub: "Pomoc towarzysząca",
         back: "Konsultacje dotyczące kwalifikacji, przekwalifikowanie kodu 95, pomoc z dokumentami i przygotowaniem do badań.",
         pin: null,
         image: "extra",
@@ -306,9 +306,9 @@ const uk: typeof ru = {
   },
   offers: {
     eyebrow: "Напрямки",
-    title: "З чого",
-    accent: "почати",
-    lead: "4 ключові напрямки для водіїв.",
+    title: "Оберіть",
+    accent: "послугу",
+    lead: "Основні напрямки BAZA для водіїв зі СНД.",
     variants: "Можливі варіанти навчання:",
     reply: "Відповідь у робочий час",
     all: "Усі послуги →",
@@ -317,7 +317,7 @@ const uk: typeof ru = {
     cards: [
       {
         title: "Польський КОД 95",
-        sub: "Офіційне навчання у Варшаві",
+        sub: "Очне навчання",
         back: "Періодичне навчання та первинна кваліфікація у власному центрі BAZA. Заняття російською, практика на тягачі, іспит у WORD.",
         pin: "PL",
         image: "pl",
@@ -325,7 +325,7 @@ const uk: typeof ru = {
       },
       {
         title: "Литовський КОД 95",
-        sub: "Гнучкий формат із супроводом",
+        sub: "Дистанційно + очний етап",
         back: "Програми в Литві з гнучким графіком: онлайн-теорія та коротка очна частина. Організуємо запис і супроводжуємо документи.",
         pin: "LT",
         image: "lt",
@@ -333,7 +333,7 @@ const uk: typeof ru = {
       },
       {
         title: "Картка тахографа",
-        sub: "Допомога в оформленні",
+        sub: "Оформлення документів",
         back: "Допомагаємо оформити картку водія для тахографа: підготуємо заяву, перевіримо документи і підкажемо строки.",
         pin: null,
         image: "tacho",
@@ -341,7 +341,7 @@ const uk: typeof ru = {
       },
       {
         title: "Додаткові послуги",
-        sub: "Від консультації до медкомісії",
+        sub: "Супутня допомога",
         back: "Консультації з кваліфікації, переоформлення КОД 95, допомога з документами та підготовкою до медкомісії.",
         pin: null,
         image: "extra",
