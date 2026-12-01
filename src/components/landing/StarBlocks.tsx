@@ -191,7 +191,7 @@ export function OfferRow() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.16_0.04_260/55%)_0%,oklch(0.16_0.04_260/25%)_40%,oklch(0.16_0.04_260/45%)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.16_0.04_260/38%)_0%,oklch(0.16_0.04_260/14%)_40%,oklch(0.16_0.04_260/28%)_100%)]"
       />
       <div
         aria-hidden
