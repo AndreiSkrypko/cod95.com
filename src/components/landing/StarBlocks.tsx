@@ -58,7 +58,7 @@ export function StoryBlock() {
   const story = HOME[locale].story;
   return (
     <section
-      className="home-band section-y relative overflow-hidden text-foreground"
+      className="home-band section-y relative flex items-center overflow-hidden text-foreground lg:min-h-[36rem]"
       aria-labelledby="home-story-title"
     >
       <img
