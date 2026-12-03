@@ -347,7 +347,7 @@ export function Perks() {
         src={perksMapClipboard}
         alt={perks.imageAlt}
         loading="lazy"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[75%_top] opacity-70"
+        className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full opacity-70 lg:inset-0 lg:h-full lg:object-cover lg:object-[75%_top]"
       />
       <div
         aria-hidden

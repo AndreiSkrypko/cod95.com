@@ -234,7 +234,7 @@ const ru = {
   },
   service: {
     eyebrow: "Услуга",
-    cta: "Задать вопрос",
+    cta: "Узнать стоимость",
     how: "Как проходит оформление",
     docs: "Документы и требования",
     consult: "Нужна консультация?",
@@ -501,7 +501,7 @@ const pl: typeof ru = {
   },
   service: {
     eyebrow: "Usługa",
-    cta: "Zadaj pytanie",
+    cta: "Sprawdź cenę",
     how: "Jak przebiega obsługa",
     docs: "Dokumenty i wymagania",
     consult: "Potrzebna konsultacja?",
@@ -766,7 +766,7 @@ const uk: typeof ru = {
   },
   service: {
     eyebrow: "Послуга",
-    cta: "Задати питання",
+    cta: "Дізнатися вартість",
     how: "Як проходить оформлення",
     docs: "Документи і вимоги",
     consult: "Потрібна консультація?",
