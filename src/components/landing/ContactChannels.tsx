@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { Clock, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CONTACTS } from "@/content/landing";
-import { consultPhone, PHONE_BY, PHONE_PL, useLocale } from "@/i18n/locale";
+import { PHONE_BY, PHONE_PL, useLocale } from "@/i18n/locale";
+import { CallMenu } from "./CallMenu";
 import { PAGES } from "@/i18n/pages-copy";
 
 export function ContactChannels() {
   const { locale, m } = useLocale();
-  const callPhone = consultPhone(locale);
   const copy = PAGES[locale].contactsPage;
 
   const offices = [
@@ -77,12 +77,12 @@ export function ContactChannels() {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <Button asChild variant="hero" size="lg" className="h-12 px-6">
-          <a href={callPhone.href}>
+        <CallMenu>
+          <Button variant="hero" size="lg" className="h-12 px-6">
             <Phone aria-hidden />
             {copy.call}
-          </a>
-        </Button>
+          </Button>
+        </CallMenu>
         <Button asChild variant="subtle" size="lg" className="h-12 px-6">
           <a href="#" aria-label={copy.whatsapp}>
             <MessageCircle aria-hidden />

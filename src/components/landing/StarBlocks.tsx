@@ -39,7 +39,8 @@ import storyGlobeCard from "@/assets/story-globe-card.webp";
 import perksMapClipboard from "@/assets/perks-map-clipboard.webp";
 import { ContactAside } from "./ContactAside";
 import { BookButton, useBooking } from "./BookingDialog";
-import { heroPhone, useLocale } from "@/i18n/locale";
+import { useLocale } from "@/i18n/locale";
+import { CallMenu } from "./CallMenu";
 import { FaqList } from "./FaqList";
 import { Reveal } from "./Reveal";
 
@@ -199,8 +200,7 @@ export function OfferRow() {
         </Reveal>
         <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
           {offers.cards.map((card, i) => {
-            const meta = SVC_CARD_META[i];
-            const Icon = meta.icon;
+            const Icon = SVC_CARD_META[i]?.icon ?? GraduationCap;
             return (
               <li key={card.title}>
                 <Reveal delay={i * 45} className="h-full">
@@ -209,7 +209,7 @@ export function OfferRow() {
                     className="group relative flex h-full min-h-[8.5rem] flex-col justify-center overflow-hidden rounded-xl border border-white/12 bg-[oklch(0.19_0.04_262/78%)] p-5 pl-6 shadow-[0_14px_40px_-14px_oklch(0_0_0/55%)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow"
                   >
                     <img
-                      src={SVC_CARD_IMAGES[card.image]}
+                      src={SVC_CARD_IMAGES[card.image as keyof typeof SVC_CARD_IMAGES]}
                       alt=""
                       aria-hidden
                       loading="lazy"
@@ -510,25 +510,26 @@ export function HomeContacts() {
 
 export function FloatDock() {
   const openBooking = useBooking();
-  const { locale, m } = useLocale();
-  const phone = heroPhone(locale);
+  const { m } = useLocale();
   return (
     <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
-      <a
-        href={phone.href}
-        className="grid size-14 place-items-center rounded-md bg-primary text-primary-foreground shadow-glow"
-        aria-label={m.dock.call}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
+      <CallMenu side="left" align="end">
+        <button
+          type="button"
+          className="grid size-14 place-items-center rounded-md bg-primary text-primary-foreground shadow-glow"
+          aria-label={m.dock.call}
         >
-          <path d="M6 4h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z" />
-        </svg>
-      </a>
+          <svg
+            viewBox="0 0 24 24"
+            className="size-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <path d="M6 4h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 6a2 2 0 0 1 2-2z" />
+          </svg>
+        </button>
+      </CallMenu>
       <button
         type="button"
         onClick={() => openBooking()}
