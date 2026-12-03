@@ -20,7 +20,6 @@ import { HOME } from "@/i18n/home-copy";
 import { PAGES } from "@/i18n/pages-copy";
 import { CountryFlag } from "@/components/CountryFlag";
 import { SERVICES_CATALOG, type CatalogItem } from "@/i18n/services-catalog";
-import svcSectionBg from "@/assets/svc2-bg.webp";
 import svcCardPl from "@/assets/svc2-pl.webp";
 import svcCardLt from "@/assets/svc2-lt.webp";
 import svcCardTacho from "@/assets/svc2-tacho.webp";
@@ -179,24 +178,11 @@ export function OfferRow() {
   const offers = HOME[locale].offers;
   return (
     <section id="services" className="section-y relative overflow-hidden border-t border-border">
-      <img
-        loading="lazy"
-        decoding="async"
-        src={svcSectionBg}
-        alt=""
-        aria-hidden
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_60%]"
-      />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,oklch(0.16_0.04_260/38%)_0%,oklch(0.16_0.04_260/14%)_40%,oklch(0.16_0.04_260/28%)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_20%_30%,oklch(0.22_0.05_262/45%)_0%,transparent_60%),radial-gradient(70%_60%_at_85%_80%,oklch(0.2_0.04_262/35%)_0%,transparent_55%)]"
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,var(--background)_0%,transparent_8%,transparent_94%,var(--background)_100%)]"
-      />
+
       <div className="container-page relative grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-4">
           <span aria-hidden className="mb-5 block h-0.5 w-10 bg-primary/70" />
@@ -220,7 +206,7 @@ export function OfferRow() {
                 <Reveal delay={i * 45} className="h-full">
                   <Link
                     to={card.to}
-                    className="group relative flex h-full min-h-[9.5rem] flex-col justify-center overflow-hidden rounded-xl border border-white/12 bg-[oklch(0.19_0.04_262/78%)] p-5 pl-6 shadow-[0_14px_40px_-14px_oklch(0_0_0/55%)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow"
+                    className="group relative flex h-full min-h-[8.5rem] flex-col justify-center overflow-hidden rounded-xl border border-white/12 bg-[oklch(0.19_0.04_262/78%)] p-5 pl-6 shadow-[0_14px_40px_-14px_oklch(0_0_0/55%)] transition-all duration-500 hover:-translate-y-1 hover:border-primary/50 hover:shadow-glow"
                   >
                     <img
                       src={SVC_CARD_IMAGES[card.image]}
