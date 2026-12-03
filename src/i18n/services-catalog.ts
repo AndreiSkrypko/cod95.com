@@ -145,6 +145,101 @@ const pl: ServicesCatalogCopy = {
   intro: [
     "W ośrodku szkoleniowym BAZA możesz dobrać program KOD 95, przejść szkolenie w Polsce i uzyskać konsultację w sprawie pracy kierowcy w UE.",
   ],
+  categories: [
+    {
+      title: "Profesjonalne szkolenie KOD 95",
+      items: [
+        {
+          title: "Polski krótki KOD 95",
+          subtitle: "Szkolenie okresowe",
+          body: [
+            "Program dla kierowców, którzy muszą odbyć szkolenie okresowe w Polsce. Pomożemy sprawdzić kwalifikację, zrozumieć wymagania i przygotować się do zajęć.",
+          ],
+          country: "pl",
+          short: "Szkolenie okresowe w Polsce dla czynnych kierowców.",
+          cta: "Sprawdź cenę",
+          action: { kind: "service", serviceId: "short-course" },
+        },
+        {
+          title: "Polski długi KOD 95",
+          subtitle: "Kwalifikacja wstępna",
+          body: [
+            "Program dla kierowców, którzy muszą uzyskać kwalifikację wstępną. Przygotowanie teoretyczne i praktyczne w naszym ośrodku szkoleniowym.",
+          ],
+          country: "pl",
+          short: "Kwalifikacja wstępna w Polsce: teoria i praktyka w ośrodku.",
+          cta: "Sprawdź cenę",
+          action: { kind: "service", serviceId: "long-course" },
+        },
+        {
+          title: "Litewski krótki KOD 95",
+          subtitle: "Szkolenie okresowe na Litwie",
+          body: [
+            "Pomagamy dobrać odpowiedni program szkolenia okresowego KOD 95 na Litwie, zrozumieć wymagania i zorganizować zapis do właściwego ośrodka szkoleniowego.",
+          ],
+          country: "lt",
+          short: "Szkolenie okresowe KOD 95 na Litwie, organizacja zapisu.",
+          cta: "Sprawdź cenę",
+          action: { kind: "service", serviceId: "code95-lt-short" },
+        },
+        {
+          title: "Litewski długi KOD 95",
+          subtitle: "Kwalifikacja wstępna na Litwie",
+          body: [
+            "Doradzamy w zakresie programów kwalifikacji wstępnej na Litwie, warunków udziału i wymaganych dokumentów. Pomagamy zorganizować szkolenie we właściwym ośrodku.",
+          ],
+          country: "lt",
+          short: "Kwalifikacja wstępna na Litwie: konsultacja i wsparcie.",
+          cta: "Sprawdź cenę",
+          action: { kind: "service", serviceId: "code95-lt-long" },
+        },
+      ],
+    },
+    {
+      title: "Dodatkowe usługi dla kierowców",
+      items: [
+        {
+          title: "Litewski KOD 95 → Polski KOD 95",
+          subtitle: "Konsultacja i wsparcie w formalnościach",
+          body: [
+            "Masz już litewski KOD 95, ale potrzebujesz polskiego? Pomożemy sprawdzić posiadane dokumenty, zrozumieć wymagania i ustalić możliwość uzyskania polskich dokumentów na podstawie kwalifikacji zdobytej na Litwie.",
+            "Doradzamy w sprawie procedury, pomagamy przygotować dokumenty i wspieramy przy złożeniu wniosku do właściwego polskiego urzędu. Możliwość i tryb formalności ustalane są indywidualnie.",
+          ],
+          country: "lt-pl",
+          short: "Polski KOD 95 na podstawie litewskiej kwalifikacji.",
+          cta: "Sprawdź warunki",
+          action: { kind: "service", serviceId: "lt-retrain" },
+        },
+        {
+          title: "Karta kierowcy do tachografu",
+          subtitle: "Pomoc w przygotowaniu i złożeniu wniosku",
+          body: [
+            "Doradzamy w zakresie wymagań dotyczących karty kierowcy do tachografu cyfrowego.",
+            "Pomagamy przygotować i sprawdzić dokumenty, wypełnić wniosek i przejść wymagane etapy w oficjalnym serwisie Info-Car (PWPW).",
+          ],
+          short: "Przygotowanie i złożenie wniosku o kartę kierowcy przez Info-Car.",
+          cta: "Zadaj pytanie",
+          action: { kind: "service", serviceId: "driver-card" },
+        },
+      ],
+    },
+    {
+      title: "Dodatkowe wsparcie kierowców",
+      items: [
+        {
+          title: "Konsultacje w sprawach zawodowych",
+          subtitle: "Pomoc w wyborze kolejnych kroków",
+          body: [
+            "Nie wiesz, jakie dokumenty są potrzebne kierowcy w Polsce? Pomożemy zrozumieć wymagania, kolejność działań i możliwe rozwiązania.",
+            "W sprawach wymagających specjalistycznej wiedzy prawnej, migracyjnej lub księgowej zalecamy kontakt z odpowiednimi specjalistami.",
+          ],
+          short: "Analiza dokumentów i kolejnych kroków dla kierowcy w Polsce.",
+          cta: "Zadaj pytanie",
+          action: { kind: "service", serviceId: "consultations" },
+        },
+      ],
+    },
+  ],
   legalTitle: "Informacja o usługach",
   legal: [
     "Ośrodek BAZA — niezależny ośrodek szkolenia kierowców, konsultacji i wsparcia przy dokumentach.",
@@ -160,6 +255,101 @@ const uk: ServicesCatalogCopy = {
   title: "Професійна підготовка та підтримка водіїв",
   intro: [
     "В навчальному центрі BAZA ви можете підібрати програму КОД 95, пройти навчання в Польщі та отримати консультацію щодо роботи водієм у ЄС.",
+  ],
+  categories: [
+    {
+      title: "Професійне навчання КОД 95",
+      items: [
+        {
+          title: "Польський короткий КОД 95",
+          subtitle: "Періодичне навчання",
+          body: [
+            "Програма для водіїв, яким потрібно пройти періодичне навчання в Польщі. Допоможемо перевірити кваліфікацію, розібратися у вимогах і підготуватися до занять.",
+          ],
+          country: "pl",
+          short: "Періодичне навчання в Польщі для чинних водіїв.",
+          cta: "Дізнатися вартість",
+          action: { kind: "service", serviceId: "short-course" },
+        },
+        {
+          title: "Польський довгий КОД 95",
+          subtitle: "Початкова професійна кваліфікація",
+          body: [
+            "Програма для водіїв, яким потрібно отримати початкову професійну кваліфікацію. Теоретична і практична підготовка в нашому навчальному центрі.",
+          ],
+          country: "pl",
+          short: "Початкова кваліфікація в Польщі: теорія і практика в центрі.",
+          cta: "Дізнатися вартість",
+          action: { kind: "service", serviceId: "long-course" },
+        },
+        {
+          title: "Литовський короткий КОД 95",
+          subtitle: "Періодичне навчання в Литві",
+          body: [
+            "Допомагаємо підібрати відповідну програму періодичного навчання КОД 95 у Литві, розібратися у вимогах і організувати запис до відповідного навчального центру.",
+          ],
+          country: "lt",
+          short: "Періодичне навчання КОД 95 у Литві, організація запису.",
+          cta: "Дізнатися вартість",
+          action: { kind: "service", serviceId: "code95-lt-short" },
+        },
+        {
+          title: "Литовський довгий КОД 95",
+          subtitle: "Початкова кваліфікація в Литві",
+          body: [
+            "Консультуємо щодо програм початкової професійної кваліфікації в Литві, умов участі та необхідних документів. Допомагаємо організувати навчання у відповідному центрі.",
+          ],
+          country: "lt",
+          short: "Початкова кваліфікація в Литві: консультація і супровід.",
+          cta: "Дізнатися вартість",
+          action: { kind: "service", serviceId: "code95-lt-long" },
+        },
+      ],
+    },
+    {
+      title: "Додаткові послуги для водіїв",
+      items: [
+        {
+          title: "Литовський КОД 95 → Польський КОД 95",
+          subtitle: "Консультація і супровід оформлення",
+          body: [
+            "У вас уже є литовський КОД 95, але потрібен польський? Допоможемо перевірити наявні документи, розібратися у вимогах і визначити можливість оформлення польських документів на підставі кваліфікації, отриманої в Литві.",
+            "Консультуємо щодо процедури, допомагаємо підготувати документи і супроводжуємо подання заяви до відповідного польського органу. Можливість і порядок оформлення визначаються індивідуально.",
+          ],
+          country: "lt-pl",
+          short: "Оформлення польського КОД 95 на підставі литовської кваліфікації.",
+          cta: "Дізнатися умови",
+          action: { kind: "service", serviceId: "lt-retrain" },
+        },
+        {
+          title: "Картка водія для тахографа",
+          subtitle: "Допомога з підготовкою і поданням заяви",
+          body: [
+            "Консультуємо щодо вимог для отримання картки водія для цифрового тахографа.",
+            "Допомагаємо підготувати і перевірити документи, заповнити заяву і пройти передбачені етапи подання через офіційний сервіс Info-Car (PWPW).",
+          ],
+          short: "Підготовка і подання заяви на картку водія через Info-Car.",
+          cta: "Задати питання",
+          action: { kind: "service", serviceId: "driver-card" },
+        },
+      ],
+    },
+    {
+      title: "Додаткова підтримка водіїв",
+      items: [
+        {
+          title: "Консультації з професійних питань",
+          subtitle: "Допомога у виборі наступних кроків",
+          body: [
+            "Не знаєте, які документи потрібні водієві в Польщі? Допоможемо розібратися у вимогах, послідовності дій і можливих варіантах вирішення питання.",
+            "З питань, що потребують спеціальної юридичної, міграційної чи бухгалтерської кваліфікації, радимо звертатися до відповідних фахівців.",
+          ],
+          short: "Розбір документів і наступних кроків для водія в Польщі.",
+          cta: "Задати питання",
+          action: { kind: "service", serviceId: "consultations" },
+        },
+      ],
+    },
   ],
   legalTitle: "Інформація про послуги",
   legal: [

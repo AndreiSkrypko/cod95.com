@@ -41,6 +41,7 @@ import { ContactAside } from "./ContactAside";
 import { BookButton, useBooking } from "./BookingDialog";
 import { useLocale } from "@/i18n/locale";
 import { CallMenu } from "./CallMenu";
+import { CourseAdvisorCompact } from "./CourseAdvisor";
 import { FaqList } from "./FaqList";
 import { Reveal } from "./Reveal";
 
@@ -241,6 +242,9 @@ export function OfferRow() {
             );
           })}
         </ul>
+        <Reveal className="lg:col-span-12">
+          <CourseAdvisorCompact />
+        </Reveal>
       </div>
     </section>
   );
