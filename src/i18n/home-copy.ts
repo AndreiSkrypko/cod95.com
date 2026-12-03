@@ -28,7 +28,7 @@ const ru = {
         back: "Периодическое обучение и первичная квалификация в собственном центре BAZA. Занятия на русском, практика на тягаче, экзамен в WORD.",
         pin: "PL",
         image: "pl",
-        to: "/uslugi/short-course",
+        to: "/uslugi",
       },
       {
         title: "Литовский КОД 95",
@@ -36,7 +36,7 @@ const ru = {
         back: "Программы в Литве с гибким графиком: онлайн-теория и короткая очная часть. Организуем запись и сопровождаем документы.",
         pin: "LT",
         image: "lt",
-        to: "/uslugi/code95-lt-short",
+        to: "/uslugi",
       },
       {
         title: "Карта тахографа",
@@ -175,7 +175,7 @@ const pl: typeof ru = {
         back: "Szkolenie okresowe i kwalifikacja wstępna we własnym ośrodku BAZA. Zajęcia w języku rosyjskim, praktyka na ciągniku, egzamin w WORD.",
         pin: "PL",
         image: "pl",
-        to: "/uslugi/short-course",
+        to: "/uslugi",
       },
       {
         title: "Litewski kod 95",
@@ -183,7 +183,7 @@ const pl: typeof ru = {
         back: "Programy na Litwie z elastycznym grafikiem: teoria online i krótka część stacjonarna. Organizujemy zapis i dokumenty.",
         pin: "LT",
         image: "lt",
-        to: "/uslugi/code95-lt-short",
+        to: "/uslugi",
       },
       {
         title: "Karta tachografu",
@@ -321,7 +321,7 @@ const uk: typeof ru = {
         back: "Періодичне навчання та первинна кваліфікація у власному центрі BAZA. Заняття російською, практика на тягачі, іспит у WORD.",
         pin: "PL",
         image: "pl",
-        to: "/uslugi/short-course",
+        to: "/uslugi",
       },
       {
         title: "Литовський КОД 95",
@@ -329,7 +329,7 @@ const uk: typeof ru = {
         back: "Програми в Литві з гнучким графіком: онлайн-теорія та коротка очна частина. Організуємо запис і супроводжуємо документи.",
         pin: "LT",
         image: "lt",
-        to: "/uslugi/code95-lt-short",
+        to: "/uslugi",
       },
       {
         title: "Картка тахографа",
