@@ -1,4 +1,3 @@
-import { ArticlesBlock } from "@/components/landing/ArticlesBlock";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { useDocumentMeta } from "@/i18n/document";
 import { useLocale } from "@/i18n/locale";
@@ -13,6 +12,7 @@ import {
   Perks,
   StoryBlock,
 } from "@/components/landing/StarBlocks";
+import { ArticlesBlock } from "@/components/landing/ArticlesBlock";
 
 export function HomePage() {
   const { locale } = useLocale();

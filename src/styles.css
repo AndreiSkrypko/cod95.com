@@ -1,10 +1,11 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * Keep every @import in this top block. Remote fonts load via <link> in src/routes/__root.tsx.
+ * Keep every @import in this top block. Fonts: src/fonts.css (self-hosted).
  */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 

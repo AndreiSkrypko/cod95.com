@@ -85,6 +85,7 @@ export function Hero() {
             width={IMG_W}
             height={IMG_H}
             fetchPriority="high"
+            decoding="async"
             className="hero-backdrop-photo"
           />
           <img
@@ -92,6 +93,8 @@ export function Hero() {
             alt=""
             width={IMG_W}
             height={IMG_H}
+            loading="lazy"
+            decoding="async"
             aria-hidden
             className="hero-backdrop-photo hero-lit-photo"
           />
