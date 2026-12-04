@@ -199,7 +199,9 @@ const ru = {
     commentPh: "Расскажите о вашей ситуации",
     submit: "Отправить заявку",
     submitting: "Отправляем…",
-    consent: "Нажимая кнопку, вы соглашаетесь на обработку персональных данных.",
+    consentPrefix: "Нажимая кнопку, вы соглашаетесь с",
+    consentLink: "политикой конфиденциальности",
+    consentSuffix: " и обработкой персональных данных.",
     errSubmit:
       "Не удалось отправить заявку. Попробуйте ещё раз, откройте форму Bitrix24 ниже или позвоните нам.",
     bitrixConfirm: "Подтвердите заявку в форме Bitrix24 (данные скопированы в буфер). Услуга:",
@@ -305,7 +307,9 @@ const pl: Messages = {
     commentPh: "Opisz swoją sytuację",
     submit: "Wyślij zgłoszenie",
     submitting: "Wysyłanie…",
-    consent: "Klikając przycisk, zgadzasz się na przetwarzanie danych osobowych.",
+    consentPrefix: "Klikając przycisk, akceptujesz",
+    consentLink: "politykę prywatności",
+    consentSuffix: " i przetwarzanie danych osobowych.",
     errSubmit:
       "Nie udało się wysłać zgłoszenia. Spróbuj ponownie, otwórz formularz Bitrix24 lub zadzwoń.",
     bitrixConfirm: "Potwierdź zgłoszenie w formularzu Bitrix24 (dane w schowku). Usługa:",
@@ -413,7 +417,9 @@ const uk: Messages = {
     commentPh: "Розкажіть про вашу ситуацію",
     submit: "Надіслати заявку",
     submitting: "Надсилаємо…",
-    consent: "Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.",
+    consentPrefix: "Натискаючи кнопку, ви погоджуєтесь із",
+    consentLink: "політикою конфіденційності",
+    consentSuffix: " та обробкою персональних даних.",
     errSubmit:
       "Не вдалося надіслати заявку. Спробуйте ще раз, відкрийте форму Bitrix24 або зателефонуйте.",
     bitrixConfirm: "Підтвердіть заявку у формі Bitrix24 (дані в буфері). Послуга:",

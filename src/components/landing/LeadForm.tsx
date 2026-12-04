@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -206,7 +206,16 @@ export function LeadForm({
       <Button type="submit" variant="hero" size="xl" className="mt-6 w-full" disabled={submitting}>
         {submitting ? m.form.submitting : m.form.submit}
       </Button>
-      <p className="mt-4 text-sm text-ink-soft">{m.form.consent}</p>
+      <p className="mt-4 text-sm text-ink-soft">
+        {m.form.consentPrefix}{" "}
+        <Link
+          to="/politika-konfidencialnosti"
+          className="font-medium text-primary underline-offset-2 hover:underline"
+        >
+          {m.form.consentLink}
+        </Link>
+        {m.form.consentSuffix}
+      </p>
       {submitFailed ? (
         <button
           type="button"

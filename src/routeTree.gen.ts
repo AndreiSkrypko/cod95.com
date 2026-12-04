@@ -13,6 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as InformaciyaRouteImport } from './routes/informaciya'
 import { Route as KontaktyRouteImport } from './routes/kontakty'
 import { Route as ONasRouteImport } from './routes/o-nas'
+import { Route as PolitikaCookieRouteImport } from './routes/politika-cookie'
+import { Route as PolitikaKonfidencialnostiRouteImport } from './routes/politika-konfidencialnosti'
+import { Route as PravovayaInformaciyaRouteImport } from './routes/pravovaya-informaciya'
+import { Route as RegulaminUslugRouteImport } from './routes/regulamin-uslug'
 import { Route as SpasiboRouteImport } from './routes/spasibo'
 import { Route as ZapisRouteImport } from './routes/zapis'
 import { Route as StatyiIndexRouteImport } from './routes/statyi/index'
@@ -40,6 +44,27 @@ const KontaktyRoute = KontaktyRouteImport.update({
 const ONasRoute = ONasRouteImport.update({
   id: '/o-nas',
   path: '/o-nas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitikaCookieRoute = PolitikaCookieRouteImport.update({
+  id: '/politika-cookie',
+  path: '/politika-cookie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitikaKonfidencialnostiRoute =
+  PolitikaKonfidencialnostiRouteImport.update({
+    id: '/politika-konfidencialnosti',
+    path: '/politika-konfidencialnosti',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PravovayaInformaciyaRoute = PravovayaInformaciyaRouteImport.update({
+  id: '/pravovaya-informaciya',
+  path: '/pravovaya-informaciya',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegulaminUslugRoute = RegulaminUslugRouteImport.update({
+  id: '/regulamin-uslug',
+  path: '/regulamin-uslug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpasiboRoute = SpasiboRouteImport.update({
@@ -88,6 +113,10 @@ export interface FileRoutesByFullPath {
   '/informaciya': typeof InformaciyaRoute
   '/kontakty': typeof KontaktyRoute
   '/o-nas': typeof ONasRoute
+  '/politika-cookie': typeof PolitikaCookieRoute
+  '/politika-konfidencialnosti': typeof PolitikaKonfidencialnostiRoute
+  '/pravovaya-informaciya': typeof PravovayaInformaciyaRoute
+  '/regulamin-uslug': typeof RegulaminUslugRoute
   '/spasibo': typeof SpasiboRoute
   '/zapis': typeof ZapisRoute
   '/statyi/$slug': typeof StatyiSlugRoute
@@ -102,6 +131,10 @@ export interface FileRoutesByTo {
   '/informaciya': typeof InformaciyaRoute
   '/kontakty': typeof KontaktyRoute
   '/o-nas': typeof ONasRoute
+  '/politika-cookie': typeof PolitikaCookieRoute
+  '/politika-konfidencialnosti': typeof PolitikaKonfidencialnostiRoute
+  '/pravovaya-informaciya': typeof PravovayaInformaciyaRoute
+  '/regulamin-uslug': typeof RegulaminUslugRoute
   '/spasibo': typeof SpasiboRoute
   '/zapis': typeof ZapisRoute
   '/statyi/$slug': typeof StatyiSlugRoute
@@ -117,6 +150,10 @@ export interface FileRoutesById {
   '/informaciya': typeof InformaciyaRoute
   '/kontakty': typeof KontaktyRoute
   '/o-nas': typeof ONasRoute
+  '/politika-cookie': typeof PolitikaCookieRoute
+  '/politika-konfidencialnosti': typeof PolitikaKonfidencialnostiRoute
+  '/pravovaya-informaciya': typeof PravovayaInformaciyaRoute
+  '/regulamin-uslug': typeof RegulaminUslugRoute
   '/spasibo': typeof SpasiboRoute
   '/zapis': typeof ZapisRoute
   '/statyi/$slug': typeof StatyiSlugRoute
@@ -133,6 +170,10 @@ export interface FileRouteTypes {
     | '/informaciya'
     | '/kontakty'
     | '/o-nas'
+    | '/politika-cookie'
+    | '/politika-konfidencialnosti'
+    | '/pravovaya-informaciya'
+    | '/regulamin-uslug'
     | '/spasibo'
     | '/zapis'
     | '/statyi/$slug'
@@ -147,6 +188,10 @@ export interface FileRouteTypes {
     | '/informaciya'
     | '/kontakty'
     | '/o-nas'
+    | '/politika-cookie'
+    | '/politika-konfidencialnosti'
+    | '/pravovaya-informaciya'
+    | '/regulamin-uslug'
     | '/spasibo'
     | '/zapis'
     | '/statyi/$slug'
@@ -161,6 +206,10 @@ export interface FileRouteTypes {
     | '/informaciya'
     | '/kontakty'
     | '/o-nas'
+    | '/politika-cookie'
+    | '/politika-konfidencialnosti'
+    | '/pravovaya-informaciya'
+    | '/regulamin-uslug'
     | '/spasibo'
     | '/zapis'
     | '/statyi/$slug'
@@ -176,6 +225,10 @@ export interface RootRouteChildren {
   InformaciyaRoute: typeof InformaciyaRoute
   KontaktyRoute: typeof KontaktyRoute
   ONasRoute: typeof ONasRoute
+  PolitikaCookieRoute: typeof PolitikaCookieRoute
+  PolitikaKonfidencialnostiRoute: typeof PolitikaKonfidencialnostiRoute
+  PravovayaInformaciyaRoute: typeof PravovayaInformaciyaRoute
+  RegulaminUslugRoute: typeof RegulaminUslugRoute
   SpasiboRoute: typeof SpasiboRoute
   ZapisRoute: typeof ZapisRoute
   StatyiSlugRoute: typeof StatyiSlugRoute
@@ -214,6 +267,34 @@ declare module '@tanstack/react-router' {
       path: '/o-nas'
       fullPath: '/o-nas'
       preLoaderRoute: typeof ONasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politika-cookie': {
+      id: '/politika-cookie'
+      path: '/politika-cookie'
+      fullPath: '/politika-cookie'
+      preLoaderRoute: typeof PolitikaCookieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politika-konfidencialnosti': {
+      id: '/politika-konfidencialnosti'
+      path: '/politika-konfidencialnosti'
+      fullPath: '/politika-konfidencialnosti'
+      preLoaderRoute: typeof PolitikaKonfidencialnostiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pravovaya-informaciya': {
+      id: '/pravovaya-informaciya'
+      path: '/pravovaya-informaciya'
+      fullPath: '/pravovaya-informaciya'
+      preLoaderRoute: typeof PravovayaInformaciyaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regulamin-uslug': {
+      id: '/regulamin-uslug'
+      path: '/regulamin-uslug'
+      fullPath: '/regulamin-uslug'
+      preLoaderRoute: typeof RegulaminUslugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spasibo': {
@@ -280,6 +361,10 @@ const rootRouteChildren: RootRouteChildren = {
   InformaciyaRoute: InformaciyaRoute,
   KontaktyRoute: KontaktyRoute,
   ONasRoute: ONasRoute,
+  PolitikaCookieRoute: PolitikaCookieRoute,
+  PolitikaKonfidencialnostiRoute: PolitikaKonfidencialnostiRoute,
+  PravovayaInformaciyaRoute: PravovayaInformaciyaRoute,
+  RegulaminUslugRoute: RegulaminUslugRoute,
   SpasiboRoute: SpasiboRoute,
   ZapisRoute: ZapisRoute,
   StatyiSlugRoute: StatyiSlugRoute,

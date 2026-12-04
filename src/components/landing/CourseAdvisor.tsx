@@ -158,21 +158,17 @@ function AdvisorResultAside({
 }) {
   return (
     <aside aria-live="polite" className={className}>
-      <p className="font-display text-sm font-bold uppercase tracking-[0.16em] text-primary">
+      <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-primary md:text-sm">
         {copy.result}
       </p>
-      <p className="mt-3 font-display text-2xl font-extrabold text-foreground">{result.title}</p>
-      <p className="mt-3 text-muted-foreground">{result.text}</p>
-      <AdvisorCtaButton result={result} className="mt-6" />
+      <p className="mt-2 font-display text-lg font-extrabold text-foreground md:mt-3 md:text-2xl">
+        {result.title}
+      </p>
+      <p className="mt-2 text-sm leading-snug text-muted-foreground md:mt-3 md:text-base md:leading-normal">
+        {result.text}
+      </p>
+      <AdvisorCtaButton result={result} className="mt-4 w-full md:mt-6 md:w-auto" />
     </aside>
-  );
-}
-
-function AdvisorMobileCta({ result }: { result: ReturnType<typeof advice> }) {
-  return (
-    <div className="mt-5 lg:hidden" aria-live="polite">
-      <AdvisorCtaButton result={result} className="w-full" />
-    </div>
   );
 }
 
@@ -198,13 +194,7 @@ export function CourseAdvisor() {
         id="kurs"
         className="container-page grid items-start gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10"
       >
-        <AdvisorResultAside
-          copy={copy}
-          result={result}
-          className="hidden rounded-md border border-border bg-card p-6 shadow-card lg:order-2 lg:col-start-2 lg:block lg:sticky lg:top-28 xl:p-8"
-        />
-
-        <div className="rounded-md border border-border bg-card p-4 shadow-card md:p-6 lg:order-1 lg:p-8">
+        <div className="rounded-md border border-border bg-card p-4 shadow-card md:p-6 lg:p-8">
           <h2 className="font-display text-2xl font-extrabold text-foreground md:text-3xl lg:text-4xl">
             {copy.title}
           </h2>
@@ -234,8 +224,13 @@ export function CourseAdvisor() {
             onChange={setQualification}
             className="mt-4 md:mt-5"
           />
-          <AdvisorMobileCta result={result} />
         </div>
+
+        <AdvisorResultAside
+          copy={copy}
+          result={result}
+          className="rounded-md border border-primary/40 bg-primary/10 p-4 md:p-5 lg:col-start-2 lg:row-start-1 lg:border-border lg:bg-card lg:p-6 lg:shadow-card lg:sticky lg:top-28 xl:p-8"
+        />
       </div>
     </section>
   );
@@ -313,15 +308,9 @@ function AdvisorCompactGrid({
   qualOptions: { value: Qualification; label: string }[];
 }) {
   return (
-    <>
-      <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-3 md:gap-5 lg:gap-6 xl:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.15fr)]">
-        <AdvisorResultAside
-          copy={copy}
-          result={result}
-          className="hidden flex-col rounded-lg border border-primary/40 bg-primary/10 p-5 lg:col-span-3 lg:flex xl:col-span-1 xl:col-start-4 xl:row-span-3 xl:row-start-1 xl:self-start"
-        />
-        <AdvisorRadioGroup
-          name="transport-compact"
+    <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-3 md:gap-5 lg:gap-6 xl:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.15fr)]">
+      <AdvisorRadioGroup
+        name="transport-compact"
           legend={copy.typeLegend}
           options={transportOptions}
           value={transport}
@@ -334,15 +323,18 @@ function AdvisorCompactGrid({
           value={issued}
           onChange={setIssued}
         />
-        <AdvisorRadioGroup
-          name="qualification-compact"
-          legend={copy.qualLegend}
-          options={qualOptions}
-          value={qualification}
-          onChange={setQualification}
-        />
-      </div>
-      <AdvisorMobileCta result={result} />
-    </>
+      <AdvisorRadioGroup
+        name="qualification-compact"
+        legend={copy.qualLegend}
+        options={qualOptions}
+        value={qualification}
+        onChange={setQualification}
+      />
+      <AdvisorResultAside
+        copy={copy}
+        result={result}
+        className="flex flex-col rounded-lg border border-primary/40 bg-primary/10 p-4 md:col-span-3 md:p-5 xl:col-span-1 xl:col-start-4 xl:row-span-3 xl:row-start-1 xl:self-start"
+      />
+    </div>
   );
 }

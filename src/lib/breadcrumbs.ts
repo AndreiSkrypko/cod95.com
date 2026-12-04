@@ -2,12 +2,24 @@ import { getArticleBySlug, isArticleSlug } from "@/content/articles";
 import { getServiceById, isServiceId } from "@/content/servicePages";
 import { PAGES, type PagesCopy } from "@/i18n/pages-copy";
 import { isServiceHubId, SERVICE_HUBS } from "@/i18n/service-hubs";
+import { isLegalPageSlug, LEGAL_COPY } from "@/i18n/legal-copy";
 import type { Locale } from "@/i18n/messages";
 
 export type BreadcrumbItem = {
   label: string;
   to?:
-    "/" | "/o-nas" | "/informaciya" | "/statyi" | "/uslugi" | "/kontakty" | "/zapis" | "/spasibo";
+    | "/"
+    | "/o-nas"
+    | "/informaciya"
+    | "/statyi"
+    | "/uslugi"
+    | "/kontakty"
+    | "/zapis"
+    | "/spasibo"
+    | "/pravovaya-informaciya"
+    | "/politika-konfidencialnosti"
+    | "/regulamin-uslug"
+    | "/politika-cookie";
 };
 
 function topLevel(crumbs: PagesCopy["crumbs"]): Record<string, BreadcrumbItem> {
@@ -42,9 +54,22 @@ export function getBreadcrumbItems(pathname: string, options?: CrumbOptions): Br
 
   const segments = clean.split("/").filter(Boolean);
   const items: BreadcrumbItem[] = [{ label: crumbs.home, to: "/" }];
+  const locale = options?.locale ?? "ru";
+  const legal = LEGAL_COPY[locale];
 
   const root = segments[0];
   const child = segments[1];
+
+  if (root === "pravovaya-informaciya" && segments.length === 1) {
+    items.push({ label: legal.hub.title });
+    return items;
+  }
+
+  if (segments.length === 1 && root && isLegalPageSlug(root)) {
+    items.push({ label: legal.hub.title, to: "/pravovaya-informaciya" });
+    items.push({ label: truncateLabel(legal.documents[root].title) });
+    return items;
+  }
 
   if (root === "uslugi") {
     const servicesCrumb = labels["uslugi"];

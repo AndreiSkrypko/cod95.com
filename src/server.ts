@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { parseBitrixLeadRequest } from "./lib/bitrix-api";
 import { postBitrixLeadToCrm } from "./lib/bitrix-submit-core";
+import { buildSitemapXml } from "./lib/sitemap";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -80,6 +81,11 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
       const url = new URL(request.url);
+      if (url.pathname === "/sitemap.xml" && request.method === "GET") {
+        return new Response(buildSitemapXml(), {
+          headers: { "content-type": "application/xml; charset=utf-8" },
+        });
+      }
       if (url.pathname === "/api/bitrix-lead" && request.method === "POST") {
         return handleBitrixLeadApi(request);
       }

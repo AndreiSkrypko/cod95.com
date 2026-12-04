@@ -5,6 +5,7 @@ import { PHONE_BY, PHONE_PL, useLocale } from "@/i18n/locale";
 import { NAV_LINKS } from "@/i18n/messages";
 import { useBooking } from "./BookingDialog";
 import { FooterLegalFinePrint } from "@/components/layout/LegalEntityFinePrint";
+import { FooterLegalLinks } from "@/components/layout/FooterLegalLinks";
 import { Logo } from "./Logo";
 
 export function SiteFooter() {
@@ -83,6 +84,7 @@ export function SiteFooter() {
         BAZA
       </p>
 
+      <FooterLegalLinks />
       <FooterLegalFinePrint />
 
       <div className="border-t border-border">
