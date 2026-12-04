@@ -5,8 +5,9 @@ import { FloatDock } from "@/components/landing/StarBlocks";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 import { useSpotlight } from "@/components/landing/useSpotlight";
-import { BitrixIntegration } from "@/components/bitrix/BitrixIntegration";
 import { GlobalSiteSchema } from "@/components/seo/GlobalSiteSchema";
+import { CookieConsent } from "@/components/layout/CookieConsent";
+import { SiteAnalytics } from "@/components/layout/SiteAnalytics";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   useSpotlight();
@@ -14,11 +15,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     <LocaleProvider>
       <GlobalSiteSchema />
       <BookingProvider>
-        <BitrixIntegration />
+        <SiteAnalytics />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
         <FloatDock />
+        <CookieConsent />
       </BookingProvider>
     </LocaleProvider>
   );

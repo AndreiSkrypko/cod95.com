@@ -10,6 +10,7 @@ import { resolveBitrixFormKey } from "@/lib/bitrix";
 import { submitBitrixLead } from "@/lib/bitrix-api";
 import { BitrixClickEmbed, openBitrixClickForm } from "@/components/bitrix/BitrixClickEmbed";
 import { getUtmTags, formatUtmTags } from "@/lib/utm";
+import { trackEvent } from "@/lib/analytics";
 
 function leadSchema(m: ReturnType<typeof useLocale>["m"]) {
   return z.object({
@@ -78,7 +79,10 @@ export function LeadForm({
 
     const openBitrixWithContext = async () => {
       try {
-        const clip = [parsed.data.name, parsed.data.phone, serviceLabel].filter(Boolean).join("\n");
+        const utmLine = formatUtmTags(getUtmTags());
+        const clip = [parsed.data.name, parsed.data.phone, serviceLabel, utmLine ? `UTM: ${utmLine}` : ""]
+          .filter(Boolean)
+          .join("\n");
         if (clip && navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(clip);
         }
@@ -89,6 +93,7 @@ export function LeadForm({
       await new Promise((r) => window.setTimeout(r, 400));
       const opened = await openBitrixClickForm(bitrixTriggerId);
       if (opened) {
+        trackEvent("bitrix_open", { form: bitrixFormKey });
         toast.message(
           serviceLabel ? `${m.form.bitrixConfirm} ${serviceLabel}` : m.form.bitrixConfirm,
         );
@@ -126,6 +131,7 @@ export function LeadForm({
         });
 
         if (result.ok) {
+          trackEvent("lead_submit", { form: formKey });
           form.reset();
           void navigate({ to: "/spasibo" });
           return;
@@ -146,8 +152,10 @@ export function LeadForm({
     setShowBitrixEmbed(true);
     window.setTimeout(() => {
       void openBitrixClickForm(bitrixTriggerId).then((opened) => {
-        if (opened) toast.message(m.form.bitrixFallback);
-        else toast.error(m.form.bitrixAltUnavailable);
+        if (opened) {
+          trackEvent("bitrix_open", { form: bitrixFormKey });
+          toast.message(m.form.bitrixFallback);
+        } else toast.error(m.form.bitrixAltUnavailable);
       });
     }, 300);
   };

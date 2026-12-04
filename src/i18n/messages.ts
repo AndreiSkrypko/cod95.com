@@ -183,6 +183,11 @@ const ru = {
   },
   contacts: { minsk: "Минск", warsaw: "Варшава", weekdays: "Пн–Пт", saturday: "Сб" },
   dock: { call: "Позвонить", request: "Задать вопрос" },
+  cookie: {
+    banner: "Сайт использует файлы cookie.",
+    policyLink: "Политика cookie",
+    accept: "Принять",
+  },
   booking: {
     title: "Запись на консультацию",
     description: "Оставьте имя и телефон — перезвоним в рабочее время.",
@@ -291,6 +296,11 @@ const pl: Messages = {
   },
   contacts: { minsk: "Mińsk", warsaw: "Warszawa", weekdays: "Pn–Pt", saturday: "Sb" },
   dock: { call: "Zadzwoń", request: "Zadaj pytanie" },
+  cookie: {
+    banner: "Strona korzysta z plików cookie.",
+    policyLink: "Polityka cookie",
+    accept: "Akceptuję",
+  },
   booking: {
     title: "Zapis na konsultację",
     description: "Zostaw imię i telefon — oddzwonimy w godzinach pracy.",
@@ -401,6 +411,11 @@ const uk: Messages = {
   },
   contacts: { minsk: "Мінськ", warsaw: "Варшава", weekdays: "Пн–Пт", saturday: "Сб" },
   dock: { call: "Зателефонувати", request: "Задати питання" },
+  cookie: {
+    banner: "Сайт використовує файли cookie.",
+    policyLink: "Політика cookie",
+    accept: "Прийняти",
+  },
   booking: {
     title: "Запис на консультацію",
     description: "Залиште ім’я і телефон — передзвонимо в робочий час.",

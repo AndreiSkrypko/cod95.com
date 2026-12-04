@@ -67,6 +67,9 @@ function ThanksPage() {
               <a href={phone.href}>{phone.display}</a>
             </Button>
             <Button asChild variant="subtle" size="xl">
+              <Link to="/kontakty">{copy.contactsPage.cta}</Link>
+            </Button>
+            <Button asChild variant="subtle" size="xl">
               <Link to="/">
                 {copy.thanks.home}
                 <ArrowRight aria-hidden="true" />

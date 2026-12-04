@@ -9,6 +9,8 @@ import {
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { LeadForm } from "./LeadForm";
 import { useLocale } from "@/i18n/locale";
+import { trackEvent } from "@/lib/analytics";
+import { preloadBitrixForm, resolveBitrixFormKey } from "@/lib/bitrix";
 
 const BookingContext = createContext<(service?: string) => void>(() => {});
 
@@ -22,8 +24,11 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const { m } = useLocale();
 
   const openBooking = (next?: string) => {
-    setService(next ?? "");
+    const id = next ?? "";
+    setService(id);
     setOpen(true);
+    preloadBitrixForm(id ? resolveBitrixFormKey(id) : "consult");
+    trackEvent("booking_open", id ? { service: id } : undefined);
   };
 
   return (
