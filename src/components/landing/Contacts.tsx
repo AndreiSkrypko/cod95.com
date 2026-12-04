@@ -48,7 +48,7 @@ export function Contacts() {
               Форма откроется в окне и не уведёт со страницы.
             </p>
             <BookButton variant="hero" size="xl" className="mt-8">
-              Записаться
+              Подобрать курс
             </BookButton>
           </div>
         </Reveal>

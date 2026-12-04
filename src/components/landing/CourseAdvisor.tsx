@@ -17,6 +17,7 @@ function advice(
     return {
       service: "consultations",
       title: copy.consultTitle,
+      subtitle: undefined,
       text: copy.consultText,
       cta: copy.consultCta,
     };
@@ -26,6 +27,7 @@ function advice(
     return {
       service: "short-course",
       title: copy.shortTitle,
+      subtitle: copy.shortSubtitle,
       text: copy.shortText,
       cta: copy.shortCta,
     };
@@ -34,6 +36,7 @@ function advice(
     return {
       service: "short-course",
       title: copy.shortTitle,
+      subtitle: copy.shortSubtitle,
       text: copy.shortText,
       cta: copy.shortCta,
     };
@@ -41,6 +44,7 @@ function advice(
   return {
     service: "long-course",
     title: copy.longTitle,
+    subtitle: copy.longSubtitle,
     text: copy.longText,
     cta: copy.longCta,
   };
@@ -164,6 +168,11 @@ function AdvisorResultAside({
       <p className="mt-2 font-display text-lg font-extrabold text-foreground md:mt-3 md:text-2xl">
         {result.title}
       </p>
+      {result.subtitle ? (
+        <p className="mt-1 text-sm font-semibold text-foreground md:mt-1.5 md:text-base">
+          {result.subtitle}
+        </p>
+      ) : null}
       <p className="mt-2 text-sm leading-snug text-muted-foreground md:mt-3 md:text-base md:leading-normal">
         {result.text}
       </p>

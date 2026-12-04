@@ -113,12 +113,14 @@ const ru = {
     qualNever: "Нет, ранее не получал(а)",
     result: "Предварительный результат",
     shortTitle: "Короткий КОД 95",
+    shortSubtitle: "Периодическое обучение",
     shortText:
-      "Вероятно, вам подойдёт периодическое обучение КОД 95: 5 дней (35 часов) — стандартный курс, 3 дня (21 час) — при наличии соответствующего действующего свидетельства ADR. Возможность прохождения курса подтвердим после проверки документов.",
+      "Обычно это 5 дней (35 часов) — стандартный вариант; 3 дня (21 час) — при действующем свидетельстве ADR. Точный формат подтвердим после проверки документов.",
     shortCta: "Узнать стоимость",
-    longTitle: "Первоначальная квалификация",
+    longTitle: "Длинный КОД 95",
+    longSubtitle: "Первоначальная квалификация",
     longText:
-      "Вероятно, вам потребуется первоначальная профессиональная квалификация. Продолжительность и тип программы зависят от возраста, категории и ранее полученных квалификаций.",
+      "Нужен, если категория получена позже пороговой даты или КОД 95 для этой группы ещё не было. Срок и программа зависят от возраста, категории и уже имеющихся квалификаций — подберём после проверки документов.",
     longCta: "Узнать стоимость",
     consultTitle: "Нужна консультация",
     consultText:
@@ -367,12 +369,14 @@ const pl: typeof ru = {
     qualNever: "Nie, wcześniej nie uzyskiwałem(am)",
     result: "Wstępny wynik",
     shortTitle: "Krótki KOD 95",
+    shortSubtitle: "Szkolenie okresowe",
     shortText:
-      "Prawdopodobnie pasuje Ci szkolenie okresowe KOD 95: 5 dni (35 godzin) — kurs standardowy, 3 dni (21 godzin) — przy ważnym świadectwie ADR. Możliwość odbycia kursu potwierdzimy po sprawdzeniu dokumentów.",
+      "Zwykle 5 dni (35 godzin) — wariant standardowy; 3 dni (21 godzin) — przy ważnym świadectwie ADR. Dokładny format potwierdzimy po sprawdzeniu dokumentów.",
     shortCta: "Sprawdź cenę",
-    longTitle: "Kwalifikacja wstępna",
+    longTitle: "Długi KOD 95",
+    longSubtitle: "Kwalifikacja wstępna",
     longText:
-      "Prawdopodobnie będziesz potrzebować wstępnej kwalifikacji zawodowej. Czas trwania i rodzaj programu zależą od wieku, kategorii i wcześniej uzyskanych kwalifikacji.",
+      "Potrzebny, gdy kategorię uzyskano po progu daty lub nie było wcześniej KOD 95 dla tej grupy. Czas i program zależą od wieku, kategorii i wcześniejszych kwalifikacji — dobierzemy po sprawdzeniu dokumentów.",
     longCta: "Sprawdź cenę",
     consultTitle: "Potrzebna konsultacja",
     consultText:
@@ -619,12 +623,14 @@ const uk: typeof ru = {
     qualNever: "Ні, раніше не отримував(ла)",
     result: "Попередній результат",
     shortTitle: "Короткий КОД 95",
+    shortSubtitle: "Періодичне навчання",
     shortText:
-      "Ймовірно, вам підійде періодичне навчання КОД 95: 5 днів (35 годин) — стандартний курс, 3 дні (21 година) — за наявності відповідного чинного свідоцтва ADR. Можливість проходження курсу підтвердимо після перевірки документів.",
+      "Зазвичай 5 днів (35 годин) — стандартний варіант; 3 дні (21 година) — за чинного свідоцтва ADR. Точний формат підтвердимо після перевірки документів.",
     shortCta: "Дізнатися вартість",
-    longTitle: "Початкова кваліфікація",
+    longTitle: "Довгий КОД 95",
+    longSubtitle: "Початкова кваліфікація",
     longText:
-      "Ймовірно, вам знадобиться початкова професійна кваліфікація. Тривалість і тип програми залежать від віку, категорії та раніше отриманих кваліфікацій.",
+      "Потрібен, якщо категорію отримано пізніше порогової дати або КОД 95 для цієї групи ще не було. Строк і програма залежать від віку, категорії та наявних кваліфікацій — підберемо після перевірки документів.",
     longCta: "Дізнатися вартість",
     consultTitle: "Потрібна консультація",
     consultText:

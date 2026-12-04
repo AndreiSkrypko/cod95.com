@@ -6,8 +6,8 @@ import {
   Check,
   ClipboardList,
   GraduationCap,
-  Headphones,
   IdCard,
+  LayoutGrid,
   Languages,
   Route,
   ScrollText,
@@ -172,7 +172,7 @@ const SVC_CARD_META = [
   { icon: GraduationCap, key: "pl" },
   { icon: GraduationCap, key: "lt" },
   { icon: IdCard, key: "tacho" },
-  { icon: Headphones, key: "extra" },
+  { icon: LayoutGrid, key: "extra" },
 ] as const;
 
 export function OfferRow() {
