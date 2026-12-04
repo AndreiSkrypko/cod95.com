@@ -5,7 +5,7 @@ import { BookButton } from "./BookingDialog";
 
 type Transport = "cargo" | "passenger" | "unsure";
 type Issued = "before" | "after" | "notyet" | "unsure";
-type Qualification = "valid" | "expired" | "never" | "other-group" | "unsure";
+type Qualification = "expired" | "never";
 
 function advice(
   transport: Transport,
@@ -13,28 +13,12 @@ function advice(
   qualification: Qualification,
   copy: PagesCopy["advisor"],
 ) {
-  if (transport === "unsure" || issued === "unsure" || qualification === "unsure") {
+  if (transport === "unsure" || issued === "unsure") {
     return {
       service: "consultations",
       title: copy.consultTitle,
       text: copy.consultText,
       cta: copy.consultCta,
-    };
-  }
-  if (qualification === "valid") {
-    return {
-      service: undefined,
-      title: copy.validTitle,
-      text: copy.validText,
-      cta: copy.validCta,
-    };
-  }
-  if (qualification === "other-group") {
-    return {
-      service: "consultations",
-      title: copy.additionalTitle,
-      text: copy.additionalText,
-      cta: copy.additionalCta,
     };
   }
   // Истёкшая квалификация продлевается периодическим (коротким) курсом независимо от даты категории.
@@ -83,11 +67,8 @@ function useAdvisor() {
     { value: "unsure" as const, label: copy.typeUnsure },
   ];
   const qualOptions = [
-    { value: "valid" as const, label: copy.qualValid },
     { value: "expired" as const, label: copy.qualExpired },
     { value: "never" as const, label: copy.qualNever },
-    { value: "other-group" as const, label: copy.qualOtherGroup },
-    { value: "unsure" as const, label: copy.qualUnsure },
   ];
 
   return {
@@ -105,7 +86,98 @@ function useAdvisor() {
   };
 }
 
+function AdvisorRadioGroup<T extends string>({
+  name,
+  legend,
+  options,
+  value,
+  onChange,
+  className,
+}: {
+  name: string;
+  legend: string;
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+  className?: string;
+}) {
+  return (
+    <fieldset className={className ?? "min-w-0"}>
+      <legend className="font-display text-sm font-bold leading-snug text-foreground md:text-base">
+        {legend}
+      </legend>
+      <div className="mt-2 grid gap-1.5 md:mt-3 md:gap-2">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className="flex cursor-pointer items-start gap-2.5 rounded-md border border-border px-3 py-2 text-sm leading-snug transition-colors hover:border-primary/40 has-[:checked]:border-primary has-[:checked]:bg-primary/10 md:items-center md:px-4 md:py-2.5 md:text-base"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
+              className="mt-0.5 size-3.5 shrink-0 accent-primary md:mt-0 md:size-4"
+            />
+            <span className="text-foreground/90">{option.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function AdvisorCtaButton({
+  result,
+  className,
+}: {
+  result: ReturnType<typeof advice>;
+  className?: string;
+}) {
+  return (
+    <BookButton
+      {...(result.service ? { service: result.service } : {})}
+      variant="hero"
+      size="lg"
+      className={className}
+    >
+      {result.cta}
+    </BookButton>
+  );
+}
+
+function AdvisorResultAside({
+  copy,
+  result,
+  className,
+}: {
+  copy: PagesCopy["advisor"];
+  result: ReturnType<typeof advice>;
+  className?: string;
+}) {
+  return (
+    <aside aria-live="polite" className={className}>
+      <p className="font-display text-sm font-bold uppercase tracking-[0.16em] text-primary">
+        {copy.result}
+      </p>
+      <p className="mt-3 font-display text-2xl font-extrabold text-foreground">{result.title}</p>
+      <p className="mt-3 text-muted-foreground">{result.text}</p>
+      <AdvisorCtaButton result={result} className="mt-6" />
+    </aside>
+  );
+}
+
+function AdvisorMobileCta({ result }: { result: ReturnType<typeof advice> }) {
+  return (
+    <div className="mt-5 lg:hidden" aria-live="polite">
+      <AdvisorCtaButton result={result} className="w-full" />
+    </div>
+  );
+}
+
 export function CourseAdvisor() {
+  const advisor = useAdvisor();
   const {
     copy,
     transport,
@@ -118,145 +190,54 @@ export function CourseAdvisor() {
     transportOptions,
     dateOptions,
     qualOptions,
-  } = useAdvisor();
+  } = advisor;
 
   return (
-    <section className="section-y border-t border-border bg-background">
+    <section className="border-t border-border bg-background py-10 md:py-14 lg:py-[4.5rem] xl:py-24">
       <div
         id="kurs"
-        className="container-page grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]"
+        className="container-page grid items-start gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-10"
       >
-        <div className="rounded-md border border-border bg-card p-6 shadow-card md:p-8">
-          <h2 className="font-display text-3xl font-extrabold text-foreground md:text-4xl">
+        <AdvisorResultAside
+          copy={copy}
+          result={result}
+          className="hidden rounded-md border border-border bg-card p-6 shadow-card lg:order-2 lg:col-start-2 lg:block lg:sticky lg:top-28 xl:p-8"
+        />
+
+        <div className="rounded-md border border-border bg-card p-4 shadow-card md:p-6 lg:order-1 lg:p-8">
+          <h2 className="font-display text-2xl font-extrabold text-foreground md:text-3xl lg:text-4xl">
             {copy.title}
           </h2>
-          <p className="mt-3 text-muted-foreground">{copy.lead}</p>
+          <p className="mt-2 text-sm text-muted-foreground md:mt-3 md:text-base">{copy.lead}</p>
 
-          <fieldset className="mt-8">
-            <legend className="font-display font-bold text-foreground">{copy.typeLegend}</legend>
-            <div className="mt-3 grid gap-2">
-              {transportOptions.map((option) => (
-                <label
-                  key={option.value}
-                  className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-primary/10"
-                >
-                  <input
-                    type="radio"
-                    name="transport"
-                    value={option.value}
-                    checked={transport === option.value}
-                    onChange={() => setTransport(option.value)}
-                    className="size-4 accent-primary"
-                  />
-                  <span className="text-foreground">{option.label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="mt-6">
-            <legend className="font-display font-bold text-foreground">{copy.dateLegend}</legend>
-            <div className="mt-3 grid gap-2">
-              {dateOptions.map((option) => (
-                <label
-                  key={option.value}
-                  className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-primary/10"
-                >
-                  <input
-                    type="radio"
-                    name="issued"
-                    value={option.value}
-                    checked={issued === option.value}
-                    onChange={() => setIssued(option.value)}
-                    className="size-4 accent-primary"
-                  />
-                  <span className="text-foreground">{option.label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset className="mt-6">
-            <legend className="font-display font-bold text-foreground">{copy.qualLegend}</legend>
-            <div className="mt-3 grid gap-2">
-              {qualOptions.map((option) => (
-                <label
-                  key={option.value}
-                  className="flex cursor-pointer items-center gap-3 rounded-md border border-border px-4 py-3 has-[:checked]:border-primary has-[:checked]:bg-primary/10"
-                >
-                  <input
-                    type="radio"
-                    name="qualification"
-                    value={option.value}
-                    checked={qualification === option.value}
-                    onChange={() => setQualification(option.value)}
-                    className="size-4 accent-primary"
-                  />
-                  <span className="text-foreground">{option.label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <AdvisorRadioGroup
+            name="transport"
+            legend={copy.typeLegend}
+            options={transportOptions}
+            value={transport}
+            onChange={setTransport}
+            className="mt-5 md:mt-6"
+          />
+          <AdvisorRadioGroup
+            name="issued"
+            legend={copy.dateLegend}
+            options={dateOptions}
+            value={issued}
+            onChange={setIssued}
+            className="mt-4 md:mt-5"
+          />
+          <AdvisorRadioGroup
+            name="qualification"
+            legend={copy.qualLegend}
+            options={qualOptions}
+            value={qualification}
+            onChange={setQualification}
+            className="mt-4 md:mt-5"
+          />
+          <AdvisorMobileCta result={result} />
         </div>
-
-        <aside className="rounded-md border border-border bg-card p-6 shadow-card md:p-8 lg:sticky lg:top-28">
-          <p className="font-display text-sm font-bold uppercase tracking-[0.16em] text-primary">
-            {copy.result}
-          </p>
-          <h3 className="mt-3 font-display text-2xl font-extrabold text-foreground">
-            {result.title}
-          </h3>
-          <p className="mt-3 text-muted-foreground">{result.text}</p>
-          <p className="mt-4 text-sm text-muted-foreground">{copy.disclaimer}</p>
-          <BookButton
-            {...(result.service ? { service: result.service } : {})}
-            variant="hero"
-            size="lg"
-            className="mt-6"
-          >
-            {result.cta}
-          </BookButton>
-        </aside>
       </div>
     </section>
-  );
-}
-
-function CompactGroup<T extends string>({
-  name,
-  legend,
-  options,
-  value,
-  onChange,
-}: {
-  name: string;
-  legend: string;
-  options: { value: T; label: string }[];
-  value: T;
-  onChange: (value: T) => void;
-}) {
-  return (
-    <fieldset className="min-w-0">
-      <legend className="font-display text-sm font-bold text-foreground">{legend}</legend>
-      <div className="mt-3 grid gap-1.5">
-        {options.map((option) => (
-          <label
-            key={option.value}
-            className="flex cursor-pointer items-center gap-2.5 rounded-md border border-border px-3 py-2 text-sm transition-colors hover:border-primary/40 has-[:checked]:border-primary has-[:checked]:bg-primary/10"
-          >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={value === option.value}
-              onChange={() => onChange(option.value)}
-              className="size-3.5 shrink-0 accent-primary"
-            />
-            <span className="text-foreground/90">{option.label}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
   );
 }
 
@@ -279,56 +260,89 @@ export function CourseAdvisorCompact() {
   return (
     <div
       id="kurs"
-      className="rounded-xl border border-border bg-card/80 p-6 shadow-card backdrop-blur-sm md:p-8"
+      className="rounded-xl border border-border bg-card/80 p-4 shadow-card backdrop-blur-sm md:p-6 lg:p-8"
     >
-      <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-        <h3 className="font-display text-2xl font-extrabold text-foreground md:text-3xl">
+      <div className="flex flex-col gap-1.5 md:flex-row md:items-end md:justify-between md:gap-2">
+        <h3 className="font-display text-xl font-extrabold text-foreground md:text-2xl lg:text-3xl">
           {copy.title}
         </h3>
-        <p className="max-w-md text-sm text-muted-foreground md:text-right">{copy.lead}</p>
+        <p className="max-w-md text-xs text-muted-foreground md:text-right md:text-sm">
+          {copy.lead}
+        </p>
       </div>
-      <div className="mt-6 grid gap-6 md:grid-cols-3 xl:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.15fr)]">
-        <CompactGroup
+      <AdvisorCompactGrid
+        copy={copy}
+        result={result}
+        transport={transport}
+        setTransport={setTransport}
+        issued={issued}
+        setIssued={setIssued}
+        qualification={qualification}
+        setQualification={setQualification}
+        transportOptions={transportOptions}
+        dateOptions={dateOptions}
+        qualOptions={qualOptions}
+      />
+    </div>
+  );
+}
+
+function AdvisorCompactGrid({
+  copy,
+  result,
+  transport,
+  setTransport,
+  issued,
+  setIssued,
+  qualification,
+  setQualification,
+  transportOptions,
+  dateOptions,
+  qualOptions,
+}: {
+  copy: PagesCopy["advisor"];
+  result: ReturnType<typeof advice>;
+  transport: Transport;
+  setTransport: (v: Transport) => void;
+  issued: Issued;
+  setIssued: (v: Issued) => void;
+  qualification: Qualification;
+  setQualification: (v: Qualification) => void;
+  transportOptions: { value: Transport; label: string }[];
+  dateOptions: { value: Issued; label: string }[];
+  qualOptions: { value: Qualification; label: string }[];
+}) {
+  return (
+    <>
+      <div className="mt-4 grid gap-4 md:mt-6 md:grid-cols-3 md:gap-5 lg:gap-6 xl:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.15fr)]">
+        <AdvisorResultAside
+          copy={copy}
+          result={result}
+          className="hidden flex-col rounded-lg border border-primary/40 bg-primary/10 p-5 lg:col-span-3 lg:flex xl:col-span-1 xl:col-start-4 xl:row-span-3 xl:row-start-1 xl:self-start"
+        />
+        <AdvisorRadioGroup
           name="transport-compact"
           legend={copy.typeLegend}
           options={transportOptions}
           value={transport}
           onChange={setTransport}
         />
-        <CompactGroup
+        <AdvisorRadioGroup
           name="issued-compact"
           legend={copy.dateLegend}
           options={dateOptions}
           value={issued}
           onChange={setIssued}
         />
-        <CompactGroup
+        <AdvisorRadioGroup
           name="qualification-compact"
           legend={copy.qualLegend}
           options={qualOptions}
           value={qualification}
           onChange={setQualification}
         />
-        <aside
-          aria-live="polite"
-          className="flex flex-col rounded-lg border border-primary/40 bg-primary/10 p-5 md:col-span-3 xl:col-span-1"
-        >
-          <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-primary">
-            {copy.result}
-          </p>
-          <p className="mt-2 font-display text-xl font-extrabold text-foreground">{result.title}</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{result.text}</p>
-          <p className="mt-3 text-xs text-muted-foreground">{copy.disclaimer}</p>
-          <BookButton
-            {...(result.service ? { service: result.service } : {})}
-            variant="hero"
-            size="lg"
-            className="mt-5 self-start"
-          >
-            {result.cta}
-          </BookButton>
-        </aside>
       </div>
-    </div>
+      <AdvisorMobileCta result={result} />
+    </>
   );
 }

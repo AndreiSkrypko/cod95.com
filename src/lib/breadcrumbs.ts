@@ -1,6 +1,8 @@
 import { getArticleBySlug, isArticleSlug } from "@/content/articles";
 import { getServiceById, isServiceId } from "@/content/servicePages";
 import { PAGES, type PagesCopy } from "@/i18n/pages-copy";
+import { isServiceHubId, SERVICE_HUBS } from "@/i18n/service-hubs";
+import type { Locale } from "@/i18n/messages";
 
 export type BreadcrumbItem = {
   label: string;
@@ -27,6 +29,7 @@ function truncateLabel(text: string, max = 52) {
 
 type CrumbOptions = {
   crumbs?: PagesCopy["crumbs"];
+  locale?: Locale;
   serviceTitle?: (id: string) => string;
   articleTitle?: (slug: string) => string;
 };
@@ -46,6 +49,11 @@ export function getBreadcrumbItems(pathname: string, options?: CrumbOptions): Br
   if (root === "uslugi") {
     const servicesCrumb = labels["uslugi"];
     if (servicesCrumb) items.push(servicesCrumb);
+    if (child && isServiceHubId(child)) {
+      const locale = options?.locale ?? "ru";
+      items.push({ label: truncateLabel(SERVICE_HUBS[locale][child].title) });
+      return items;
+    }
     if (child && isServiceId(child)) {
       const service = getServiceById(child);
       const title = options?.serviceTitle?.(child) ?? service?.title;

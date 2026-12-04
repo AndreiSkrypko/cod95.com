@@ -19,6 +19,8 @@ import { Route as StatyiIndexRouteImport } from './routes/statyi/index'
 import { Route as StatyiSlugRouteImport } from './routes/statyi/$slug'
 import { Route as UslugiIndexRouteImport } from './routes/uslugi/index'
 import { Route as UslugiServiceIdRouteImport } from './routes/uslugi/$serviceId'
+import { Route as UslugiLitvaKod95RouteImport } from './routes/uslugi/litva-kod-95'
+import { Route as UslugiPolskaKod95RouteImport } from './routes/uslugi/polska-kod-95'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +72,16 @@ const UslugiServiceIdRoute = UslugiServiceIdRouteImport.update({
   path: '/uslugi/$serviceId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UslugiLitvaKod95Route = UslugiLitvaKod95RouteImport.update({
+  id: '/uslugi/litva-kod-95',
+  path: '/uslugi/litva-kod-95',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UslugiPolskaKod95Route = UslugiPolskaKod95RouteImport.update({
+  id: '/uslugi/polska-kod-95',
+  path: '/uslugi/polska-kod-95',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -80,6 +92,8 @@ export interface FileRoutesByFullPath {
   '/zapis': typeof ZapisRoute
   '/statyi/$slug': typeof StatyiSlugRoute
   '/uslugi/$serviceId': typeof UslugiServiceIdRoute
+  '/uslugi/litva-kod-95': typeof UslugiLitvaKod95Route
+  '/uslugi/polska-kod-95': typeof UslugiPolskaKod95Route
   '/statyi/': typeof StatyiIndexRoute
   '/uslugi/': typeof UslugiIndexRoute
 }
@@ -92,6 +106,8 @@ export interface FileRoutesByTo {
   '/zapis': typeof ZapisRoute
   '/statyi/$slug': typeof StatyiSlugRoute
   '/uslugi/$serviceId': typeof UslugiServiceIdRoute
+  '/uslugi/litva-kod-95': typeof UslugiLitvaKod95Route
+  '/uslugi/polska-kod-95': typeof UslugiPolskaKod95Route
   '/statyi': typeof StatyiIndexRoute
   '/uslugi': typeof UslugiIndexRoute
 }
@@ -105,6 +121,8 @@ export interface FileRoutesById {
   '/zapis': typeof ZapisRoute
   '/statyi/$slug': typeof StatyiSlugRoute
   '/uslugi/$serviceId': typeof UslugiServiceIdRoute
+  '/uslugi/litva-kod-95': typeof UslugiLitvaKod95Route
+  '/uslugi/polska-kod-95': typeof UslugiPolskaKod95Route
   '/statyi/': typeof StatyiIndexRoute
   '/uslugi/': typeof UslugiIndexRoute
 }
@@ -119,6 +137,8 @@ export interface FileRouteTypes {
     | '/zapis'
     | '/statyi/$slug'
     | '/uslugi/$serviceId'
+    | '/uslugi/litva-kod-95'
+    | '/uslugi/polska-kod-95'
     | '/statyi/'
     | '/uslugi/'
   fileRoutesByTo: FileRoutesByTo
@@ -131,6 +151,8 @@ export interface FileRouteTypes {
     | '/zapis'
     | '/statyi/$slug'
     | '/uslugi/$serviceId'
+    | '/uslugi/litva-kod-95'
+    | '/uslugi/polska-kod-95'
     | '/statyi'
     | '/uslugi'
   id:
@@ -143,6 +165,8 @@ export interface FileRouteTypes {
     | '/zapis'
     | '/statyi/$slug'
     | '/uslugi/$serviceId'
+    | '/uslugi/litva-kod-95'
+    | '/uslugi/polska-kod-95'
     | '/statyi/'
     | '/uslugi/'
   fileRoutesById: FileRoutesById
@@ -156,6 +180,8 @@ export interface RootRouteChildren {
   ZapisRoute: typeof ZapisRoute
   StatyiSlugRoute: typeof StatyiSlugRoute
   UslugiServiceIdRoute: typeof UslugiServiceIdRoute
+  UslugiLitvaKod95Route: typeof UslugiLitvaKod95Route
+  UslugiPolskaKod95Route: typeof UslugiPolskaKod95Route
   StatyiIndexRoute: typeof StatyiIndexRoute
   UslugiIndexRoute: typeof UslugiIndexRoute
 }
@@ -232,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UslugiServiceIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uslugi/litva-kod-95': {
+      id: '/uslugi/litva-kod-95'
+      path: '/uslugi/litva-kod-95'
+      fullPath: '/uslugi/litva-kod-95'
+      preLoaderRoute: typeof UslugiLitvaKod95RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uslugi/polska-kod-95': {
+      id: '/uslugi/polska-kod-95'
+      path: '/uslugi/polska-kod-95'
+      fullPath: '/uslugi/polska-kod-95'
+      preLoaderRoute: typeof UslugiPolskaKod95RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -244,6 +284,8 @@ const rootRouteChildren: RootRouteChildren = {
   ZapisRoute: ZapisRoute,
   StatyiSlugRoute: StatyiSlugRoute,
   UslugiServiceIdRoute: UslugiServiceIdRoute,
+  UslugiLitvaKod95Route: UslugiLitvaKod95Route,
+  UslugiPolskaKod95Route: UslugiPolskaKod95Route,
   StatyiIndexRoute: StatyiIndexRoute,
   UslugiIndexRoute: UslugiIndexRoute,
 }

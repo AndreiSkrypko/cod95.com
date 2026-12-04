@@ -43,7 +43,7 @@ function CatalogCta({ item, compact }: { item: CatalogItem; compact?: boolean })
 
 const compactCtaClass = "mt-3 inline-flex items-center gap-1 text-xs font-bold text-primary";
 
-function ProgramGridCard({ item, wholeCardLink }: { item: CatalogItem; wholeCardLink?: boolean }) {
+export function ProgramGridCard({ item, wholeCardLink }: { item: CatalogItem; wholeCardLink?: boolean }) {
   const visual = item.action.kind === "service" ? getServiceVisual(item.action.serviceId) : null;
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-card px-4 py-4 shadow-sm sm:px-5">

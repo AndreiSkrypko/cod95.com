@@ -20,6 +20,7 @@ export function SiteBreadcrumbs() {
   const pages = PAGES[locale];
   const items = getBreadcrumbItems(pathname, {
     crumbs: pages.crumbs,
+    locale,
     serviceTitle: (id) => m.services[id as ServiceId].title,
     articleTitle: (slug) => localizedArticle(locale, slug)?.title ?? slug,
   });

@@ -11,6 +11,7 @@ export function usePageBreadcrumbItems() {
   const pages = PAGES[locale];
   return getBreadcrumbItems(pathname, {
     crumbs: pages.crumbs,
+    locale,
     serviceTitle: (id) => m.services[id as ServiceId].title,
     articleTitle: (slug) => localizedArticle(locale, slug)?.title ?? slug,
   });

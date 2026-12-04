@@ -109,14 +109,9 @@ const ru = {
     dateNotYet: "Ещё не получил(а)",
     dateUnsure: "Не помню / не уверен(а)",
     qualLegend: "Есть ли у вас ранее полученная квалификация КОД 95 для выбранной группы?",
-    qualValid: "Да, действующая",
     qualExpired: "Да, но срок уже истёк",
     qualNever: "Нет, ранее не получал(а)",
-    qualOtherGroup: "Есть КОД 95 для другой группы категорий",
-    qualUnsure: "Не уверен(а) / нужно проверить документы",
     result: "Предварительный результат",
-    disclaimer:
-      "Точный вид обучения определяется после проверки водительских документов и ранее пройденного обучения.",
     shortTitle: "Короткий КОД 95",
     shortText:
       "Вероятно, вам подойдёт периодическое обучение КОД 95: 5 дней (35 часов) — стандартный курс, 3 дня (21 час) — при наличии соответствующего действующего свидетельства ADR. Возможность прохождения курса подтвердим после проверки документов.",
@@ -125,14 +120,6 @@ const ru = {
     longText:
       "Вероятно, вам потребуется первоначальная профессиональная квалификация. Продолжительность и тип программы зависят от возраста, категории и ранее полученных квалификаций.",
     longCta: "Узнать стоимость",
-    validTitle: "Квалификация уже действует",
-    validText:
-      "Возможно, повторное обучение пока не требуется. Поможем проверить срок действия КОД 95 и дальнейшие действия.",
-    validCta: "Задать вопрос",
-    additionalTitle: "Дополнительная квалификация",
-    additionalText:
-      "Если у вас уже есть квалификация для другой группы категорий, может потребоваться дополнительная первоначальная квалификация. Программу определим после проверки документов.",
-    additionalCta: "Задать вопрос",
     consultTitle: "Нужна консультация",
     consultText:
       "Для правильного подбора программы необходимо проверить ваши водительские категории и документы.",
@@ -376,14 +363,9 @@ const pl: typeof ru = {
     dateNotYet: "Jeszcze nie uzyskałem(am)",
     dateUnsure: "Nie pamiętam / nie jestem pewien(a)",
     qualLegend: "Czy masz wcześniej uzyskaną kwalifikację KOD 95 dla wybranej grupy?",
-    qualValid: "Tak, ważną",
     qualExpired: "Tak, ale termin już wygasł",
     qualNever: "Nie, wcześniej nie uzyskiwałem(am)",
-    qualOtherGroup: "Mam KOD 95 dla innej grupy kategorii",
-    qualUnsure: "Nie jestem pewien(a) / trzeba sprawdzić dokumenty",
     result: "Wstępny wynik",
-    disclaimer:
-      "Dokładny rodzaj szkolenia określamy po sprawdzeniu dokumentów kierowcy i wcześniej odbytego szkolenia.",
     shortTitle: "Krótki KOD 95",
     shortText:
       "Prawdopodobnie pasuje Ci szkolenie okresowe KOD 95: 5 dni (35 godzin) — kurs standardowy, 3 dni (21 godzin) — przy ważnym świadectwie ADR. Możliwość odbycia kursu potwierdzimy po sprawdzeniu dokumentów.",
@@ -392,14 +374,6 @@ const pl: typeof ru = {
     longText:
       "Prawdopodobnie będziesz potrzebować wstępnej kwalifikacji zawodowej. Czas trwania i rodzaj programu zależą od wieku, kategorii i wcześniej uzyskanych kwalifikacji.",
     longCta: "Sprawdź cenę",
-    validTitle: "Kwalifikacja jest już ważna",
-    validText:
-      "Możliwe, że ponowne szkolenie nie jest jeszcze potrzebne. Pomożemy sprawdzić termin ważności KOD 95 i dalsze kroki.",
-    validCta: "Zadaj pytanie",
-    additionalTitle: "Dodatkowa kwalifikacja",
-    additionalText:
-      "Jeśli masz już kwalifikację dla innej grupy kategorii, może być potrzebna dodatkowa kwalifikacja wstępna. Program określimy po sprawdzeniu dokumentów.",
-    additionalCta: "Zadaj pytanie",
     consultTitle: "Potrzebna konsultacja",
     consultText:
       "Aby prawidłowo dobrać program, trzeba sprawdzić Twoje kategorie prawa jazdy i dokumenty.",
@@ -641,14 +615,9 @@ const uk: typeof ru = {
     dateNotYet: "Ще не отримав(ла)",
     dateUnsure: "Не пам’ятаю / не впевнений(а)",
     qualLegend: "Чи є у вас раніше отримана кваліфікація КОД 95 для обраної групи?",
-    qualValid: "Так, чинна",
     qualExpired: "Так, але строк уже минув",
     qualNever: "Ні, раніше не отримував(ла)",
-    qualOtherGroup: "Є КОД 95 для іншої групи категорій",
-    qualUnsure: "Не впевнений(а) / потрібно перевірити документи",
     result: "Попередній результат",
-    disclaimer:
-      "Точний вид навчання визначається після перевірки водійських документів і раніше пройденого навчання.",
     shortTitle: "Короткий КОД 95",
     shortText:
       "Ймовірно, вам підійде періодичне навчання КОД 95: 5 днів (35 годин) — стандартний курс, 3 дні (21 година) — за наявності відповідного чинного свідоцтва ADR. Можливість проходження курсу підтвердимо після перевірки документів.",
@@ -657,14 +626,6 @@ const uk: typeof ru = {
     longText:
       "Ймовірно, вам знадобиться початкова професійна кваліфікація. Тривалість і тип програми залежать від віку, категорії та раніше отриманих кваліфікацій.",
     longCta: "Дізнатися вартість",
-    validTitle: "Кваліфікація вже чинна",
-    validText:
-      "Можливо, повторне навчання поки не потрібне. Допоможемо перевірити строк дії КОД 95 і подальші дії.",
-    validCta: "Задати питання",
-    additionalTitle: "Додаткова кваліфікація",
-    additionalText:
-      "Якщо у вас уже є кваліфікація для іншої групи категорій, може знадобитися додаткова початкова кваліфікація. Програму визначимо після перевірки документів.",
-    additionalCta: "Задати питання",
     consultTitle: "Потрібна консультація",
     consultText:
       "Для правильного підбору програми необхідно перевірити ваші водійські категорії та документи.",
