@@ -76,21 +76,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "BAZA — КОД 95, академия профессиональных водителей" },
-      {
-        name: "description",
-        content:
-          "BAZA — обучение КОД 95 в Польше, учебная база и поддержка профессиональных водителей.",
-      },
-      { name: "author", content: "BAZA" },
-      { property: "og:title", content: "BAZA — КОД 95, академия профессиональных водителей" },
-      {
-        property: "og:description",
-        content:
-          "BAZA — обучение КОД 95 в Польше, учебная база и поддержка профессиональных водителей.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#1e2630" },
     ],
     links: [
@@ -117,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang="ru-BY">
       <head>
         <HeadContent />
       </head>

@@ -10,7 +10,10 @@ import { PAGES } from "@/i18n/pages-copy";
 export function ArticlesCatalogPage() {
   const { locale } = useLocale();
   const copy = PAGES[locale];
-  useDocumentMeta(copy.meta.articlesTitle, copy.meta.articlesDescription);
+  useDocumentMeta(copy.meta.articlesTitle, copy.meta.articlesDescription, {
+    path: "/statyi",
+    audience: "by",
+  });
   const articles = localizedArticles(locale);
 
   return (

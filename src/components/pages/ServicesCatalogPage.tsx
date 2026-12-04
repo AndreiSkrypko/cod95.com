@@ -126,7 +126,10 @@ export function ServicesCatalogPage() {
   const { locale } = useLocale();
   const copy = PAGES[locale];
   const catalog = SERVICES_CATALOG[locale];
-  useDocumentMeta(copy.meta.servicesTitle, copy.meta.servicesDescription);
+  useDocumentMeta(copy.meta.servicesTitle, copy.meta.servicesDescription, {
+    path: "/uslugi",
+    audience: "by",
+  });
 
   return (
     <>

@@ -6,15 +6,19 @@ import { PAGE_VISUALS } from "@/content/serviceVisuals";
 import { useDocumentMeta } from "@/i18n/document";
 import { heroPhone, useLocale } from "@/i18n/locale";
 import { PAGES } from "@/i18n/pages-copy";
+import { pageHead } from "@/lib/seo";
+
+const meta = PAGES.ru.meta;
 
 export const Route = createFileRoute("/spasibo")({
-  head: () => ({
-    meta: [
-      { title: "Спасибо за заявку — BAZA" },
-      { name: "description", content: "Заявка принята. Мы перезвоним в рабочее время." },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: meta.thanksTitle,
+      description: meta.thanksDescription,
+      path: "/spasibo",
+      noindex: true,
+      audience: "by",
+    }),
   component: ThanksRoute,
 });
 
@@ -30,7 +34,11 @@ function ThanksPage() {
   const { locale } = useLocale();
   const copy = PAGES[locale];
   const phone = heroPhone(locale);
-  useDocumentMeta(copy.meta.thanksTitle, copy.meta.thanksDescription);
+  useDocumentMeta(copy.meta.thanksTitle, copy.meta.thanksDescription, {
+    path: "/spasibo",
+    noindex: true,
+    audience: "by",
+  });
   return (
     <>
       <section className="relative flex min-h-[80svh] items-center overflow-hidden pt-28 pb-20">

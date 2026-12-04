@@ -13,6 +13,8 @@ import { PAGES } from "@/i18n/pages-copy";
 import { localizedTags } from "@/i18n/tags";
 import { getServiceVisual } from "@/content/serviceVisuals";
 import { Reveal } from "@/components/landing/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { courseSchema, webPageSchema } from "@/lib/schema";
 import { PageHero } from "./PageHero";
 
 /** Таймлайн с прорисовкой при скролле: линия заполняется, шаги зажигаются. */
@@ -102,13 +104,28 @@ export function ServiceDetailPage({ service }: { service: LandingService }) {
   const { locale, m } = useLocale();
   const copy = PAGES[locale].service;
   const text = m.services[service.id];
-  useDocumentMeta(metaTitle(text.title), text.text);
+  const servicePath = `/uslugi/${service.id}`;
+  useDocumentMeta(metaTitle(text.title), text.text, { path: servicePath, audience: "by" });
   const detail = localizedDetail(locale, service.id);
   const related = SERVICES.filter((s) => s.id !== service.id).slice(0, 4);
   const visual = getServiceVisual(service.id);
 
   return (
     <>
+      <JsonLd
+        data={[
+          courseSchema({
+            name: text.title,
+            description: text.text,
+            path: servicePath,
+          }),
+          webPageSchema({
+            title: metaTitle(text.title),
+            description: text.text,
+            path: servicePath,
+          }),
+        ]}
+      />
       <PageHero
         eyebrow={copy.eyebrow}
         title={

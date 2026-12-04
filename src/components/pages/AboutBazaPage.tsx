@@ -29,7 +29,7 @@ export function AboutBazaPage() {
   const { locale } = useLocale();
   const copy = ABOUT_PAGE[locale];
   const pages = PAGES[locale];
-  useDocumentMeta(copy.meta.title, copy.meta.description);
+  useDocumentMeta(copy.meta.title, copy.meta.description, { path: "/o-nas", audience: "by" });
 
   const heroCtas = (
     <div className="flex flex-wrap gap-3">

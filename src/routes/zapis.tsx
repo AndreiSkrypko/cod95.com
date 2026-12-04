@@ -9,6 +9,9 @@ import { PAGE_VISUALS } from "@/content/serviceVisuals";
 import { useDocumentMeta } from "@/i18n/document";
 import { useLocale } from "@/i18n/locale";
 import { PAGES } from "@/i18n/pages-copy";
+import { pageHead } from "@/lib/seo";
+
+const meta = PAGES.ru.meta;
 
 export const Route = createFileRoute("/zapis")({
   validateSearch: (search: Record<string, unknown>): { service?: string } => {
@@ -16,12 +19,14 @@ export const Route = createFileRoute("/zapis")({
     if (typeof raw === "string" && isServiceId(raw)) return { service: raw };
     return {};
   },
-  head: () => ({
-    meta: [
-      { title: "Запись на курс КОД 95 — BAZA" },
-      { name: "description", content: "Онлайн-заявка на обучение КОД 95 и сопутствующие услуги." },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: meta.zapisTitle,
+      description:
+        "Онлайн-запись на КОД 95 для водителей из Беларуси: оставьте заявку — менеджер BAZA перезвонит из офиса в Минске.",
+      path: "/zapis",
+      audience: "by",
+    }),
   component: ZapisRoute,
 });
 
@@ -38,7 +43,10 @@ function ZapisPage({ service }: { service: string }) {
   const { locale } = useLocale();
   const copy = PAGES[locale];
   const page = copy.zapis;
-  useDocumentMeta(copy.meta.zapisTitle, copy.meta.zapisDescription);
+  useDocumentMeta(copy.meta.zapisTitle, copy.meta.zapisDescription, {
+    path: "/zapis",
+    audience: "by",
+  });
   return (
     <>
       <PageHero

@@ -8,7 +8,10 @@ export function LegalDocumentPage({ slug }: { slug: LegalPageSlug }) {
   const { locale } = useLocale();
   const doc = LEGAL_COPY[locale].documents[slug];
   const hub = LEGAL_COPY[locale].hub;
-  useDocumentMeta(doc.metaTitle, doc.metaDescription);
+  useDocumentMeta(doc.metaTitle, doc.metaDescription, {
+    path: `/${slug}`,
+    audience: "by",
+  });
 
   return (
     <article className="border-b border-border bg-background pt-page-intro">

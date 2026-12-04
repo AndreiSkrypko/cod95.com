@@ -13,6 +13,9 @@ import { useLocale } from "@/i18n/locale";
 import { PAGES } from "@/i18n/pages-copy";
 import { localizedArticle } from "@/i18n/articles-copy";
 import type { ServiceId } from "@/content/landing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_ORIGIN } from "@/lib/site";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export function SiteBreadcrumbs() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -27,11 +30,14 @@ export function SiteBreadcrumbs() {
 
   if (items.length === 0) return null;
 
+  const pageUrl = `${SITE_ORIGIN}${pathname}`;
+
   return (
     <div
       data-site-breadcrumbs
       className="mt-[4.5rem] border-b border-border bg-background/95 backdrop-blur-sm"
     >
+      <JsonLd data={breadcrumbSchema(items, pageUrl)} />
       <div className="container-page py-3">
         <Breadcrumb aria-label={pages.crumbs.label}>
           <BreadcrumbList className="font-display text-xs font-semibold sm:text-sm">

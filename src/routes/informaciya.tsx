@@ -12,17 +12,21 @@ import { CourseAdvisor } from "@/components/landing/CourseAdvisor";
 import { Reveal } from "@/components/landing/Reveal";
 import { FaqList } from "@/components/landing/FaqList";
 import { ArrowRight } from "lucide-react";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { pageHead } from "@/lib/seo";
+import { faqPageSchema } from "@/lib/schema";
+
+const metaRu = PAGES.ru.meta;
 
 export const Route = createFileRoute("/informaciya")({
-  head: () => ({
-    meta: [
-      { title: "Информация о КОД 95 — BAZA" },
-      {
-        name: "description",
-        content: "Что такое КОД 95, кому нужен короткий и длинный курс, ответы на частые вопросы.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: metaRu.infoTitle,
+      description:
+        "Что такое КОД 95 для водителей из Беларуси: короткий и длинный курс в Польше, документы, консультация в Минске — ответы BAZA.",
+      path: "/informaciya",
+      audience: "by",
+    }),
   component: InfoRoute,
 });
 
@@ -38,9 +42,14 @@ function InfoPage() {
   const { locale } = useLocale();
   const copy = PAGES[locale];
   const info = copy.info;
-  useDocumentMeta(copy.meta.infoTitle, copy.meta.infoDescription);
+  useDocumentMeta(copy.meta.infoTitle, copy.meta.infoDescription, {
+    path: "/informaciya",
+    audience: "by",
+  });
+  const faq = copy.faq.map((item) => ({ q: item.q, a: item.a }));
   return (
     <>
+      <JsonLd data={faqPageSchema(faq)} />
       <PageHero
         eyebrow={info.eyebrow}
         title={

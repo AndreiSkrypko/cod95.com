@@ -10,12 +10,19 @@ import { useLocale } from "@/i18n/locale";
 import { PageBreadcrumbs } from "@/components/layout/PageBreadcrumbs";
 import { PAGES } from "@/i18n/pages-copy";
 import { Reveal } from "@/components/landing/Reveal";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { articleSchema, webPageSchema } from "@/lib/schema";
 
 export function ArticleDetailPage({ article }: { article: Article }) {
   const { locale, m } = useLocale();
   const copy = PAGES[locale].article;
   const localized = localizedArticles(locale).find((item) => item.slug === article.slug) ?? article;
-  useDocumentMeta(metaTitle(localized.title), localized.description);
+  const articlePath = `/statyi/${article.slug}`;
+  useDocumentMeta(metaTitle(localized.title), localized.description, {
+    path: articlePath,
+    type: "article",
+    audience: "by",
+  });
   const otherArticles = localizedArticles(locale)
     .filter((a) => a.slug !== article.slug)
     .slice(0, 2);
@@ -24,6 +31,20 @@ export function ArticleDetailPage({ article }: { article: Article }) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          articleSchema({
+            headline: localized.title,
+            description: localized.description,
+            path: articlePath,
+          }),
+          webPageSchema({
+            title: metaTitle(localized.title),
+            description: localized.description,
+            path: articlePath,
+          }),
+        ]}
+      />
       <section className="border-b border-border bg-background">
         <div className="container-page grid items-center gap-10 pt-page-intro pb-10 md:pb-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
           <div>

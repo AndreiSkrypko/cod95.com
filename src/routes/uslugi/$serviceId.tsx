@@ -3,6 +3,7 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { ServiceDetailPage } from "@/components/pages/ServiceDetailPage";
 import type { ServiceId } from "@/content/landing";
 import { getServiceById, isServiceId } from "@/content/servicePages";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/uslugi/$serviceId")({
   beforeLoad: ({ params }) => {
@@ -12,7 +13,12 @@ export const Route = createFileRoute("/uslugi/$serviceId")({
     const service = isServiceId(params.serviceId) ? getServiceById(params.serviceId) : undefined;
     const title = service ? `${service.title} — BAZA` : "Услуга — BAZA";
     const description = service?.text ?? "";
-    return { meta: [{ title }, { name: "description", content: description }] };
+    return pageHead({
+      title,
+      description,
+      path: `/uslugi/${params.serviceId}`,
+      audience: "by",
+    });
   },
   component: ServiceRoute,
 });

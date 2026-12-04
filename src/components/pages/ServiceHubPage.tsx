@@ -10,6 +10,8 @@ import { useDocumentMeta } from "@/i18n/document";
 import { HOME } from "@/i18n/home-copy";
 import { useLocale } from "@/i18n/locale";
 import { type ServiceHubId, SERVICE_HUBS, getHubPrograms } from "@/i18n/service-hubs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { webPageSchema } from "@/lib/schema";
 import { PageHero } from "./PageHero";
 
 const HUB_IMAGES: Record<ServiceHubId, string> = {
@@ -23,10 +25,22 @@ export function ServiceHubPage({ hubId }: { hubId: ServiceHubId }) {
   const homeOffers = HOME[locale].offers;
   const programs = getHubPrograms(locale, hubId);
 
-  useDocumentMeta(hub.metaTitle, hub.metaDescription);
+  useDocumentMeta(hub.metaTitle, hub.metaDescription, {
+    path: `/uslugi/${hubId}`,
+    audience: "by",
+  });
+
+  const hubPath = `/uslugi/${hubId}`;
 
   return (
     <>
+      <JsonLd
+        data={webPageSchema({
+          title: hub.metaTitle,
+          description: hub.metaDescription,
+          path: hubPath,
+        })}
+      />
       <PageHero
         eyebrow={hub.eyebrow}
         title={hub.title}

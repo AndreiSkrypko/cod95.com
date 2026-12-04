@@ -1,18 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { ServicesCatalogPage } from "@/components/pages/ServicesCatalogPage";
+import { PAGES } from "@/i18n/pages-copy";
+import { pageHead } from "@/lib/seo";
+
+const meta = PAGES.ru.meta;
 
 export const Route = createFileRoute("/uslugi/")({
-  head: () => ({
-    meta: [
-      { title: "Наши услуги — BAZA" },
-      {
-        name: "description",
-        content:
-          "Профессиональное обучение КОД 95 в Польше, программы в Литве, сопровождение документов и консультации в учебном центре BAZA.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: meta.servicesTitle,
+      description: meta.servicesDescription,
+      path: "/uslugi",
+      audience: "by",
+    }),
   component: UslugiIndex,
 });
 

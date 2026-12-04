@@ -8,7 +8,10 @@ import { useLocale } from "@/i18n/locale";
 export function LegalHubPage() {
   const { locale } = useLocale();
   const hub = LEGAL_COPY[locale].hub;
-  useDocumentMeta(hub.metaTitle, hub.metaDescription);
+  useDocumentMeta(hub.metaTitle, hub.metaDescription, {
+    path: "/pravovaya-informaciya",
+    audience: "by",
+  });
 
   return (
   <>

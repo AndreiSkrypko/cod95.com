@@ -1,23 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import { HomePage } from "@/components/landing/HomePage";
+import { pageHead } from "@/lib/seo";
 
-const TITLE = "BAZA — КОД 95 в Польше, академия профессиональных водителей";
+const TITLE = "КОД 95 в Польше для водителей из Беларуси — BAZA | Минск и Варшава";
 const DESCRIPTION =
-  "Обучение КОД 95 в Польше: польские и литовские программы, консультация и запись в учебный центр BAZA.";
+  "Обучение КОД 95 в Варшаве для водителей из Беларуси и СНГ: консультация и документы в офисе BAZA в Минске, короткий и длинный курс, запись онлайн.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "theme-color", content: "#101722" },
-      { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/",
+      imageAlt: "BAZA — обучение КОД 95 в Польше для водителей из Беларуси",
+      audience: "by",
+    }),
   component: Index,
 });
 
