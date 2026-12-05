@@ -22,7 +22,16 @@ function advice(
       cta: copy.consultCta,
     };
   }
-  // Истёкшая квалификация продлевается периодическим (коротким) курсом независимо от даты категории.
+  // Нет категории C/D: по смыслу — длинный КОД 95, но нужна параллельная подача на категорию → консультация.
+  if (issued === "notyet") {
+    return {
+      service: "consultations",
+      title: copy.notyetTitle,
+      subtitle: undefined,
+      text: copy.notyetText,
+      cta: copy.notyetCta,
+    };
+  }
   if (qualification === "expired") {
     return {
       service: "short-course",

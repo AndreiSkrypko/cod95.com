@@ -126,6 +126,10 @@ const ru = {
     consultText:
       "Для правильного подбора программы необходимо проверить ваши водительские категории и документы.",
     consultCta: "Задать вопрос",
+    notyetTitle: "Необходима консультация",
+    notyetText:
+      "Наш специалист бесплатно проконсультирует вас и предложит индивидуальный план получения КОД 95 с учётом вашей ситуации.",
+    notyetCta: "Получить консультацию",
   },
   about: {
     eyebrow: "О нас",
@@ -382,6 +386,10 @@ const pl: typeof ru = {
     consultText:
       "Aby prawidłowo dobrać program, trzeba sprawdzić Twoje kategorie prawa jazdy i dokumenty.",
     consultCta: "Zadaj pytanie",
+    notyetTitle: "Potrzebna konsultacja",
+    notyetText:
+      "Nasz specjalista bezpłatnie doradzi i zaproponuje indywidualny plan uzyskania KOD 95 z uwzględnieniem Twojej sytuacji.",
+    notyetCta: "Otrzymać konsultację",
   },
   about: {
     eyebrow: "O nas",
@@ -636,6 +644,10 @@ const uk: typeof ru = {
     consultText:
       "Для правильного підбору програми необхідно перевірити ваші водійські категорії та документи.",
     consultCta: "Задати питання",
+    notyetTitle: "Необхідна консультація",
+    notyetText:
+      "Наш спеціаліст безкоштовно проконсультує вас і запропонує індивідуальний план отримання КОД 95 з урахуванням вашої ситуації.",
+    notyetCta: "Отримати консультацію",
   },
   about: {
     eyebrow: "Про нас",
