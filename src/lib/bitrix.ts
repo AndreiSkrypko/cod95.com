@@ -1,7 +1,31 @@
 import type { ServiceId } from "@/content/landing";
 
+import { SITE_ORIGIN } from "@/lib/site";
+
 /** CRM portal (same as taxocard.by embedded forms). */
 export const BITRIX_DOMAIN = "b24-90sm2q.bitrix24.by";
+
+/** Bitrix CRM-формы принимают `from` только с разрешённых доменов (cod95.com в портале). */
+export function canonicalLeadPageUrl(href: string): string {
+  try {
+    const url = new URL(href);
+    if (/^(localhost|127\.0\.0\.1)$/i.test(url.hostname)) {
+      return SITE_ORIGIN;
+    }
+  } catch {
+    return SITE_ORIGIN;
+  }
+
+  try {
+    const url = new URL(href);
+    if (url.hostname.endsWith(".vercel.app") || url.hostname !== "cod95.com") {
+      return `${SITE_ORIGIN}${url.pathname}${url.search}${url.hash}`;
+    }
+    return href;
+  } catch {
+    return SITE_ORIGIN;
+  }
+}
 
 export const BITRIX_CALL_TRACKER = "https://cdn-ru.bitrix24.by/b27507608/crm/tag/call.tracker.js";
 

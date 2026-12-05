@@ -1,4 +1,5 @@
 import type { BitrixFormKey, LeadPayload } from "@/lib/bitrix";
+import { canonicalLeadPageUrl } from "@/lib/bitrix";
 import { postBitrixLeadToCrm, type BitrixLeadRequest } from "@/lib/bitrix-submit-core";
 
 const CLIENT_TIMEOUT_MS = 8_000;
@@ -76,23 +77,33 @@ async function submitViaApiProxy(
   }
 }
 
-/** Browser → Bitrix (как embed на taxocard). Прокси только на проде, если CRM недоступна с клиента. */
+/** Заявка в Bitrix: CRM-форма (как на taxocard), на проде сначала через наш API-прокси. */
 export async function submitBitrixLead(
   formKey: BitrixFormKey,
   payload: LeadPayload,
 ): Promise<{ ok: true; resultId?: number } | { ok: false; error: string }> {
-  const direct = await postBitrixLeadToCrm(
-    formKey,
-    payload,
-    AbortSignal.timeout(CLIENT_TIMEOUT_MS),
-  );
-  if (direct.ok) return direct;
+  const normalized: LeadPayload = {
+    ...payload,
+    pageUrl: canonicalLeadPageUrl(payload.pageUrl),
+  };
 
-  if (import.meta.env.PROD && (direct.error === "network" || direct.error === "timeout")) {
-    const proxied = await submitViaApiProxy(formKey, payload);
+  if (import.meta.env.PROD) {
+    const proxied = await submitViaApiProxy(formKey, normalized);
     if (proxied?.ok) return proxied;
-    if (proxied && !proxied.ok) return proxied;
+    if (proxied && !proxied.ok) {
+      const direct = await postBitrixLeadToCrm(
+        formKey,
+        normalized,
+        AbortSignal.timeout(CLIENT_TIMEOUT_MS),
+      );
+      if (direct.ok) return direct;
+      return proxied;
+    }
   }
 
-  return direct;
+  return postBitrixLeadToCrm(
+    formKey,
+    normalized,
+    AbortSignal.timeout(CLIENT_TIMEOUT_MS),
+  );
 }

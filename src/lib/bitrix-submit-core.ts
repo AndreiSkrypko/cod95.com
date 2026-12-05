@@ -1,6 +1,11 @@
 import type { BitrixFormKey } from "@/lib/bitrix";
-import { BITRIX_DOMAIN, BITRIX_FORMS } from "@/lib/bitrix";
-import type { LeadPayload } from "@/lib/bitrix";
+import {
+  BITRIX_DOMAIN,
+  BITRIX_FORMS,
+  canonicalLeadPageUrl,
+  type LeadPayload,
+} from "@/lib/bitrix";
+import { SITE_ORIGIN } from "@/lib/site";
 
 export type BitrixLeadRequest = {
   formKey: BitrixFormKey;
@@ -42,10 +47,7 @@ export async function postBitrixLeadToCrm(
   const form = BITRIX_FORMS[formKey];
   const values = buildFormValues(payload, formKey);
 
-  const fromUrl =
-    payload.pageUrl && !payload.pageUrl.includes("localhost")
-      ? payload.pageUrl
-      : "https://cod95.com";
+  const fromUrl = canonicalLeadPageUrl(payload.pageUrl || SITE_ORIGIN);
 
   const body = new URLSearchParams({
     id: String(form.id),
@@ -61,7 +63,11 @@ export async function postBitrixLeadToCrm(
       `https://${BITRIX_DOMAIN}/bitrix/services/main/ajax.php?action=crm.site.form.fill`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Referer: `${SITE_ORIGIN}/`,
+          Origin: SITE_ORIGIN,
+        },
         body,
         signal: timeout,
       },

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/i18n/locale";
-import { resolveBitrixFormKey } from "@/lib/bitrix";
+import { canonicalLeadPageUrl, resolveBitrixFormKey } from "@/lib/bitrix";
 import { submitBitrixLead } from "@/lib/bitrix-api";
 import { BitrixClickEmbed, openBitrixClickForm } from "@/components/bitrix/BitrixClickEmbed";
 import { getUtmTags, formatUtmTags } from "@/lib/utm";
@@ -106,7 +106,10 @@ export function LeadForm({
       setSubmitting(true);
       try {
         const formKey = service ? resolveBitrixFormKey(service) : "consult";
-        const pageUrl = typeof window !== "undefined" ? window.location.href : "https://cod95.com";
+        const pageUrl =
+          typeof window !== "undefined"
+            ? canonicalLeadPageUrl(window.location.href)
+            : "https://cod95.com";
         const isLocal =
           typeof window !== "undefined" &&
           /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);

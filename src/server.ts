@@ -3,6 +3,8 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { parseBitrixLeadRequest } from "./lib/bitrix-api";
+import { canonicalLeadPageUrl } from "./lib/bitrix";
+import { postBitrixLeadViaRestWebhook } from "./lib/bitrix-rest";
 import { postBitrixLeadToCrm } from "./lib/bitrix-submit-core";
 import { buildSitemapXml } from "./lib/sitemap";
 
@@ -63,11 +65,26 @@ async function handleBitrixLeadApi(request: Request): Promise<Response> {
     return Response.json({ ok: false, error: "invalid_payload" }, { status: 400 });
   }
 
-  const result = await postBitrixLeadToCrm(
+  const payload = {
+    ...parsed.payload,
+    pageUrl: canonicalLeadPageUrl(parsed.payload.pageUrl),
+  };
+
+  let result = await postBitrixLeadToCrm(
     parsed.formKey,
-    parsed.payload,
+    payload,
     AbortSignal.timeout(15_000),
   );
+
+  if (!result.ok) {
+    const webhook = process.env.BITRIX_REST_WEBHOOK?.trim();
+    if (webhook) {
+      const rest = await postBitrixLeadViaRestWebhook(webhook, payload, AbortSignal.timeout(15_000));
+      if (rest.ok) {
+        return Response.json({ ok: true, resultId: rest.leadId });
+      }
+    }
+  }
 
   if (result.ok) {
     return Response.json({ ok: true, resultId: result.resultId });
