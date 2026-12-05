@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { CONTACTS } from "@/content/landing";
 import { PHONE_BY, PHONE_PL, useLocale } from "@/i18n/locale";
 import { CallMenu } from "./CallMenu";
+import { buildWhatsAppUrl, defaultWhatsAppGreeting } from "@/lib/whatsapp";
 import { PAGES } from "@/i18n/pages-copy";
 
 export function ContactAside() {
@@ -77,7 +78,12 @@ export function ContactAside() {
           </Button>
         </CallMenu>
         <Button asChild variant="subtle" size="lg" className="h-12 px-6">
-          <a href="#" aria-label={copy.whatsapp}>
+          <a
+            href={buildWhatsAppUrl(defaultWhatsAppGreeting())}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={copy.whatsapp}
+          >
             <MessageCircle aria-hidden="true" />
             WhatsApp
           </a>

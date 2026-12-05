@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useLocale } from "@/i18n/locale";
 import { PAGES, type PagesCopy } from "@/i18n/pages-copy";
-import { BookButton } from "./BookingDialog";
+import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 type Transport = "cargo" | "passenger" | "unsure";
 type Issued = "before" | "after" | "notyet" | "unsure";
@@ -57,6 +59,26 @@ function advice(
     text: copy.longText,
     cta: copy.longCta,
   };
+}
+
+function buildAdvisorWhatsAppText(
+  copy: PagesCopy["advisor"],
+  transportLabel: string,
+  issuedLabel: string,
+  qualLabel: string,
+  result: ReturnType<typeof advice>,
+) {
+  const resultLine = result.subtitle ? `${result.title} — ${result.subtitle}` : result.title;
+  return [
+    "Здравствуйте! Подбор курса КОД 95 на сайте cod95.com.",
+    "",
+    "Мои ответы:",
+    `• ${transportLabel}`,
+    `• ${issuedLabel}`,
+    `• ${qualLabel}`,
+    "",
+    `Предварительный результат: ${resultLine}`,
+  ].join("\n");
 }
 
 function useAdvisor() {
@@ -143,32 +165,50 @@ function AdvisorRadioGroup<T extends string>({
 
 function AdvisorCtaButton({
   result,
+  whatsappText,
   className,
 }: {
   result: ReturnType<typeof advice>;
+  whatsappText: string;
   className?: string;
 }) {
+  const href = buildWhatsAppUrl(whatsappText);
   return (
-    <BookButton
-      {...(result.service ? { service: result.service } : {})}
-      variant="hero"
-      size="lg"
-      className={className}
-    >
-      {result.cta}
-    </BookButton>
+    <Button asChild variant="hero" size="lg" className={className}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => trackEvent("whatsapp_click", { source: "course_advisor" })}
+      >
+        {result.cta}
+      </a>
+    </Button>
   );
 }
 
 function AdvisorResultAside({
   copy,
   result,
+  transportLabel,
+  issuedLabel,
+  qualLabel,
   className,
 }: {
   copy: PagesCopy["advisor"];
   result: ReturnType<typeof advice>;
+  transportLabel: string;
+  issuedLabel: string;
+  qualLabel: string;
   className?: string;
 }) {
+  const whatsappText = buildAdvisorWhatsAppText(
+    copy,
+    transportLabel,
+    issuedLabel,
+    qualLabel,
+    result,
+  );
   return (
     <aside aria-live="polite" className={className}>
       <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-primary md:text-sm">
@@ -185,7 +225,11 @@ function AdvisorResultAside({
       <p className="mt-2 text-sm leading-snug text-muted-foreground md:mt-3 md:text-base md:leading-normal">
         {result.text}
       </p>
-      <AdvisorCtaButton result={result} className="mt-4 w-full md:mt-6 md:w-auto" />
+      <AdvisorCtaButton
+        result={result}
+        whatsappText={whatsappText}
+        className="mt-4 w-full md:mt-6 md:w-auto"
+      />
     </aside>
   );
 }
@@ -247,6 +291,9 @@ export function CourseAdvisor() {
         <AdvisorResultAside
           copy={copy}
           result={result}
+          transportLabel={transportOptions.find((o) => o.value === transport)?.label ?? ""}
+          issuedLabel={dateOptions.find((o) => o.value === issued)?.label ?? ""}
+          qualLabel={qualOptions.find((o) => o.value === qualification)?.label ?? ""}
           className="rounded-md border border-primary/40 bg-primary/10 p-4 md:p-5 lg:col-start-2 lg:row-start-1 lg:border-border lg:bg-card lg:p-6 lg:shadow-card lg:sticky lg:top-28 xl:p-8"
         />
       </div>
@@ -351,6 +398,9 @@ function AdvisorCompactGrid({
       <AdvisorResultAside
         copy={copy}
         result={result}
+        transportLabel={transportOptions.find((o) => o.value === transport)?.label ?? ""}
+        issuedLabel={dateOptions.find((o) => o.value === issued)?.label ?? ""}
+        qualLabel={qualOptions.find((o) => o.value === qualification)?.label ?? ""}
         className="flex flex-col rounded-lg border border-primary/40 bg-primary/10 p-4 md:col-span-3 md:p-5 xl:col-span-1 xl:col-start-4 xl:row-span-3 xl:row-start-1 xl:self-start"
       />
     </div>

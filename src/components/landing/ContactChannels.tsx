@@ -5,6 +5,7 @@ import { CONTACTS } from "@/content/landing";
 import { PHONE_BY, PHONE_PL, useLocale } from "@/i18n/locale";
 import { CallMenu } from "./CallMenu";
 import { PAGES } from "@/i18n/pages-copy";
+import { buildWhatsAppUrl, defaultWhatsAppGreeting } from "@/lib/whatsapp";
 
 export function ContactChannels() {
   const { locale, m } = useLocale();
@@ -84,7 +85,12 @@ export function ContactChannels() {
           </Button>
         </CallMenu>
         <Button asChild variant="subtle" size="lg" className="h-12 px-6">
-          <a href="#" aria-label={copy.whatsapp}>
+          <a
+            href={buildWhatsAppUrl(defaultWhatsAppGreeting())}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={copy.whatsapp}
+          >
             <MessageCircle aria-hidden />
             WhatsApp
           </a>
