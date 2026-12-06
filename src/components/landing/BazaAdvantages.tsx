@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { Building2, MapPin, Warehouse } from "lucide-react";
+import { Building2, MapPin, Wallet } from "lucide-react";
 import { useLocale } from "@/i18n/locale";
 
-const ICONS = [Building2, Warehouse, MapPin] as const;
+const ICONS = [Building2, Wallet, MapPin] as const;
 
 /** Преимущества учебного центра (схема клиента). */
 export function HeroAdvantageStrip() {

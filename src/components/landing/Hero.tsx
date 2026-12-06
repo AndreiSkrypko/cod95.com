@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Building2, MapPin, Warehouse } from "lucide-react";
+import { ArrowRight, Building2, MapPin, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageBreadcrumbs } from "@/components/layout/PageBreadcrumbs";
 import { BookButton } from "./BookingDialog";
@@ -8,7 +8,7 @@ import heroTruck from "@/assets/hero-globe-baza.webp";
 import heroTruckLit from "@/assets/hero-truck-lit.webp";
 import { useLocale } from "@/i18n/locale";
 
-const ADVANTAGE_ICONS = [Building2, Warehouse, MapPin] as const;
+const ADVANTAGE_ICONS = [Building2, Wallet, MapPin] as const;
 
 /* Позиции элементов в долях исходной картинки (1280×720) */
 const IMG_W = 1280;
