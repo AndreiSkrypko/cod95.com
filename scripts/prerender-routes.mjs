@@ -1,0 +1,29 @@
+/**
+ * Paths for Nitro static prerender. Keep in sync with src/lib/sitemap-paths.ts / generate-sitemap.mjs.
+ */
+export const PRERENDER_ROUTES = [
+  "/",
+  "/o-nas",
+  "/informaciya",
+  "/uslugi",
+  "/uslugi/polska-kod-95",
+  "/uslugi/litva-kod-95",
+  "/uslugi/short-course",
+  "/uslugi/long-course",
+  "/uslugi/code95-lt-short",
+  "/uslugi/code95-lt-long",
+  "/uslugi/driver-card",
+  "/uslugi/lt-retrain",
+  "/uslugi/consultations",
+  "/statyi",
+  "/statyi/korotkiy-ili-dlinnyy-kurs",
+  "/statyi/kod-95-belarus-varshava",
+  "/statyi/polskiy-i-litovskiy-kod-95",
+  "/kontakty",
+  "/zapis",
+  "/spasibo",
+  "/pravovaya-informaciya",
+  "/politika-konfidencialnosti",
+  "/regulamin-uslug",
+  "/politika-cookie",
+];

@@ -13,6 +13,21 @@ npm i
 npm run dev
 ```
 
+## Сборка для HostFly (статический хостинг)
+
+`npm run build` на вашем ПК (нужен Node **20+** только для сборки):
+
+1. Собирает SSR-бандл.
+2. Прогоняет все страницы и кладёт готовый **статический `dist/`** (HTML + `assets/` + Bitrix + `robots.txt` + `.htaccess`).
+
+На HostFly залейте **содержимое `dist/`** в `public_html` (или корень сайта). Node на хостинге **не нужен**.
+
+Перед билдом задайте **VITE_** (WhatsApp, аналитика) — они вшиваются в клиент. Заявки в Bitrix идут **из браузера** (CRM-форма + запасной попап); серверного `/api/bitrix-lead` на статике нет.
+
+Проверка локально: `npm run preview:static`.
+
+Другие таргеты: `npm run build:node` (Node-сервер), `npm run build:cloudflare` (Vercel).
+
 ## Built with
 
 - TanStack Start

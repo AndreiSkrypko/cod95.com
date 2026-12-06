@@ -39,15 +39,36 @@ export default defineConfig(async ({ command, mode }) => {
     );
   }
 
-  if (command === "build") {
-    const { nitro } = await import("nitro/vite");
-    plugins.push(nitro({ defaultPreset: "cloudflare-module" }));
-  }
+  const deployTarget = process.env.DEPLOY_TARGET ?? "node";
 
   const envDefine: Record<string, string> = {};
+  if (process.env.STATIC_EXPORT === "true") {
+    envDefine["import.meta.env.VITE_STATIC_HOST"] = JSON.stringify("true");
+  }
   const loadedEnv = loadEnv(mode, process.cwd(), "VITE_");
   for (const [key, value] of Object.entries(loadedEnv)) {
     envDefine[`import.meta.env.${key}`] = JSON.stringify(value);
+  }
+
+  if (command === "build") {
+    const { nitro } = await import("nitro/vite");
+
+    if (deployTarget === "cloudflare") {
+      plugins.push(
+        nitro({ preset: "cloudflare-module", output: { dir: ".output" } }),
+      );
+    } else {
+      plugins.push(
+        nitro({
+          preset: "node-server",
+          output: {
+            dir: "dist",
+            serverDir: "dist/server",
+            publicDir: "dist/public",
+          },
+        }),
+      );
+    }
   }
 
   return {

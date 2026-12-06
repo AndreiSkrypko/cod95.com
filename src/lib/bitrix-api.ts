@@ -87,7 +87,9 @@ export async function submitBitrixLead(
     pageUrl: canonicalLeadPageUrl(payload.pageUrl),
   };
 
-  if (import.meta.env.PROD) {
+  const staticHost = import.meta.env.VITE_STATIC_HOST === "true";
+
+  if (import.meta.env.PROD && !staticHost) {
     const proxied = await submitViaApiProxy(formKey, normalized);
     if (proxied?.ok) return proxied;
     if (proxied && !proxied.ok) {
