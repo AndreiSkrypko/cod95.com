@@ -140,9 +140,10 @@ const ru = {
     headline: "КОД 95",
     subtitle: "Профессиональная подготовка водителей",
     line2: "в Польше",
-    lead: "Обучение КОД 95 в Варшаве. Консультация и запись — в офисе в Минске. Короткие и длинные программы с подбором под вашу квалификацию.",
+    lead: "Обучение КОД 95 в Варшаве. Консультация и запись: в Минске и в Варшаве. Короткие и длинные программы с подбором под вашу квалификацию.",
     book: "Подобрать курс",
     services: "Все услуги компании",
+    messengersLead: "Быстрый ответ в мессенджерах",
     unsure: "Не знаете, какой курс вам подходит?",
     coursePick: "Подобрать курс за 2 минуты",
     stats: [
@@ -175,14 +176,14 @@ const ru = {
   },
   footer: {
     blurb:
-      "BAZA — академия профессиональных водителей. Офис в Минске, обучение КОД 95 в Варшаве, поддержка на каждом этапе.",
+      "BAZA — академия профессиональных водителей. Офис в Минске и Варшаве, поддержка на каждом этапе.",
     discuss: "Обсудить вашу ситуацию",
     sections: "Разделы",
     contact: "Связь",
     rights: "© 2026 BAZA. Все права защищены.",
   },
   contacts: { minsk: "Минск", warsaw: "Варшава", weekdays: "Пн–Пт", saturday: "Сб" },
-  dock: { call: "Позвонить", request: "Задать вопрос" },
+  dock: { call: "Позвонить", messengers: "Написать в мессенджер", request: "Задать вопрос" },
   cookie: {
     banner: "Сайт использует файлы cookie.",
     policyLink: "Политика cookie",
@@ -269,9 +270,10 @@ const pl: Messages = {
     headline: "KOD 95",
     subtitle: "Profesjonalne szkolenie kierowców",
     line2: "w Polsce",
-    lead: "Szkolenie kod 95 w Warszawie. Konsultacja i zapis — w biurze w Mińsku. Krótkie i długie programy dopasowane do kwalifikacji.",
+    lead: "Szkolenie kod 95 w Warszawie. Konsultacja i zapis: w Mińsku i w Warszawie. Krótkie i długie programy dopasowane do kwalifikacji.",
     book: "Dobierz kurs",
     services: "Wszystkie usługi firmy",
+    messengersLead: "Szybka odpowiedź w messengerach",
     unsure: "Nie wiesz, który kurs Ci pasuje?",
     coursePick: "Dobierz kurs w 2 minuty",
     stats: [
@@ -288,14 +290,14 @@ const pl: Messages = {
   },
   footer: {
     blurb:
-      "BAZA — akademia kierowców zawodowych. Biuro w Mińsku, szkolenie kod 95 w Warszawie, wsparcie na każdym etapie.",
+      "BAZA — akademia kierowców zawodowych. Biuro w Mińsku i Warszawie, wsparcie na każdym etapie.",
     discuss: "Omówić Twoją sytuację",
     sections: "Działy",
     contact: "Kontakt",
     rights: "© 2026 BAZA. Wszelkie prawa zastrzeżone.",
   },
   contacts: { minsk: "Mińsk", warsaw: "Warszawa", weekdays: "Pn–Pt", saturday: "Sb" },
-  dock: { call: "Zadzwoń", request: "Zadaj pytanie" },
+  dock: { call: "Zadzwoń", messengers: "Napisz w messengerze", request: "Zadaj pytanie" },
   cookie: {
     banner: "Strona korzysta z plików cookie.",
     policyLink: "Polityka cookie",
@@ -380,9 +382,10 @@ const uk: Messages = {
     headline: "КОД 95",
     subtitle: "Професійна підготовка водіїв",
     line2: "у Польщі",
-    lead: "Навчання КОД 95 у Варшаві. Консультація та запис — в офісі в Мінську. Короткі та довгі програми під вашу кваліфікацію.",
+    lead: "Навчання КОД 95 у Варшаві. Консультація та запис: у Мінську та у Варшаві. Короткі та довгі програми під вашу кваліфікацію.",
     book: "Підібрати курс",
     services: "Усі послуги компанії",
+    messengersLead: "Швидка відповідь у месенджерах",
     unsure: "Не знаєте, який курс вам підходить?",
     coursePick: "Підібрати курс за 2 хвилини",
     stats: [
@@ -403,14 +406,14 @@ const uk: Messages = {
   },
   footer: {
     blurb:
-      "BAZA — академія професійних водіїв. Офіс у Мінську, навчання КОД 95 у Варшаві, підтримка на кожному етапі.",
+      "BAZA — академія професійних водіїв. Офіс у Мінську та Варшаві, підтримка на кожному етапі.",
     discuss: "Обговорити вашу ситуацію",
     sections: "Розділи",
     contact: "Зв’язок",
     rights: "© 2026 BAZA. Усі права захищено.",
   },
   contacts: { minsk: "Мінськ", warsaw: "Варшава", weekdays: "Пн–Пт", saturday: "Сб" },
-  dock: { call: "Зателефонувати", request: "Задати питання" },
+  dock: { call: "Зателефонувати", messengers: "Написати в месенджер", request: "Задати питання" },
   cookie: {
     banner: "Сайт використовує файли cookie.",
     policyLink: "Політика cookie",

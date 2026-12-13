@@ -62,7 +62,8 @@ export type AnalyticsEvent =
   | "bitrix_open"
   | "booking_open"
   | "zapis_view"
-  | "whatsapp_click";
+  | "whatsapp_click"
+  | "messenger_click";
 
 export function trackEvent(name: AnalyticsEvent, params?: Record<string, string>) {
   if (typeof window === "undefined" || !initialized) return;

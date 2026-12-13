@@ -4,6 +4,7 @@ import { ArrowRight, Building2, MapPin, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageBreadcrumbs } from "@/components/layout/PageBreadcrumbs";
 import { BookButton } from "./BookingDialog";
+import { HeroMessengers } from "./MessengerLinks";
 import heroTruck from "@/assets/hero-globe-baza.webp";
 import heroTruckLit from "@/assets/hero-truck-lit.webp";
 import { useLocale } from "@/i18n/locale";
@@ -129,6 +130,7 @@ export function Hero() {
                 <Link to="/uslugi">{m.hero.services}</Link>
               </Button>
             </div>
+            <HeroMessengers />
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 lg:mt-6">
               {advantages.cards.map((card, i) => {
                 const Icon = ADVANTAGE_ICONS[i] ?? Building2;

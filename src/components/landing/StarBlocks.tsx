@@ -38,7 +38,8 @@ import { getServiceVisual } from "@/content/serviceVisuals";
 import storyGlobeCard from "@/assets/story-globe-card.webp";
 import perksMapClipboard from "@/assets/perks-map-clipboard.webp";
 import { ContactAside } from "./ContactAside";
-import { BookButton, useBooking } from "./BookingDialog";
+import { BookButton } from "./BookingDialog";
+import { MessengerDockTrigger, MessengerMenu } from "./MessengerLinks";
 import { useLocale } from "@/i18n/locale";
 import { CallMenu } from "./CallMenu";
 import { CourseAdvisorCompact } from "./CourseAdvisor";
@@ -513,7 +514,6 @@ export function HomeContacts() {
 }
 
 export function FloatDock() {
-  const openBooking = useBooking();
   const { m } = useLocale();
   return (
     <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
@@ -534,22 +534,9 @@ export function FloatDock() {
           </svg>
         </button>
       </CallMenu>
-      <button
-        type="button"
-        onClick={() => openBooking()}
-        className="grid size-14 place-items-center rounded-md border border-border bg-surface text-foreground shadow-card"
-        aria-label={m.dock.request}
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M5 6h14v10H8l-3 3z" />
-        </svg>
-      </button>
+      <MessengerMenu side="left" align="end" source="dock">
+        <MessengerDockTrigger ariaLabel={m.dock.messengers} />
+      </MessengerMenu>
     </div>
   );
 }

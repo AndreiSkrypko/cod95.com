@@ -206,6 +206,7 @@ const ru = {
     call: "Позвонить",
     whatsapp: "Написать в WhatsApp",
     telegram: "Написать в Telegram",
+    viber: "Написать в Viber",
   },
   zapis: {
     eyebrow: "Запись",
@@ -466,6 +467,7 @@ const pl: typeof ru = {
     call: "Zadzwoń",
     whatsapp: "Napisz na WhatsApp",
     telegram: "Napisz na Telegram",
+    viber: "Napisz na Viber",
   },
   zapis: {
     eyebrow: "Zapis",
@@ -724,6 +726,7 @@ const uk: typeof ru = {
     call: "Зателефонувати",
     whatsapp: "Написати в WhatsApp",
     telegram: "Написати в Telegram",
+    viber: "Написати у Viber",
   },
   zapis: {
     eyebrow: "Запис",
